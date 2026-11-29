@@ -3823,7 +3823,7 @@ class player{
                     if(
                         (
                             weaponType==4||weaponType==149||weaponType==156||weaponType==157||weaponType==168||weaponType==187||weaponType==297||weaponType==407||weaponType==496||weaponType==624||
-                            weaponType==941||weaponType==965||weaponType==993||weaponType==994||weaponType==1152||weaponType==1153||weaponType==1166
+                            weaponType==941||weaponType==965||weaponType==993||weaponType==994||weaponType==1152||weaponType==1153||weaponType==1166||weaponType==1247
                         )&&weapon.ammo%3!=0||
                         (weaponType==483||weaponType==511)&&weapon.ammo%2!=0
                     ){
@@ -9131,6 +9131,12 @@ class player{
                                 entities.projectiles[entities.projectiles.length-1].speed*=1.6-abs(a-4)*0.2
                             }
                         break
+                        case 1247:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-1.5,1.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            if(weapon.ammo%3==2){
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],493,faced,this.id,weaponData.damage*damageBuff*2,180,crit,this.index))
+                            }
+                        break
 
                         //mark
                     }
@@ -10156,7 +10162,7 @@ class player{
                     }else if(
                         this.manage[1]==1&&!(this.rules.scoutLine&&this.jump.double==0&&shotgun(this.subWeaponAData.name))||
                         this.rules.class&&this.subWeaponAType==879&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&!this.subWeaponA.reloading||
-                        this.rules.class&&(this.subWeaponAType==1152||this.subWeaponAType==1153||this.subWeaponAType==1166)&&this.subWeaponA.ammo%3!=0&&!this.subWeaponA.reloading
+                        this.rules.class&&(this.subWeaponAType==1152||this.subWeaponAType==1153||this.subWeaponAType==1166||this.subWeaponAType==1247)&&this.subWeaponA.ammo%3!=0&&!this.subWeaponA.reloading
                     ){
                         if(
                             (this.subWeaponA.ammo<=0&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231)&&floor(random(0,10))==0||
@@ -10558,7 +10564,7 @@ class player{
                         /*&&(this.subWeaponAType!=687&&this.subWeaponAType!=815&&this.subWeaponAType!=851&&this.subWeaponAType!=861&&this.subWeaponAType!=919&&this.subWeaponAType!=922&&this.subWeaponAType!=971&&this.subWeaponAType!=983&&this.subWeaponAType!=1012&&this.subWeaponAType!=1013)*/
                         inputSet[3]&&this.subWeaponAType!=919&&this.subWeaponAType!=1175&&this.subWeaponAType!=1219||
                         this.rules.class&&this.subWeaponAType==879&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&!this.subWeaponA.reloading||
-                        this.rules.class&&(this.subWeaponAType==1152||this.subWeaponAType==1153||this.subWeaponAType==1166)&&this.subWeaponA.ammo%3!=0&&!this.subWeaponA.reloading
+                        this.rules.class&&(this.subWeaponAType==1152||this.subWeaponAType==1153||this.subWeaponAType==1166||this.subWeaponAType==1247)&&this.subWeaponA.ammo%3!=0&&!this.subWeaponA.reloading
                     )){
                         if(this.weaponType>=0){
                             if(this.playerData.name=='PlayerConglomeration'){
@@ -10692,7 +10698,9 @@ class player{
             if(this.weapon.ammo==0){
                 this.weapon.reloading=true
             }
-            let rate=(this.hasteBuff>0?2:1)*
+            let rate=
+                this.life<=0?0:
+                (this.hasteBuff>0?2:1)*
                 (game.brutal&&this.variant==11?3:1)*
                 (this.confuseTime>0||this.dizzyTime>0?1/3:1)*
                 (this.fort?(rules.dm||game.pvp&&!game.pvpPoint&&!this.auto?0:game.level==49&&game.pvp?0.5:rules.key.fortReload):1)*
@@ -10707,7 +10715,7 @@ class player{
             if(this.weapon.reload>0){
                 this.weapon.reload-=this.playerData.reloadBuff*rate
             }else if(this.weapon.ammo<this.weaponData.ammo&&(this.weapon.ammo<this.weapon.uses||game.randomizer||this.id==0||this.effectiveId()>game.gaming)){
-                if(this.weaponData.name==`Assault Rifle W`||this.weaponData.name==`Bayonet Rifle`||this.weaponData.name==`Mortar Rifle`){
+                if(this.weaponData.name==`Assault Rifle W`||this.weaponData.name==`Bayonet Rifle`||this.weaponData.name==`Mortar Rifle`||this.weaponData.name==`Mortar Rifle C`){
                     this.weapon.ammo=min(this.weapon.ammo+9,this.weaponData.ammo,this.weapon.uses)
                 }else if(this.weaponData.name==`AssaPistol Q`){
                     this.weapon.ammo=min(this.weap10n.ammo+9,this.weaponData.ammo,this.weapon.uses)
@@ -10729,7 +10737,7 @@ class player{
                 if(this.subWeaponA.reload>0){
                     this.subWeaponA.reload-=this.subPlayerAData.reloadBuff*rate
                 }else if(this.subWeaponA.ammo<this.subWeaponAData.ammo&&(this.subWeaponA.ammo<this.subWeaponA.uses||game.randomizer||this.id==0||this.effectiveId()>game.gaming)){
-                    if(this.subWeaponAData.name==`Assault Rifle W`||this.subWeaponAData.name==`Bayonet Rifle`||this.subWeaponAData.name==`Mortar Rifle`){
+                    if(this.subWeaponAData.name==`Assault Rifle W`||this.subWeaponAData.name==`Bayonet Rifle`||this.subWeaponAData.name==`Mortar Rifle`||this.subWeaponAData.name==`Mortar Rifle C`){
                         this.subWeaponA.ammo=min(this.subWeaponA.ammo+9,this.subWeaponAData.ammo,this.subWeaponA.uses)
                     }else if(this.subWeaponAData.name==`Pistol Q`){
                         this.subWeaponA.ammo=min(this.subWeaponA.ammo+10,this.subWeaponAData.ammo,this.subWeaponA.uses)
@@ -10750,7 +10758,7 @@ class player{
                 if(this.subWeaponB.reload>0){
                     this.subWeaponB.reload-=this.subPlayerBData.reloadBuff*rate
                 }else if(this.subWeaponB.ammo<this.subWeaponBData.ammo&&(this.subWeaponB.ammo<this.subWeaponB.uses||game.randomizer||this.id==0||this.effectiveId()>game.gaming)){
-                    if(this.subWeaponBData.name==`Assault Rifle W`||this.subWeaponBData.name==`Bayonet Rifle`||this.subWeaponBData.name==`Mortar Rifle`){
+                    if(this.subWeaponBData.name==`Assault Rifle W`||this.subWeaponBData.name==`Bayonet Rifle`||this.subWeaponBData.name==`Mortar Rifle`||this.subWeaponBData.name==`Mortar Rifle C`){
                         this.subWeaponB.ammo=min(this.subWeaponB.ammo+9,this.subWeaponBData.ammo,this.subWeaponB.uses)
                     }else if(this.subWeaponBData.name==`Pistol Q`){
                         this.subWeaponB.ammo=min(this.subWeaponB.ammo+10,this.subWeaponBData.ammo,this.subWeaponB.uses)
@@ -10771,7 +10779,7 @@ class player{
                 if(this.subWeaponC.reload>0){
                     this.subWeaponC.reload-=this.subPlayerCData.reloadBuff*rate
                 }else if(this.subWeaponC.ammo<this.subWeaponCData.ammo&&(this.subWeaponC.ammo<this.subWeaponC.uses||game.randomizer||this.id==0||this.effectiveId()>game.gaming)){
-                    if(this.subWeaponCData.name==`Assault Rifle W`||this.subWeaponCData.name==`Bayonet Rifle`||this.subWeaponCData.name==`Mortar Rifle`){
+                    if(this.subWeaponCData.name==`Assault Rifle W`||this.subWeaponCData.name==`Bayonet Rifle`||this.subWeaponCData.name==`Mortar Rifle`||this.subWeaponCData.name==`Mortar Rifle C`){
                         this.subWeaponC.ammo=min(this.subWeaponC.ammo+9,this.subWeaponCData.ammo,this.subWeaponC.uses)
                     }else if(this.subWeaponCData.name==`Pistol Q`){
                         this.subWeaponC.ammo=min(this.subWeaponC.ammo+10,this.subWeaponCData.ammo,this.subWeaponC.uses)
@@ -11097,6 +11105,7 @@ class player{
                                 this.subWeaponAType==1153||this.subWeaponBType==1153?`SidekickBayonetRifle`:
                                 this.subWeaponAType==1166||this.subWeaponBType==1166?`SidekickMortarRifle`:
                                 this.subWeaponAType==511||this.subWeaponBType==511?`SidekickMediumUzi`:
+                                this.subWeaponAType==1247||this.subWeaponBType==1247?`SidekickMortarRifleC`:
                                 `SidekickGun`
                             entities.players.push(new player(this.layer,this.position.x,this.position.y+this.height/2-12,this.id,0,[],false,findName(name,types.player),this.index))
                             entities.players[entities.players.length-1].sidekick=true

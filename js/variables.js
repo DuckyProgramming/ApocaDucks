@@ -8514,6 +8514,9 @@ types={
     },{
       name:'PlayerSunriseW',sizeBuff:1,lifeBuff:4,speedBuff:1.125,
       damageBuff:1,reloadBuff:1.25,crit:0,weapon:1246,
+    },{
+      name:'PlayerMortarRifleC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1247,
     },
 
     //mark c
@@ -8892,6 +8895,9 @@ types={
     },{
       name:'SidekickMortarRifle',sizeBuff:0.8,lifeBuff:2,speedBuff:0.9,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1166,
+    },{
+      name:'SidekickMortarRifleC',sizeBuff:0.8,lifeBuff:2,speedBuff:0.9,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1247,
     },{
       name:'SidekickMediumUzi',sizeBuff:0.8,lifeBuff:2,speedBuff:11/15,
       damageBuff:0.8,reloadBuff:1,crit:0,weapon:511,
@@ -21768,6 +21774,15 @@ types={
 			reload:3,
 			speed:1.05,
       uses:8,
+		},{
+			name:'Mortar Rifle C',
+			ammo:9,
+			damage:55,
+			cooldown:18,
+			stop:108,
+			reload:48,
+			speed:1.1,
+      uses:45,
 		},
 
     /*{
