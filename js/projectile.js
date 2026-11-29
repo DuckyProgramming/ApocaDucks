@@ -804,6 +804,7 @@ class projectile{
 												c.critBuff=max(c.critBuff,120)
 												c.DOT.damage+=this.damage/600
 												c.DOT.active=max(c.DOT.active,120)
+												c.DOT.inflictor=this
 												c.vulnerableTime=max(c.vulnerableTime,120)
 											}
 										}else if(this.type==486){
@@ -8737,6 +8738,9 @@ class projectile{
             (target.id<=0?target.id:game.traitor&&target.id-1==game.traitorKey&&!target.fort?0:game.pvp?target.id:1)||
 			this.id==target.id&&this.index!=target.index
 	}
+	getSubWeapon(){
+		return this.subWeapon
+	}
 	distExplosion(target,type){
 		if(target==this.direct){
 			return 0
@@ -10241,6 +10245,7 @@ class projectile{
 							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius),720)
 							entities.players[b].DOT.damage+=this.damage/720*(1-c*0.8/radius)
 							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius),720)
+							entities.players[b].DOT.inflictor=this
 						}
 					}
 				}
@@ -10333,6 +10338,7 @@ class projectile{
 						d.generalizedTake(this)
 						d.DOT.damage+=this.damage/600
 						d.DOT.active=max(d.DOT.active,600)
+						d.DOT.inflictor=this
 						d.vulnerableTime=max(d.vulnerableTime,600)
 						d.confuseTime=max(d.confuseTime,600)
 					}
@@ -10439,6 +10445,7 @@ class projectile{
 						//entities.players[b].DOT.active+=5
 						entities.players[b].DOT.active=min(entities.players[b].DOT.active+5,300)
 						entities.players[b].collect.time=min(entities.players[b].collect.time+15,450)
+						entities.players[b].DOT.inflictor=this
 					}
 				}
 			break
@@ -10499,6 +10506,7 @@ class projectile{
 							//entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)
 							entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)*entities.players[b].selfDamageCheck(this.index)
 							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius),720)
+							entities.players[b].DOT.inflictor=this
 						}
 					}
 				}
@@ -13606,6 +13614,7 @@ class projectile{
 							if(entities.players[a].id!=this.id&&!entities.players[a].fort){
 								entities.players[a].DOT.damage=max(1,entities.players[a].DOT.damage)
 								entities.players[a].DOT.active=max(300,entities.players[a].DOT.active+30)
+								entities.players[b].DOT.inflictor=this
 							}
 						}
 					}
@@ -14584,6 +14593,7 @@ class projectile{
 				entities.players[entities.players.length-1].direction.goal=-54+floor(random(0,2))*108
 				entities.players[entities.players.length-1].DOT.damage=0.25
 				entities.players[entities.players.length-1].DOT.active=9999
+				entities.players[entities.players.length-1].DOT.inflictor=this
 			break
 			case 340:
 				for(let c=0,lc=entities.projectiles.length;c<lc;c++){
@@ -15194,50 +15204,62 @@ class projectile{
 				case 20:
 					target.DOT.damage+=this.damage/180
 					target.DOT.active=min(120,target.DOT.active+30)
+					target.DOT.inflictor=this
 				break
 				case 37: case 51:
 					target.DOT.damage+=this.damage/180
 					target.DOT.active=min(120,target.DOT.active+60)
+					target.DOT.inflictor=this
 				break
 				case 50:
 					target.DOT.damage+=this.damage/360
 					target.DOT.active=min(240,target.DOT.active+90)
+					target.DOT.inflictor=this
 				break
 				case 232: case 321:
 					target.DOT.damage+=this.damage/120
 					target.DOT.active=min(360,target.DOT.active+180)
+					target.DOT.inflictor=this
 				break
 				case 285: case 323:
 					target.DOT.damage+=this.damage/60
 					target.DOT.active=min(600,target.DOT.active+300)
+					target.DOT.inflictor=this
 				break
 				case 298: case 324:
 					target.DOT.damage+=this.damage/120
 					target.DOT.active=max(240,target.DOT.active+120)
+					target.DOT.inflictor=this
 				break
 				case 327:
 					target.DOT.damage+=this.damage/60
 					target.DOT.active=max(720,target.DOT.active+240)
+					target.DOT.inflictor=this
 				break
 				case 355:
 					target.DOT.damage+=this.damage/600
 					target.DOT.active=max(450,target.DOT.active+150)
+					target.DOT.inflictor=this
 				break
 				case 383:
 					target.DOT.damage+=this.damage/60
 					target.DOT.active=max(666,target.DOT.active+333)
+					target.DOT.inflictor=this
 				break
 				case 422:
 					target.DOT.damage+=this.damage/60
 					target.DOT.active=min(360,target.DOT.active+120)
+					target.DOT.inflictor=this
 				break
 				case 476:
 					target.DOT.damage+=this.damage/240
 					target.DOT.active=max(240,target.DOT.active+60)
+					target.DOT.inflictor=this
 				break
 				case 492:
 					target.DOT.damage+=this.damage/600
 					target.DOT.active=max(30,target.DOT.active+15)
+					target.DOT.inflictor=this
 				break
 			}
 		}

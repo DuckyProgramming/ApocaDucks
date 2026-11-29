@@ -39,7 +39,7 @@ class player{
         this.collect={life:this.life,time:0}
         this.record={life:this.life,support:false,injure:0}
         this.weapon={ammo:this.weaponData.ammo,cooldown:0,reload:0,uses:(this.weaponData.uses==1?this.weaponData.uses:this.weaponData.uses*this.ammoMult),reloading:false}
-        this.DOT={damage:0,active:0}
+        this.DOT={damage:0,active:0,inflictor:0}
         this.die={timer:0,objectiveTimer:0,killer:-1,projectile:-1}
         this.stats={
             kills:0,subKills:[0,0,0],
@@ -2756,6 +2756,9 @@ class player{
             this.rules.classW&&this.effectiveId()<=game.gaming&&(this.subPlayerAData.name=='PlayerDeployerLevel'||this.subPlayerBData.name=='PlayerDeployerLevel'||this.subPlayerCData.name=='PlayerDeployerLevel')/*||
             this.playerData.name=='PlayerEngineerW'*/
     }
+    getSubWeapon(){
+        return this.subWeaponA.id
+    }
     swapSubWeapons(){
         let holdC=this.subWeaponA.cooldown
         if(this.swap3()){
@@ -4777,6 +4780,7 @@ class player{
                             entities.players[entities.players.length-1].direction.goal=this.direction.goal
                             entities.players[entities.players.length-1].DOT.damage=1
                             entities.players[entities.players.length-1].DOT.active=9999
+                            entities.players[entities.players.length-1].DOT.inflictor=this
                         break
                         case 297:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],174,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -8535,6 +8539,7 @@ class player{
                             this.DOT.damage++
                             this.DOT.active=max(480,this.DOT.active)
                             this.collect.time=max(this.collect.time,240)
+                            this.DOT.inflictor=this
                         break
                         case 1160:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],488,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -11073,6 +11078,13 @@ class player{
                 let type
                 crit=constrain(this.playerData.crit+(this.critBuff>0?1:0),0,1)
                 if(this.rules.insurgentLine&&this.id>0){
+                    if(entities.projectiles.length>projectilesLength){
+                        for(let a=projectilesLength,la=entities.projectiles.length;a<la;a++){
+                            entities.projectiles[a].previous.position.x=this.position.x
+                            entities.projectiles[a].previous.position.y=this.position.y
+                            entities.projectiles[a].subWeapon=this.subWeaponA.id
+                        }
+                    }
                     //entities.projectiles.push(new projectile(this.layer,this.position.x,this.position.y,490,random(90,270),this.id,480,random(30,60),crit,this.index))
                     switch(this.subWeaponCType){
                         case 1168:
@@ -11118,7 +11130,8 @@ class player{
                         case 1238:
                             entities.projectiles.push(new projectile(this.layer,this.position.x,this.position.y,536,random(90,270),this.id,500,36,crit,this.index))
                         break
-                    }           
+                    }
+                    projectilesLength=entities.projectiles.length
                 }
                 switch(this.playerData.name){
                     case 'PistolSplitter':
@@ -14351,6 +14364,7 @@ class player{
                                     if(this.weaponType==398){
                                         entities.players[a].DOT.damage=1
                                         entities.players[a].DOT.active=max(300,entities.players[a].DOT.active)
+                                        entities.players[a].DOT.inflictor=this
                                     }else if(this.weaponType==461){
                                         entities.players[a].stunTime=30
                                     }
@@ -14458,7 +14472,18 @@ class player{
         this.infoAnim.wet=smoothAnim(this.infoAnim.wet,this.wet>0,0,5,60)
         if(this.DOT.active>0){
             this.DOT.active=max(0,this.DOT.active-(this.id==0?1:2))
+            let prev=this.life
             this.life=max(min(1,this.life),this.life-this.DOT.damage)
+            if(this.life<prev&&this.DOT.inflictor!=-1){
+                let change=prev-this.life
+                for(let a=0,la=entities.players.length;a<la;a++){
+                    if(entities.players[a].index==this.DOT.inflictor.index){
+                        entities.players[a].stats.damage+=change
+                        entities.players[a].stats.lifeDamage+=change
+                        entities.players[a].stats.subDamage[this.DOT.inflictor.getSubWeapon()]+=change
+                    }
+                }
+            }
             this.collect.time=max(this.collect.time,1/*150*/)
         }else{
             this.DOT.damage=0

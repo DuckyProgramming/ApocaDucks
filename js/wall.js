@@ -14851,6 +14851,7 @@ class wall{
                             case 66:
                                 c.DOT.active+=300*(game.pvp?2:1)
                                 c.DOT.damage++
+                                c.DOT.inflictor=-1
                                 this.remove=true
                             break
                             case 68:

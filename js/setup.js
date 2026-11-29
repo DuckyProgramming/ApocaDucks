@@ -6,7 +6,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //30
+    //31
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -258,6 +258,14 @@ function setup(){
             case 30:
                 //testing decoy
                 duel.numKey=[0,8]
+                duel.sets[1]=[0,0,2]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 31:
+                //testing chlorine
+                duel.numKey=[0,9]
                 duel.sets[1]=[0,0,2]
                 game.players=2
                 game.gaming=2
