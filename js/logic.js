@@ -5,13 +5,15 @@ player.prototype.logic=function(){
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*600&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)/5+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else if(floor(random(0,10))==0){
             this.target.position.x=this.base.position.x+random(-80,80)
@@ -24,36 +26,42 @@ player.prototype.logic=function(){
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*400&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)/10+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<(game.level==21?600:1000)&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length==0&&game.level==8){
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1500&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)/5+25&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length==0){
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*2500&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)/5+50&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length==0){
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*5000&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)/5+100&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                     }
@@ -62,6 +70,7 @@ player.prototype.logic=function(){
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.y=target[1]
+                this.target.full=target[2]
                 if(this.target.position.y>this.position.y-(game.level==20||game.level==21?500:game.level==8?400:100)){
                     if(this.target.position.y<this.position.y+(game.level==20||game.level==21?500:game.level==8?400:100)){
                         this.target.position.x=target[0]+random(-80,80)
@@ -71,7 +80,8 @@ player.prototype.logic=function(){
                             for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                 let c=entities.walls[a][b]
                                 if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                    targets.push([c.position.x,c.position.y-c.height/2])
+                                    //targets.push([c.position.x,c.position.y-c.height/2])
+                                    targets.push([c.position.x,c.position.y-c.height/2,c])
                                 }
                             }
                         }
@@ -88,7 +98,8 @@ player.prototype.logic=function(){
                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                             let c=entities.walls[a][b]
                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                targets.push([c.position.x,c.position.y-c.height/2])
+                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                targets.push([c.position.x,c.position.y-c.height/2,c])
                             }
                         }
                     }
@@ -102,12 +113,14 @@ player.prototype.logic=function(){
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                     if(this.target.position.y>this.position.y-50){
                         if(this.target.position.y<this.position.y+50){
                             this.target.position.x=target[0]
@@ -117,7 +130,8 @@ player.prototype.logic=function(){
                                 for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                     let c=entities.walls[a][b]
                                     if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                        targets.push([c.position.x,c.position.y-c.height/2])
+                                        //targets.push([c.position.x,c.position.y-c.height/2])
+                                        targets.push([c.position.x,c.position.y-c.height/2,c])
                                     }
                                 }
                             }
@@ -134,7 +148,8 @@ player.prototype.logic=function(){
                             for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                 let c=entities.walls[a][b]
                                 if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                    targets.push([c.position.x,c.position.y-c.height/2])
+                                    //targets.push([c.position.x,c.position.y-c.height/2])
+                                    targets.push([c.position.x,c.position.y-c.height/2,c])
                                 }
                             }
                         }
@@ -157,33 +172,39 @@ player.prototype.logic=function(){
             if(this.validTarget(entities.players[a])&&(
                 dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<300
             )&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
             if(this.validTarget(entities.players[a])&&(
                 dist(this.position.x,this.position.y,entities.players[a].position.x-game.edge[0],entities.players[a].position.y)<300
             )&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
             }
             if(this.validTarget(entities.players[a])&&(
                 dist(this.position.x,this.position.y,entities.players[a].position.x+game.edge[0],entities.players[a].position.y)<300
             )&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
             }
             if(this.validTarget(entities.players[a])&&(
                 dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y-game.edge[1])<300
             )&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y-game.edge[1]])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y-game.edge[1]])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y-game.edge[1],entities.players[a]])
             }
             if(this.validTarget(entities.players[a])&&(
                 dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y+game.edge[1])<300
             )&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y+game.edge[1]])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y+game.edge[1]])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y+game.edge[1],entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-240,240)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=1
         }else{
             this.target.position.x+=random(-game.edge[0]*0.1,game.edge[0]*0.1)
@@ -207,14 +228,15 @@ player.prototype.logic=function(){
         this.disable=true
         this.fade=0
         this.position.y=10000
-    }else if(game.level==15||game.level==18||game.level==19||game.level==31||game.level==39||game.level==42||game.level==43){
+    }else if(game.level==15||game.level==18||game.level==19||game.level==31||game.level==39||game.level==42||game.level==43||game.level==141){
         let targets=[]
         this.target.position.x=this.position.x
         this.target.position.y=game.edge[1]
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*(entities.players[a].fort?1000:500)&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(this.playerData.name.includes('Deployer')){
@@ -227,14 +249,16 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1000&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
-            if(game.level==42&&inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&(this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||!game.pvp)){
+            if((game.level==42||game.level==141)&&inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&(this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||!game.pvp)){
                 if(this.target.position.x<game.edge[0]){
                     this.target.position.x=game.tileset[0]*145.5
                 }else{
@@ -246,25 +270,30 @@ player.prototype.logic=function(){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-60,60)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)>=1000&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.x=target[0]+random(-60,60)
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1200&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                             if(this.target.position.y>this.position.y-50){
                                 if(this.target.position.y<this.position.y+50){
                                     this.target.position.x=target[0]
@@ -274,7 +303,8 @@ player.prototype.logic=function(){
                                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                             let c=entities.walls[a][b]
                                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                                targets.push([c.position.x,c.position.y-c.height/2])
+                                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                                targets.push([c.position.x,c.position.y-c.height/2,c])
                                             }
                                         }
                                     }
@@ -291,7 +321,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -305,12 +336,14 @@ player.prototype.logic=function(){
                         }else{
                             for(let a=0,la=entities.players.length;a<la;a++){
                                 if(this.validTarget(entities.players[a])&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                                 }
                             }
                             if(targets.length>0){
                                 let target=targets[floor(random(targets.length))]
                                 this.target.position.y=target[1]
+                                this.target.full=target[2]
                                 if(this.target.position.y>this.position.y-50){
                                     if(this.target.position.y<this.position.y+50){
                                         this.target.position.x=target[0]
@@ -320,7 +353,8 @@ player.prototype.logic=function(){
                                             for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                                 let c=entities.walls[a][b]
                                                 if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                                    targets.push([c.position.x,c.position.y-c.height/2])
+                                                    //targets.push([c.position.x,c.position.y-c.height/2])
+                                                    targets.push([c.position.x,c.position.y-c.height/2,c])
                                                 }
                                             }
                                         }
@@ -337,7 +371,8 @@ player.prototype.logic=function(){
                                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                             let c=entities.walls[a][b]
                                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                                targets.push([c.position.x,c.position.y-c.height/2])
+                                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                                targets.push([c.position.x,c.position.y-c.height/2,c])
                                             }
                                         }
                                     }
@@ -357,7 +392,7 @@ player.prototype.logic=function(){
                 }
             }
         }
-        if(game.level==42&&(abs(this.position.x-game.tileset[0]*139)<100||abs(this.position.x-game.tileset[0]*190)<100)){
+        if((game.level==42||game.level==141)&&(abs(this.position.x-game.tileset[0]*139)<100||abs(this.position.x-game.tileset[0]*190)<100)){
             this.manage[2]=1
         }
     }else if(game.level==16){
@@ -367,61 +402,77 @@ player.prototype.logic=function(){
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*500&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x-game.edge[0])<500&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x-game.edge[0])*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
             }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x+game.edge[0])<500&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x+game.edge[0])*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1000&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x-game.edge[0])<1000&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x-game.edge[0])*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
                 }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x+game.edge[0])<1000&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x+game.edge[0])*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-60,60)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
                 this.manage[1]=true
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)>=1000&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x-game.edge[0])>=1000&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
                     }else if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x+game.edge[0])>=1000&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-60,60)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                     this.manage[1]=true
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1200&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }else if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x-game.edge[0],entities.players[a].position.y)<1200&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
                         }else if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x+game.edge[0],entities.players[a].position.y)<1200&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                         if(this.target.position.y>this.position.y-50){
                             if(this.target.position.y<this.position.y+50){
                                 this.target.position.x=target[0]
@@ -431,7 +482,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -448,7 +500,8 @@ player.prototype.logic=function(){
                                 for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                     let c=entities.walls[a][b]
                                     if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                        targets.push([c.position.x,c.position.y-c.height/2])
+                                        //targets.push([c.position.x,c.position.y-c.height/2])
+                                        targets.push([c.position.x,c.position.y-c.height/2,c])
                                     }
                                 }
                             }
@@ -462,16 +515,20 @@ player.prototype.logic=function(){
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }else if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x-game.edge[0],entities.players[a].position.y,entities.players[a]])
                             }else if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x+game.edge[0],entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                             if(this.target.position.y>this.position.y-50){
                                 if(this.target.position.y<this.position.y+50){
                                     this.target.position.x=target[0]
@@ -481,7 +538,8 @@ player.prototype.logic=function(){
                                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                             let c=entities.walls[a][b]
                                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                                targets.push([c.position.x,c.position.y-c.height/2])
+                                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                                targets.push([c.position.x,c.position.y-c.height/2,c])
                                             }
                                         }
                                     }
@@ -498,7 +556,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -549,7 +608,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([b.position.x,b.position.y])
+                    //targets.push([b.position.x,b.position.y])
+                    targets.push([b.position.x,b.position.y,b])
                 }
             }
         }
@@ -580,7 +640,8 @@ player.prototype.logic=function(){
                         }
                     }
                     if(valid){
-                        targets.push([b.position.x,b.position.y])
+                        //targets.push([b.position.x,b.position.y])
+                        targets.push([b.position.x,b.position.y,b])
                     }
                 }
             }
@@ -611,7 +672,8 @@ player.prototype.logic=function(){
                             }
                         }
                         if(valid){
-                            targets.push([b.position.x,b.position.y])
+                            //targets.push([b.position.x,b.position.y])
+                            targets.push([b.position.x,b.position.y,b])
                         }
                     }
                 }
@@ -621,6 +683,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             if(abs(this.target.position.x-this.position.x)<600){
                 this.manage[1]=true
             }
@@ -628,35 +691,40 @@ player.prototype.logic=function(){
             for(let a=0,la=entities.players.length;a<la;a++){
                 let b=entities.players[a]
                 if(this.validTarget(b)&&abs(this.position.x-b.position.x)<800&&abs(this.position.y-b.position.y)<600&&b.life>0){
-                    targets.push([b.position.x,b.position.y])
+                    //targets.push([b.position.x,b.position.y])
+                    targets.push([b.position.x,b.position.y,b])
                 }
             }
             if(targets.length==0){
                 for(let a=0,la=entities.players.length;a<la;a++){
                     let b=entities.players[a]
                     if(this.validTarget(b)&&abs(this.position.x-b.position.x)<1200&&abs(this.position.y-b.position.y)<900&&b.life>0){
-                        targets.push([b.position.x,b.position.y])
+                        //targets.push([b.position.x,b.position.y])
+                        targets.push([b.position.x,b.position.y,b])
                     }
                 }
                 if(targets.length==0){
                     for(let a=0,la=entities.players.length;a<la;a++){
                         let b=entities.players[a]
                         if(this.validTarget(b)&&abs(this.position.x-b.position.x)<2000&&abs(this.position.y-b.position.y)<1500&&b.life>0){
-                            targets.push([b.position.x,b.position.y])
+                            //targets.push([b.position.x,b.position.y])
+                            targets.push([b.position.x,b.position.y,b])
                         }
                     }
                     if(targets.length==0){
                         for(let a=0,la=entities.players.length;a<la;a++){
                             let b=entities.players[a]
                             if(this.validTarget(b)&&abs(this.position.x-b.position.x)<4000&&abs(this.position.y-b.position.y)<3000&&b.life>0){
-                                targets.push([b.position.x,b.position.y])
+                                //targets.push([b.position.x,b.position.y])
+                                targets.push([b.position.x,b.position.y,b])
                             }
                         }
                         if(targets.length==0){
                             for(let a=0,la=entities.players.length;a<la;a++){
                                 let b=entities.players[a]
                                 if(this.validTarget(b)&&b.life>0){
-                                    targets.push([b.position.x,b.position.y])
+                                    //targets.push([b.position.x,b.position.y])
+                                    targets.push([b.position.x,b.position.y,b])
                                 }
                             }
                         }
@@ -683,7 +751,8 @@ player.prototype.logic=function(){
                                     }
                                 }
                                 if(valid){
-                                    targets.push([c.position.x,c.position.y-c.height/2])
+                                    //targets.push([c.position.x,c.position.y-c.height/2])
+                                    targets.push([c.position.x,c.position.y-c.height/2,c])
                                 }
                             }
                         }
@@ -707,7 +776,8 @@ player.prototype.logic=function(){
                                     }
                                 }
                                 if(valid){
-                                    targets.push([c.position.x,c.position.y-c.height/2])
+                                    //targets.push([c.position.x,c.position.y-c.height/2])
+                                    targets.push([c.position.x,c.position.y-c.height/2,c])
                                 }
                             }
                         }
@@ -862,7 +932,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -876,6 +947,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -1409,7 +1481,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -1417,6 +1490,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -1765,7 +1839,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -1773,6 +1848,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -1878,7 +1954,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -1886,6 +1963,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             this.target.position.x=random(0,game.edge[0])
@@ -1920,7 +1998,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -1928,6 +2007,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.base.position.x=this.target.position.x
             this.base.position.y=this.target.position.y
             this.manage[1]=true
@@ -1965,7 +2045,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -1973,6 +2054,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -2408,7 +2490,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -2416,6 +2499,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -2611,43 +2695,51 @@ player.prototype.logic=function(){
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*500&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1000&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-60,60)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)>=1000&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-60,60)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1200&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                         if(this.target.position.y>this.position.y-50){
                             if(this.target.position.y<this.position.y+50){
                                 this.target.position.x=target[0]
@@ -2657,7 +2749,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -2674,7 +2767,8 @@ player.prototype.logic=function(){
                                 for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                     let c=entities.walls[a][b]
                                     if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                        targets.push([c.position.x,c.position.y-c.height/2])
+                                        //targets.push([c.position.x,c.position.y-c.height/2])
+                                        targets.push([c.position.x,c.position.y-c.height/2,c])
                                     }
                                 }
                             }
@@ -2688,12 +2782,14 @@ player.prototype.logic=function(){
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                             if(this.target.position.y>this.position.y-50){
                                 if(this.target.position.y<this.position.y+50){
                                     this.target.position.x=target[0]
@@ -2703,7 +2799,8 @@ player.prototype.logic=function(){
                                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                             let c=entities.walls[a][b]
                                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                                targets.push([c.position.x,c.position.y-c.height/2])
+                                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                                targets.push([c.position.x,c.position.y-c.height/2,c])
                                             }
                                         }
                                     }
@@ -2720,7 +2817,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -2890,7 +2988,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -2898,6 +2997,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=this.target.point[0]
@@ -3201,7 +3301,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -3209,6 +3310,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -3447,7 +3549,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -3455,6 +3558,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -3633,7 +3737,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -3641,6 +3746,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -3934,7 +4040,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -3942,6 +4049,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -4514,7 +4622,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -4522,6 +4631,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -4953,43 +5063,51 @@ player.prototype.logic=function(){
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*500&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1000&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.4+25&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-60,60)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)>=1000&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-60,60)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1200&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                         if(this.target.position.y>this.position.y-50){
                             if(this.target.position.y<this.position.y+50){
                                 this.target.position.x=target[0]
@@ -4999,7 +5117,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -5016,7 +5135,8 @@ player.prototype.logic=function(){
                                 for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                     let c=entities.walls[a][b]
                                     if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                        targets.push([c.position.x,c.position.y-c.height/2])
+                                        //targets.push([c.position.x,c.position.y-c.height/2])
+                                        targets.push([c.position.x,c.position.y-c.height/2,c])
                                     }
                                 }
                             }
@@ -5030,12 +5150,14 @@ player.prototype.logic=function(){
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                             if(this.target.position.y>this.position.y-50){
                                 if(this.target.position.y<this.position.y+50){
                                     this.target.position.x=target[0]
@@ -5045,7 +5167,8 @@ player.prototype.logic=function(){
                                         for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                             let c=entities.walls[a][b]
                                             if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y+240-c.position.y)<80){
-                                                targets.push([c.position.x,c.position.y-c.height/2])
+                                                //targets.push([c.position.x,c.position.y-c.height/2])
+                                                targets.push([c.position.x,c.position.y-c.height/2,c])
                                             }
                                         }
                                     }
@@ -5062,7 +5185,8 @@ player.prototype.logic=function(){
                                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                                         let c=entities.walls[a][b]
                                         if((c.type==2||c.type==25||c.type==29)&&abs(this.position.x-c.position.x)<400&&abs(this.position.y-c.position.y)<80){
-                                            targets.push([c.position.x,c.position.y-c.height/2])
+                                            //targets.push([c.position.x,c.position.y-c.height/2])
+                                            targets.push([c.position.x,c.position.y-c.height/2,c])
                                         }
                                     }
                                 }
@@ -5171,7 +5295,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -5179,6 +5304,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -5377,7 +5503,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -5385,6 +5512,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -5716,7 +5844,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -5724,6 +5853,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -5964,7 +6094,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -5972,6 +6103,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -6133,7 +6265,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -6141,27 +6274,32 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*240&&abs(this.position.y-entities.players[a].position.y)<80&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*600&&abs(this.position.y-entities.players[a].position.y)<160&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     let goalPoint=this.id>0?0:4
                     for(let a=0,la=entities.players.length;a<la;a++){
@@ -6413,7 +6551,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -6421,6 +6560,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -7094,7 +7234,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -7102,6 +7243,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -7445,7 +7587,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -7453,6 +7596,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -7623,7 +7767,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -7631,6 +7776,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -7938,7 +8084,8 @@ player.prototype.logic=function(){
                         }
                     }
                     if(valid){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
             }
@@ -7946,6 +8093,7 @@ player.prototype.logic=function(){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
                 this.manage[1]=true
             }else{
                 let goalPoint=0
@@ -8090,7 +8238,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -8098,6 +8247,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -8778,7 +8928,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -8786,6 +8937,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -9531,7 +9683,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -9539,6 +9692,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -10011,7 +10165,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -10019,6 +10174,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -10325,7 +10481,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -10333,6 +10490,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -10385,53 +10543,63 @@ player.prototype.logic=function(){
         let targets=[]
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*240&&abs(this.position.y-entities.players[a].position.y)<80&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<300&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-120,120)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<600&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-120,120)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1500&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.x=target[0]+random(-120,120)
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.x=target[0]+random(-120,120)
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                         }else{
                             this.target.position.x=random(game.edge[0]*0.1,game.edge[0]*0.9)
                         }
@@ -10508,7 +10676,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -10516,6 +10685,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -10733,7 +10903,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -10741,6 +10912,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -11105,7 +11277,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -11113,6 +11286,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -11544,7 +11718,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -11552,6 +11727,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -12193,7 +12369,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -12201,6 +12378,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -12565,7 +12743,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -12573,6 +12752,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -12951,7 +13131,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -12959,6 +13140,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -13660,7 +13842,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -13668,6 +13851,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -14281,7 +14465,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -14289,6 +14474,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -14889,7 +15075,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -14913,6 +15100,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=this.target.point
@@ -15396,7 +15584,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -15404,6 +15593,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=this.target.point
@@ -15918,7 +16108,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -15926,6 +16117,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -16180,7 +16372,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -16188,6 +16381,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -16402,7 +16596,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -16410,6 +16605,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -16662,7 +16858,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -16670,6 +16867,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -17101,7 +17299,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -17109,6 +17308,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -17498,7 +17698,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -17506,6 +17707,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -18181,7 +18383,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -18189,6 +18392,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -18886,7 +19090,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -18894,6 +19099,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -19448,7 +19654,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x+(this.id>0&&entities.players[a].rules.tank?(this.position.x<entities.players[a].position.x?-50:50):0),entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -19456,6 +19663,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             if(this.parachute){
@@ -19791,7 +19999,8 @@ player.prototype.logic=function(){
                     }
                 }
                 if(valid){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
         }
@@ -19799,6 +20008,7 @@ player.prototype.logic=function(){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
             this.manage[1]=true
         }else{
             let goalPoint=0
@@ -20288,53 +20498,63 @@ player.prototype.logic=function(){
         }
         for(let a=0,la=entities.players.length;a<la;a++){
             if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*240&&abs(this.position.y-entities.players[a].position.y)<80&&entities.players[a].life>0){
-                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }
         }
         if(targets.length>0){
             let target=targets[floor(random(targets.length))]
             this.target.position.x=target[0]+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)
             this.target.position.y=target[1]
+            this.target.full=target[2]
         }else{
             for(let a=0,la=entities.players.length;a<la;a++){
                 if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<300&&entities.players[a].life>0){
-                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
             if(targets.length>0){
                 let target=targets[floor(random(targets.length))]
                 this.target.position.x=target[0]+random(-120,120)
                 this.target.position.y=target[1]
+                this.target.full=target[2]
             }else{
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<600&&entities.players[a].life>0){
-                        targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                     }
                 }
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
                     this.target.position.x=target[0]+random(-120,120)
                     this.target.position.y=target[1]
+                    this.target.full=target[2]
                 }else{
                     for(let a=0,la=entities.players.length;a<la;a++){
                         if(this.validTarget(entities.players[a])&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<1500&&entities.players[a].life>0){
-                            targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                         }
                     }
                     if(targets.length>0){
                         let target=targets[floor(random(targets.length))]
                         this.target.position.x=target[0]+random(-120,120)
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(this.validTarget(entities.players[a])&&entities.players[a].life>0){
-                                targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
                         if(targets.length>0){
                             let target=targets[floor(random(targets.length))]
                             this.target.position.x=target[0]+random(-120,120)
                             this.target.position.y=target[1]
+                            this.target.full=target[2]
                         }else{
                             this.target.position.x=random(game.edge[0]*0.1,game.edge[0]*0.9)
                         }
@@ -20358,10 +20578,15 @@ player.prototype.logic=function(){
         this.manage[1]=1
     }
     this.target.position.x=constrain(this.target.position.x,0,game.edge[0])
-    this.manage[0]=abs(this.position.x-this.target.position.x)<(this.id!=0?1800:900)&&
+    this.manage[0]=
+        abs(this.position.x-this.target.position.x)<(this.id!=0?1800:900)&&
         this.rules.sniperLine&&!this.weaponRules.closeSniper&&this.manage[3]==1&&
         this.subWeaponAData.name!='Bushwack'&&
         (lsin(this.direction.main)<0&&this.target.position.x<this.position.x||lsin(this.direction.main)>0&&this.target.position.x>this.position.x)&&
-        abs(this.target.position.y-this.position.y)<50?-1:
+        abs(this.target.position.y-this.position.y)<50
+        ||
+        this.target.full.fort&&abs(this.position.x-this.target.position.x)<200&&
+        (lsin(this.direction.main)<0&&this.target.position.x<this.position.x||lsin(this.direction.main)>0&&this.target.position.x>this.position.x)
+        ?-1:
         this.position.x>this.target.position.x?0:1
 }

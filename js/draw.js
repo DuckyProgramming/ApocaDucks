@@ -88,6 +88,7 @@ function mainloop(){
                         //menu.mode==2&&a==9&&b==2||
                         menu.mode==2&&a==9&&b==1||
 
+                        menu.mode==3&&a==5&&b==3||
                         menu.mode==3&&a==8&&b==1||
 
                         menu.mode==4&&a==4&&b==2||
@@ -214,6 +215,14 @@ function mainloop(){
                         break
                         case 3:
                             switch(a){
+                                case 5:
+                                    switch(b){
+                                        case 3:
+                                            text(`Individual`,pos[0]-37,pos[1]+15)
+                                            text(`Team`,pos[0]+37,pos[1]+15)
+                                        break
+                                    }
+                                break
                                 case 8:
                                     switch(b){
                                         case 1:

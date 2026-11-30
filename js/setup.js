@@ -6,7 +6,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //32
+    //33
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -279,6 +279,16 @@ function setup(){
                 game.gaming=1
                 game.level=117
             break
+            case 33:
+                //nuclearmountain 30p troll mode
+                /*duel.numKey=[floor(random(0,10))]
+                duel.sets=[[floor(random(0,10)),floor(random(0,10)),floor(random(0,8))]]*/
+                duel.numKey=[3]
+                duel.sets=[[0,0]]
+                game.players=30
+                game.gaming=1
+                game.level=141
+            break
         }
         /*
         8 - normandy
@@ -307,6 +317,7 @@ function setup(){
         138 - rocksalt ad
         139 - flat
         140 - ferrum 2 ad
+        141 - nuclearmountain 30 players troll mode
         */
         menu.level=game.level
         updateRules()
@@ -658,8 +669,13 @@ function mouseClicked(){
                                                 //fragile
                                             break
                                             case 3:
-                                                menu.level=42
-                                                game.classicWeapon=true
+                                                if(inPointBox({position:mouse},{position:{x:pos[0]-37.5,y:pos[1]},width:75,height:45})){
+                                                    menu.level=42
+                                                    game.classicWeapon=true
+                                                }else{
+                                                    menu.level=141
+                                                    menu.players*=6
+                                                }
                                                 game.pvp=true
                                                 //nuclearmountain
                                             break

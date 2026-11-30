@@ -95,7 +95,7 @@ class player{
         this.infoAnim.bar=[0,0]
         this.infoAnim.elevate=0
         this.infoAnim.wet=0
-        this.target={position:{x:this.position.x,y:this.position.y},index:0,point:-1,heal:false}
+        this.target={position:{x:this.position.x,y:this.position.y},index:0,point:-1,heal:false,full:0}
         this.time=0
         this.critBuff=0
         this.critBuffTick=0
@@ -147,7 +147,7 @@ class player{
             firing:0,firingTick:0,firingTime:0,detonate:0,glove:0,gas:0,ultraviolet:0,elevate:0,missile:false,remote:false,
             intel:false,swivel:floor(random(0,100)),threshold:360,storeSubWeapon:[],coreTick:0,tired:0,tiredTick:0,vault:false,ramp:0,autoTarget:[],
             ender:50,pivot:0,penalty:0,build:-1,building:0,radial:lsin(this.direction.main)<0?180:0,spectate:-1,vaultTimer:0,brutal:false,drone:-1,
-            stickyJump:false,buildMash:0,juggled:false,banner:0,bannerActive:[0,0],facing:this.direction.main,time:0,
+            stickyJump:false,buildMash:0,juggled:false,banner:0,bannerActive:[0,0],facing:this.direction.main,time:0,storeWeapon:0,
         }
         this.sidekicks=[]
         this.bump=[false,false]
@@ -1418,7 +1418,7 @@ class player{
     }
     jumpAction(){
         if(this.bounceTime>0){
-            let bounceMult=game.level==1||game.level==42?3:
+            let bounceMult=game.level==1||game.level==42||game.level==141?3:
                 game.level==22||game.level==23?2:
                 1.5
             if(this.rules.jumper){
@@ -1631,6 +1631,9 @@ class player{
     newWeapon(){
         let stoppage=false
         if(rules.teamMode&&game.classWeapon/*||game.level==79||game.level==82*/){
+            if(game.level==141){
+                this.type=this.assort.storeWeapon
+            }
             if(this.playerData.name=='PlayerCarrySentry1'||this.playerData.name=='PlayerCarrySentry2'||this.playerData.name=='PlayerCarrySentry3'){
                 this.type=this.assort.lastWeapon
                 stoppage=true
@@ -3095,7 +3098,7 @@ class player{
                             valid=false
                         }
                     break
-                    case 42:
+                    case 42: case 141:
                         local=0
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(entities.players[a].fort&&abs(entities.players[a].pos-this.pos)==1&&entities.players[a].id==this.id&&this.id>0&&this.pos!=9&&entities.players[a].pos!=9){
@@ -9666,7 +9669,8 @@ class player{
                                     }
                                 }
                                 if(valid){
-                                    targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                    //targets.push([entities.players[a].position.x,entities.players[a].position.y])
+                                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                                 }
                                 /*let bar=[]
                                 if(b.position.y<this.position.y){
@@ -9727,7 +9731,8 @@ class player{
                                     }
                                 }
                                 if(valid){
-                                    targets.push([b.position.x+game.edge[0],b.position.y])
+                                    //targets.push([b.position.x+game.edge[0],b.position.y])
+                                    targets.push([b.position.x+game.edge[0],b.position.y,b])
                                 }
                             }else if((game.level==7||game.level==16)&&(
                                 abs(this.position.x+game.edge[0]-entities.players[a].position.x)<600&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x+game.edge[0]-entities.players[a].position.x)/10+25&&this.weaponType!=6&&this.weaponType!=8&&this.weaponType!=11&&this.weaponType!=99||
@@ -9752,7 +9757,8 @@ class player{
                                     }
                                 }
                                 if(valid){
-                                    targets.push([b.position.x-game.edge[0],b.position.y])
+                                    //targets.push([b.position.x-game.edge[0],b.position.y])
+                                    targets.push([b.position.x-game.edge[0],b.position.y,b])
                                 }
                             }
                         }
@@ -9764,6 +9770,7 @@ class player{
                         let target=targets[floor(random(targets.length))]
                         this.target.position.x=target[0]
                         this.target.position.y=target[1]
+                        this.target.full=target[2]
                         this.direction.goal=target[0]>this.position.x?54:-54
                         if(abs(this.direction.main-this.direction.goal)<15){
                             this.manage[1]=true
@@ -10104,7 +10111,7 @@ class player{
                             this.attack(1)
                         }*/
                         //if(this.subWeaponC.ammo>0){
-                        if(this.subWeaponC.ammo>0&&!(this.assort.time<60&&(game.level==44||game.level==65))){
+                        if(this.weapon.uses>=0&&this.subWeaponC.ammo>0&&!(this.assort.time<60&&(game.level==44||game.level==65))){
                             //don't build in spawn
                             this.attack(3)
                             if(this.subWeaponC.uses<=0&&this.id>0&&!game.randomizer){
@@ -10472,7 +10479,7 @@ class player{
                         this.subWeaponA.cooldown=hold
                     }
                     if(this.rules.class){
-                        if(this.playerData.name=='PlayerEngineerW'&&this.assort.buildMash>0&&this.subWeaponC.ammo>0&&this.stats.lifeTime>15){
+                        if(this.weapon.uses>0&&this.playerData.name=='PlayerEngineerW'&&this.assort.buildMash>0&&this.subWeaponC.ammo>0&&this.stats.lifeTime>15){
                             this.assort.buildMash=0
                             this.attack(3)
                             this.swapSubWeapons()
@@ -10864,7 +10871,7 @@ class player{
                     pos.length>0&&dist(this.position.x,this.position.y,pos[0],pos[1])<pos[2]&&this.effectiveId()>0&&(
                         this.effectiveId()<=game.gaming||game.level==23||game.level==26||game.level==27||game.level==33||game.level==101||game.level==105
                     )&&!game.attacker||
-                    this.effectiveId()>game.gaming&&rules.botResupply&&!(game.level==49&&game.pvp)&&!(game.level==89&&game.pvp)&&!(game.level==94&&game.pvp)&&!(game.level==131&&game.pvp)||
+                    this.effectiveId()>game.gaming&&rules.botResupply&&!(game.level==49&&game.pvp)&&!(game.level==89&&game.pvp)&&!(game.level==94&&game.pvp)&&!(game.level==131&&game.pvp)&&!(game.level==141&&game.pvp)||
                     game.attacker&&this.effectiveId()!=0||
                     this.storeWeapon
                 )
@@ -11421,7 +11428,7 @@ class player{
                     break
                 }
                 if(this.fort){
-                    this.id=(game.level==27||rules.teamMode)&&game.pvp?(this.id==-1?-1:3-this.id):game.level==22||game.level==100||game.level==140?0:-1
+                    this.id=(game.level==27||rules.teamMode&&game.level!=141)&&game.pvp?(this.id==-1?-1:3-this.id):game.level==22||game.level==100||game.level==140?0:-1
                     this.attacking=false
                     this.manage[1]=false
                     this.setColor()
@@ -12090,7 +12097,7 @@ class player{
                                 }
                             }
                         }
-                    }else if(game.level==39||game.level==42){
+                    }else if(game.level==39||game.level==42||game.level==141){
                         let max=game.edge[0]+game.edge[1]
                         let set=[0,0]
                         for(let a=0,la=entities.walls.length;a<la;a++){
@@ -12130,6 +12137,15 @@ class player{
                                 }
                             }
                             this.respawn()
+                            if(game.level==141){
+                                for(let a=0,la=entities.players.length;a<la;a++){
+                                    if(entities.players[a].life<=0&&entities.players[a].id==this.id){
+                                        //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:60)
+                                        //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:240)
+                                        entities.players[a].die.timer-=120
+                                    }
+                                }
+                            }
                             if(paraTrigger){
                                 this.parachute=true
                                 if(entities.players.length>playerLength){
@@ -14483,7 +14499,8 @@ class player{
             this.DOT.active=max(0,this.DOT.active-(this.id==0?1:2))
             let prev=this.life
             this.life=max(min(1,this.life),this.life-this.DOT.damage)
-            if(this.life<prev&&this.DOT.inflictor!=-1){
+            //if(this.life<prev&&this.DOT.inflictor!=-1){
+            if(this.life<prev&&this.DOT.inflictor!=-1&&this.DOT.inflictor.index!=this.index){
                 let change=prev-this.life
                 for(let a=0,la=entities.players.length;a<la;a++){
                     if(entities.players[a].index==this.DOT.inflictor.index){
@@ -14493,7 +14510,9 @@ class player{
                     }
                 }
             }
-            this.collect.time=max(this.collect.time,1/*150*/)
+            //this.collect.time=max(this.collect.time,150)
+            //this.collect.time=max(this.collect.time,1)
+            this.collect.time=max(this.collect.time,30)
         }else{
             this.DOT.damage=0
         }

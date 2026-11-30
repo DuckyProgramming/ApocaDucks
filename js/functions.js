@@ -211,7 +211,7 @@ function updateRules(){
         game.level==137||game.level==139
     rules.teamMode=menu.level==44||menu.level==65||menu.level==67||menu.level==76||menu.level==77||menu.level==78||menu.level==44||menu.level==65||menu.level==67||menu.level==76||
         menu.level==77||menu.level==78||menu.level==81||menu.level==88||menu.level==89&&game.pvp||menu.level==94&&game.pvp||menu.level==95||menu.level==98||menu.level==99||menu.level==132||
-        menu.level==133||menu.level==134||menu.level==135
+        menu.level==133||menu.level==134||menu.level==135||menu.level==141
     rules.backed=game.level==25||game.level==26||game.level==54||game.level==55||game.level==61||game.level==65||game.level==67||game.level==68||game.level==69||game.level==71||
         game.level==77||game.level==78||game.level==88||game.level==89||game.level==90||game.level==91||game.level==92||game.level==94||game.level==95||game.level==96||game.level==97||
         game.level==98||game.level==99||game.level==102||game.level==104||game.level==105||game.level==110||game.level==119||game.level==123||game.level==126||game.level==127||game.level==132||
@@ -239,7 +239,7 @@ function updateRules(){
         game.level==63||game.level==65||game.level==68||game.level==69||game.level==70||game.level==76||game.level==77||game.level==79||game.level==82||game.level==83||
         game.level==84||game.level==85||game.level==86||game.level==87||game.level==88||game.level==89||game.level==94||game.level==96||game.level==97||game.level==98||
         game.level==99||game.level==101||game.level==103||game.level==104||game.level==105||game.level==108||game.level==109||game.level==131||game.level==132||game.level==133||
-        game.level==135||game.level==138
+        game.level==135||game.level==138||game.level==141
     rules.overlay=game.level==19||game.level==22||game.level==23||game.level==24||game.level==25||game.level==26||game.level==27||game.level==28||game.level==29||game.level==30||
         game.level==31||game.level==32||game.level==33||game.level==34||game.level==35||game.level==36||game.level==37||game.level==38||game.level==39||game.level==40||
         game.level==41||game.level==42||game.level==43||game.level==44||game.level==45||game.level==47||game.level==49||game.level==50||game.level==51||game.level==52||
@@ -250,7 +250,8 @@ function updateRules(){
         game.level==96||game.level==97||game.level==98||game.level==99||game.level==100||game.level==101||game.level==103||game.level==104||game.level==105||game.level==106||
         game.level==108||game.level==109||game.level==110||game.level==111||game.level==112||game.level==113||game.level==114||game.level==117||game.level==118||game.level==119||
         game.level==120||game.level==121||game.level==122||game.level==123||game.level==124||game.level==125||game.level==126||game.level==127||game.level==128||game.level==129||
-        game.level==130||game.level==131||game.level==132||game.level==133||game.level==134||game.level==135||game.level==136||game.level==137||game.level==138||game.level==140
+        game.level==130||game.level==131||game.level==132||game.level==133||game.level==134||game.level==135||game.level==136||game.level==137||game.level==138||game.level==140||
+        game.level==141
     rules.picker=game.level==13||game.level==14||game.level==48||game.level==57||game.level==80||game.level==115||game.level==116
     rules.bust=game.level!=22&&game.level!=23&&game.level!=25&&game.level!=26&&game.level!=28&&game.level!=35&&game.level!=54&&game.level!=69&&game.level!=101&&game.level!=108&&
         game.level!=109
@@ -285,11 +286,11 @@ function updateRules(){
             ?0.5:
                 game.level==79||game.level==82
             ?0.1:
-                game.level==42
+                game.level==42||game.level==141
             ?2/3:
             1,
         bustMult:
-            game.level==19||game.level==31||game.level==42
+            game.level==19||game.level==31||game.level==42||game.level==141
             ?5:
             game.level==24||game.level==38||game.level==49||game.level==131
             ?2:
@@ -1930,7 +1931,7 @@ function generateLevel(info,layer){
         case 41: case 121:
             game.edge=[level[0].length*40,level.length*35]
         break
-        case 42:
+        case 42: case 141:
             game.edge=[level[0].length*46,level.length*40]
             game.tileset=[game.edge[0]/level[0].length,game.edge[1]/level.length]
             game.sectors=[
@@ -3655,7 +3656,7 @@ function generateLevel(info,layer){
         case 16:
             game.tilecolor[0]=[90,85,80]
         break
-        case 19: case 31: case 42:
+        case 19: case 31: case 42: case 141:
             game.tilecolor[0]=[90,85,105]
         break
         case 21:
@@ -3908,7 +3909,8 @@ function generateLevel(info,layer){
         game.level==75||game.level==76||game.level==77||game.level==79||game.level==82||game.level==83||game.level==85||game.level==86||game.level==87||game.level==88||
         game.level==89||game.level==90||game.level==91||game.level==92||game.level==94||game.level==95||game.level==96||game.level==97||game.level==99||game.level==102||
         game.level==103||game.level==104||game.level==105||game.level==107||game.level==110||game.level==111||game.level==113||game.level==119||game.level==120||game.level==122||
-        game.level==123||game.level==125||game.level==126||game.level==127||game.level==131||game.level==132||game.level==133||game.level==134||game.level==135||game.level==136,
+        game.level==123||game.level==125||game.level==126||game.level==127||game.level==131||game.level==132||game.level==133||game.level==134||game.level==135||game.level==136||
+        game.level==141,
 
         game.level==25||game.level==26||game.level==37||game.level==38||game.level==40||game.level==41||game.level==42||game.level==43||game.level==47||game.level==49||
         game.level==52||game.level==54||game.level==55||game.level==59||game.level==60||game.level==61||game.level==65||game.level==67||game.level==68||game.level==69||
@@ -3916,7 +3918,7 @@ function generateLevel(info,layer){
         game.level==88||game.level==89||game.level==90||game.level==91||game.level==92||game.level==94||game.level==95||game.level==96||game.level==97||game.level==98||
         game.level==99||game.level==102||game.level==103||game.level==104||game.level==105||game.level==107||game.level==110||game.level==111||game.level==113||game.level==119||
         game.level==120||game.level==122||game.level==123||game.level==125||game.level==126||game.level==127||game.level==131||game.level==132||game.level==133||game.level==133||
-        game.level==134||game.level==135||game.level==136,
+        game.level==134||game.level==135||game.level==136||game.level==141,
 
         game.level==25||game.level==26||game.level==30||game.level==36||game.level==56||game.level==73||game.level==88||game.level==104||game.level==105||game.level==117||
         game.level==128||game.level==132,
@@ -3927,7 +3929,7 @@ function generateLevel(info,layer){
         game.level==65||game.level==67||game.level==68||game.level==69||game.level==77||game.level==78||game.level==79||game.level==88||game.level==89||game.level==90||
         game.level==91||game.level==92||game.level==94||game.level==95||game.level==96||game.level==97||game.level==98||game.level==99||game.level==104||game.level==105||
         game.level==107||game.level==110||game.level==111||game.level==119||game.level==122||game.level==126||game.level==127||game.level==132||game.level==133||game.level==134||
-        game.level==135?
+        game.level==135||game.level==141?
         2:1
     ;g<lg;g++){
         for(let a=0,la=level.length;a<la;a++){
@@ -3968,12 +3970,12 @@ function generateLevel(info,layer){
                                 )&&(
                                     level[a][b-1]=='.'||
                                     level[a][b-1]=='@'&&level[a][b-2]=='@'&&level[a][b-3]=='@'&&(game.level==40||game.level==52||game.level==120)||
-                                    level[a][b-1]=='c'&&level[a][b-2]=='c'&&level[a][b-3]=='c'&&(game.level==40||game.level==42||game.level==52||game.level==54||game.level==120)||
-                                    level[a][b-1]=='<'&&game.level==42||
+                                    level[a][b-1]=='c'&&level[a][b-2]=='c'&&level[a][b-3]=='c'&&(game.level==40||game.level==42||game.level==52||game.level==54||game.level==120||game.level==141)||
+                                    level[a][b-1]=='<'&&(game.level==42||game.level==141)||
                                     a<la-2&&level[a+1][b]=='.'&&level[a+2][b+1]=='.'&&(game.level==89||game.level==90||game.level==94||game.level==133)||
                                     a<la-1&&level[a+1][b-1]=='.'&&level[a+1][b]=='['&&level[a][b-1]!='>'&&game.level==133
                                 )){
-                                    if(level[a][b+1]=='#'||game.level==42&&level[a+1][b]=='#'){
+                                    if(level[a][b+1]=='#'||(game.level==42||game.level==141)&&level[a+1][b]=='#'){
                                         for(let e=0,le=extent+1;e<le;e++){
                                             level[a+e]=level[a+e].substr(0,b+e)+']'+level[a+e].substr(b+e+1)
                                             if(reject.includes((a+e)*lb+(b+e))){
@@ -4036,13 +4038,13 @@ function generateLevel(info,layer){
                                     level[a][b+1]=='@'&&level[a][b+2]=='@'&&level[a][b+3]=='@'&&level[a][b+4]=='.'||
                                     level[a][b+1]=='%'&&level[a][b+2]=='%'&&level[a][b+3]=='%'&&level[a][b+4]=='.'||
                                     level[a][b+1]=='@'&&level[a][b+2]=='@'&&level[a][b+3]=='@'&&(game.level==40||game.level==52||game.level==120)||
-                                    level[a][b+1]=='c'&&level[a][b+2]=='c'&&level[a][b+3]=='c'&&(game.level==40||game.level==42||game.level==52||game.level==54||game.level==120)||
+                                    level[a][b+1]=='c'&&level[a][b+2]=='c'&&level[a][b+3]=='c'&&(game.level==40||game.level==42||game.level==52||game.level==54||game.level==120||game.level==141)||
                                     a<la-1&&level[a+1][b]=='.'&&(game.level==49||game.level==131)||
-                                    level[a][b+1]=='>'&&game.level==42||
+                                    level[a][b+1]=='>'&&(game.level==42||game.level==141)||
                                     a<la-1&&level[a+1][b+1]=='.'&&level[a+1][b]==']'&&level[a][b+1]!='<'&&(game.level==89||game.level==90||game.level==94||game.level==133)||
                                     a<la-2&&level[a+1][b]=='.'&&level[a+2][b-1]=='.'&&game.level==133
                                 )){
-                                    if(level[a][b-1]=='#'||(game.level==42||(game.level==67||game.level==77||game.level==78||game.level==95||game.level==96||game.level==97||game.level==98||game.level==99||game.level==134||game.level==135)&&(b>=lb/2+30||b<=lb/2-30)||game.level==68&&b>=30)&&level[a+1][b]=='#'){
+                                    if(level[a][b-1]=='#'||(game.level==42||game.level==141||(game.level==67||game.level==77||game.level==78||game.level==95||game.level==96||game.level==97||game.level==98||game.level==99||game.level==134||game.level==135)&&(b>=lb/2+30||b<=lb/2-30)||game.level==68&&b>=30)&&level[a+1][b]=='#'){
                                         for(let e=0,le=extent+1;e<le;e++){
                                             level[a+e]=level[a+e].substr(0,b-e)+'['+level[a+e].substr(b-e+1)
                                             if(reject.includes((a+e)*lb+(b-e))){
@@ -4214,7 +4216,7 @@ function generateLevel(info,layer){
                         game.level==86||game.level==87||game.level==88||game.level==89||game.level==90||game.level==91||game.level==92||game.level==93||game.level==94||game.level==95||
                         game.level==96||game.level==97||game.level==98||game.level==99||game.level==102||game.level==104||game.level==105||game.level==107||game.level==110||game.level==111||
                         game.level==113||game.level==119||game.level==120||game.level==121||game.level==122||game.level==123||game.level==125||game.level==126||game.level==127||game.level==131||
-                        game.level==132||game.level==133||game.level==133||game.level==134||game.level==135||game.level==136
+                        game.level==132||game.level==133||game.level==133||game.level==134||game.level==135||game.level==136||game.level==141
                     )&&!reject.includes(a*lb+b)){
                         let extent=0
                         for(let e=1,le=level.length-a;e<le;e++){
@@ -4275,7 +4277,7 @@ function generateLevel(info,layer){
                 break
                 case '@':
                     switch(game.level){
-                        case 25: case 26: case 42: case 82: case 83: case 85:
+                        case 25: case 26: case 42: case 82: case 83: case 85: case 141:
                             if(level[a][b+1]=='.'||level[a][b+2]=='.'||level[a][b+3]=='.'){
                                 entities.walls[0].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[0],game.tileset[1],48))
                             }else{
@@ -4473,7 +4475,7 @@ function generateLevel(info,layer){
                         case 78: case 79: case 81: case 82: case 83: case 84: case 85: case 86: case 88: case 91:
                         case 92: case 95: case 96: case 97: case 98: case 99: case 102: case 104: case 105: case 107:
                         case 110: case 111: case 117: case 119: case 120: case 121: case 122: case 123: case 124: case 125:
-                        case 126: case 127: case 128: case 131: case 134: case 135: case 136: case 137: case 138:
+                        case 126: case 127: case 128: case 131: case 134: case 135: case 136: case 137: case 138: case 141:
                             if(a<la-2&&level[a+1][b]=='a'&&level[a+2][b]=='a'&&(game.level==64||game.level==70||game.level==84||game.level==124||game.level==138)){
                                 clumper[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],(a+1.5)*game.tileset[1],game.tileset[0]*0.15,game.tileset[1]*3,7))
                             }else if(a<la-1&&level[a+1][b]=='a'&&(game.level==64||game.level==70||game.level==84||game.level==124||game.level==138)){
@@ -4702,7 +4704,7 @@ function generateLevel(info,layer){
                                 clumper[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]*0.7+a*game.tileset[1],game.tileset[0]*0.15,game.tileset[1]*0.6,7))
                             }
                         break
-                        case 40: case 42: case 52: case 120:
+                        case 40: case 42: case 52: case 120: case 141:
                             if(level[a][b-1]=='['||level[a][b-1]=='>'){
                                 clumper[0].push(new wall(graphics.main,b*game.tileset[0],(a+0.15)*game.tileset[1],game.tileset[0]*2,game.tileset[1]*0.3,24))
                             }else if(level[a][b+1]==']'||level[a][b+1]=='<'){
@@ -5206,6 +5208,7 @@ function generateLevel(info,layer){
                         case 15: case 18: case 20: case 21: case 25: case 26: case 30: case 32: case 33: case 34:
                         case 38: case 40: case 41: case 42: case 45: case 47: case 50: case 60: case 69: case 74:
                         case 75: case 104: case 105: case 114: case 118: case 121: case 122: case 125: case 132: case 137:
+                        case 141:
                             entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,16))
                             cluster=game.classWeapon?3:game.peakWeapon?1:game.level==38||rules.dm?0:game.level==27&&game.pvp?0:floor(random(1.5))
                             entities.walls[1][entities.walls[1].length-1].weapon=weaponize(cluster)
@@ -5273,7 +5276,7 @@ function generateLevel(info,layer){
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]*0.75+b*game.tileset[0],game.tileset[1]*0.75+a*game.tileset[1],game.tileset[0]*0.5,game.tileset[1]*0.5,43))
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]*0.25+b*game.tileset[0],game.tileset[1]*0.5+a*game.tileset[1],game.tileset[0]*0.5,game.tileset[1],43))
                         break
-                        case 42:
+                        case 42: case 141:
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+(a-0.25)*game.tileset[1],game.tileset[0],game.tileset[1]*0.5,1))
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]/2+(b-0.25)*game.tileset[0],game.tileset[1]/2+(a+0.25)*game.tileset[1],game.tileset[0]*0.5,game.tileset[1]*0.5,21))
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]/2+(b+0.25)*game.tileset[0],game.tileset[1]/2+(a+0.25)*game.tileset[1],game.tileset[0]*0.5,game.tileset[1]*0.5,20))
@@ -5630,6 +5633,7 @@ function generateLevel(info,layer){
                         case 49: case 52: case 54: case 55: case 65: case 67: case 77: case 78: case 82: case 83:
                         case 85: case 88: case 91: case 92: case 95: case 100: case 101: case 103: case 105: case 107:
                         case 111: case 119: case 120: case 126: case 131: case 132: case 134: case 135: case 136: case 140:
+                        case 141:
                             entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],(a+0.5)*game.tileset[1],game.tileset[0],game.tileset[1],35))
                         break
                         case 29:
@@ -5710,7 +5714,7 @@ function generateLevel(info,layer){
                         case 70: case 74: case 75: case 79: case 84: case 86: case 87: case 92: case 100: case 101:
                         case 102: case 103: case 104: case 105: case 106: case 107: case 108: case 109: case 110: case 111:
                         case 112: case 113: case 114: case 118: case 119: case 120: case 121: case 123: case 124: case 125:
-                        case 127: case 128: case 129: case 130: case 131: case 132: case 137: case 138: case 140:
+                        case 127: case 128: case 129: case 130: case 131: case 132: case 137: case 138: case 140: case 141:
                             if(!duel.trigger){
                                 entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,57))
                             }
@@ -6292,7 +6296,7 @@ function generateLevel(info,layer){
                                 clumper[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[0]*0.15,game.tileset[1],7))
                             }
                         break
-                        case 42:
+                        case 42: case 141:
                             if(b<lb/2){
                                 entities.walls[0].push(new wall(graphics.main,game.tileset[0]*0.5+b*game.tileset[0],game.tileset[1]*0.5+a*game.tileset[1],game.tileset[0],game.tileset[1],47))
                                 entities.walls[0].push(new wall(graphics.main,game.tileset[0]*0.5+b*game.tileset[0],game.tileset[1]*0.5+a*game.tileset[1],game.tileset[0],game.tileset[1],17))
@@ -7960,6 +7964,9 @@ function generateLevel(info,layer){
                 1.0,color(35,25,55)
             )
         break
+        case 141:
+            game.index=0
+        break
     }
     if(rules.dm){
         game.index=0
@@ -7969,7 +7976,7 @@ function generateLevel(info,layer){
     let shifter=0
     if(game.level==23||game.level==26||game.level==28||game.level==32||game.level==33||game.level==63||game.level==101||game.level==103||game.level==105||game.level==132){
         shifter=floor(random(0,4))
-    }else if(game.level==39||game.level==42){
+    }else if(game.level==39||game.level==42||game.level==141){
         shifter=floor(random(0,6))
     }else if(game.level==43||game.level==49||game.level==84||game.level==85||game.level==89||game.level==94||game.level==131){
         shifter=floor(random(0,5))
@@ -7995,7 +8002,7 @@ function generateLevel(info,layer){
                 }
             }
             let postC=(game.level==27?c%5:c)
-            let encode=rules.teamMode?'q':game.traitor&&game.traitorKey==c&&!rules.picker?getKey(floor(random(6,12))):game.level==89||game.level==94?'12345'[(postC+shifter)%5]:game.level==43||game.level==49||game.level==84||game.level==85||game.level==131?'qwert'[(postC+shifter)%5]:game.level==39||game.level==42?'qwerty'[(postC+shifter)%5]:(game.level==23||game.level==26||game.level==28||game.level==32||game.level==33||game.level==63||game.level==101||game.level==105||game.level==132)&&postC<4?'qwer'[(postC+shifter)%4]:'qwerty'[postC%6]
+            let encode=rules.teamMode?'q':game.traitor&&game.traitorKey==c&&!rules.picker?getKey(floor(random(6,12))):game.level==89||game.level==94?'12345'[(postC+shifter)%5]:game.level==43||game.level==49||game.level==84||game.level==85||game.level==131?'qwert'[(postC+shifter)%5]:game.level==39||game.level==42||game.level==141?'qwerty'[(postC+shifter)%5]:(game.level==23||game.level==26||game.level==28||game.level==32||game.level==33||game.level==63||game.level==101||game.level==105||game.level==132)&&postC<4?'qwer'[(postC+shifter)%4]:'qwerty'[postC%6]
             for(let a=0,la=level.length;a<la;a++){
                 for(let b=0,lb=level[a].length;b<lb;b++){
                     if(game.attacker&&game.level!=13&&game.level!=14&&game.level!=48&&game.level!=57){
@@ -8039,7 +8046,7 @@ function generateLevel(info,layer){
                             if(game.level==13||game.level==14||game.level==48||game.level==57||game.level==80||game.level==115||game.level==116){
                                 entities.players[entities.players.length-1].weaponType=-1
                             }
-                            if(game.level==19||game.level==42){
+                            if(game.level==19||game.level==42||game.level==141){
                                 entities.players[entities.players.length-1].position.x=game.edge[0]/2+random(-300,300)
                                 entities.players[entities.players.length-1].position.y=0
                                 if(entities.players.length>playerLength){
@@ -10278,6 +10285,155 @@ function generateLevel(info,layer){
             }
             game.point=[-1,-1,-1]
         break
+        case 141:
+            if(game.pvp){
+                game.firstGen=false
+                let split=[[],[],[],[],[]]
+                let possible=range(0,game.players)
+                //for(let b=0,lb=4;b<lb;b++){
+                for(let b=0,lb=2;b<lb;b++){
+                    //for(let a=0,la=game.players/5;a<la;a++){
+                    for(let a=0,la=game.players/3;a<la;a++){
+                        let index=floor(random(0,possible.length))
+                        split[b].push(possible[index])
+                        possible.splice(index,1)
+                    }
+                }
+                //let typeList=[range(0,10),range(0,10),range(0,10),range(0,10),range(0,10)]
+                let typeList=[range(0,10),range(0,10),range(0,10)]
+                if(game.players>50){
+                    typeList[0].push(...range(0,10))
+                    typeList[1].push(...range(0,10))
+                    typeList[2].push(...range(0,10))
+                    //typeList[3].push(...range(0,10))
+                    //typeList[4].push(...range(0,10))
+                }
+                //if(game.players==30){
+                if(game.players==18){
+                    //typeList=[[0,0,1,1,3,6],[0,0,1,1,3,6],[0,0,1,1,3,6],[0,0,1,1,3,6],[0,0,1,1,3,6]]
+                    typeList=[[0,0,1,1,3,6],[0,0,1,1,3,6],[0,0,1,1,3,6]]
+                }
+                let num=12
+                let options=range(0,10)
+                let classPick=[]
+                for(let a=0,la=3;a<la;a++){
+                    let index=floor(random(0,options.length))
+                    classPick.push(options[index])
+                    options.splice(index,1)
+                }
+                classPick=game.classPick.length>0?game.classPick:classPick
+                //options=[range(0,num),range(0,num),range(0,num),range(0,num),range(0,num)]
+                options=[range(0,num),range(0,num),range(0,num)]
+                for(let a=0,la=game.players;a<la;a++){
+                    //let team=split[3].includes(a)?4:split[2].includes(a)?3:split[1].includes(a)?2:split[0].includes(a)?1:0
+                    let team=split[1].includes(a)?2:split[0].includes(a)?1:0
+                    entities.players[a].id=team+1
+                    entities.players[a].setColor()
+                    entities.players[a].base.position.x=random(0,game.edge[0])
+                    entities.players[a].base.position.y=0
+                    entities.players[a].position.x=entities.players[a].base.position.x
+                    entities.players[a].position.y=entities.players[a].base.position.y
+                    if(game.classWeapon){
+                        //DO NOT change the 10s here! they represent 10 classes, not 10 variants!
+                        if(duel.trigger&&duel.experiment[0]!=-1){
+                            let index=floor(random(0,typeList[team].length))
+                            let tick=typeList[team][index]
+                            if(team==0){
+                                entities.players[a].assort.storeSubWeapon=[]
+                                entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][duel.experiment[0]][0][duel.experiment[1][0]==-1?tick%listing[4][duel.experiment[0]][0].length:duel.experiment[1][0]],types.player)
+                                entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][duel.experiment[0]][1][duel.experiment[1][1]==-1?tick%listing[4][duel.experiment[0]][1].length:duel.experiment[1][1]],types.player)
+                                if(listing[4][duel.experiment[0]].length>=3){
+                                    entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][duel.experiment[0]][1][duel.experiment[1][2]==-1?tick%listing[4][duel.experiment[0]][2].length:duel.experiment[1][2]],types.player)
+                                }
+                                game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:duel.experiment[0]}]
+                                entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+duel.experiment[0])
+                            }else{
+                                entities.players[a].assort.storeSubWeapon=[]
+                                entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][tick][0][0],types.player)
+                                entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][tick][1][0],types.player)
+                                if(listing[4][tick].length>=3){
+                                    entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][tick][2][floor(random(0,listing[4][tick][2].length))],types.player)
+                                }
+                                game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:tick}]
+                                entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+tick)
+                            }
+                            typeList[team].splice(index,1)
+                        }else if(game.weapon[0][0]==findName('PlayerClassWars',types.player)){
+                            let tick=classPick[team]
+                            if(tick==10){
+                                let tick=teamTick[team]
+                                entities.players[a].assort.storeSubWeapon=[]
+                                entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][tick][0][floor(random(0,listing[4][tick][0].length))],types.player)
+                                entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][tick][1][floor(random(0,listing[4][tick][1].length))],types.player)
+                                if(listing[4][tick].length>=3){
+                                    entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][tick][2][floor(random(0,listing[4][tick][2].length))],types.player)
+                                }
+                                game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:tick}]
+                                entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+tick)
+                            }else{
+                                entities.players[a].assort.storeSubWeapon=[]
+                                entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][tick][0][floor(random(0,listing[4][tick][0].length))],types.player)
+                                entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][tick][1][floor(random(0,listing[4][tick][1].length))],types.player)
+                                if(listing[4][tick].length>=3){
+                                    entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][tick][2][floor(random(0,listing[4][tick][2].length))],types.player)
+                                }
+                                game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:tick}]
+                                entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+tick)
+                            }
+                        }else if(a<game.gaming){
+                            let tick=-1
+                            if(game.weapon[a][0]==findName('PlayerRandomClass',types.player)){
+                                tick=floor(random(0,10))
+                            }else if(game.weapon[a][0]>=findName('PlayerRandomScout',types.player)&&game.weapon[a][0]<findName('PlayerRandomScout',types.player)+10){
+                                tick=game.weapon[a][0]-findName('PlayerRandomScout',types.player)
+                            }
+                            if(tick==-1){
+                                entities.players[a].newWeaponSet(game.weapon[a][0])
+                                if(typeList[team].includes((game.weapon[a][0]-findName('PlayerScoutW',types.player))%10)){
+                                    typeList[team].splice(typeList[team].indexOf((game.weapon[a][0]-findName('PlayerScoutW',types.player))%10),1)
+                                }
+                            }else{
+                                entities.players[a].assort.storeSubWeapon=[]
+                                entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][tick][0][floor(random(0,listing[4][tick][0].length))],types.player)
+                                entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][tick][1][floor(random(0,listing[4][tick][1].length))],types.player)
+                                if(listing[4][tick].length>=3){
+                                    entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][tick][2][floor(random(0,listing[4][tick][2].length))],types.player)
+                                }
+                                game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:tick}]
+                                entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+tick)
+                                if(typeList[team].includes(tick)){
+                                    typeList[team].splice(typeList[team].indexOf(tick),1)
+                                }
+                            }
+                        }else{
+                            let index=floor(random(0,typeList[team].length))
+                            let tick=typeList[team][index]
+                            entities.players[a].assort.storeSubWeapon=[]
+                            entities.players[a].assort.storeSubWeapon[0]=findName(listing[4][tick][0][floor(random(0,listing[4][tick][0].length))],types.player)
+                            entities.players[a].assort.storeSubWeapon[1]=findName(listing[4][tick][1][floor(random(0,listing[4][tick][1].length))],types.player)
+                            if(listing[4][tick].length>=3){
+                                entities.players[a].assort.storeSubWeapon[2]=findName(listing[4][tick][2][floor(random(0,listing[4][tick][2].length))],types.player)
+                            }
+                            game.loadout[entities.players[a].index]=[{main:entities.players[a].assort.storeSubWeapon,class:tick}]
+                            entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+tick)
+                            typeList[team].splice(index,1)
+                        }
+                    }else{
+                        entities.players[a].newWeapon()
+                    }
+                    entities.players[a].assort.storeWeapon=entities.players[a].type
+                }
+            }
+            ticker=0
+            for(let a=0,la=entities.walls[1].length;a<la;a++){
+                if(entities.walls[1][a].type==31||entities.walls[1][a].type==33||entities.walls[1][a].type==36){
+                    entities.walls[1][a].pos=[2,6,3,1,5,4,7,0,9,8][ticker]
+                    entities.players[entities.walls[1][a].index].pos=[2,6,3,1,5,4,7,0,9,8][ticker]
+                    ticker++
+                }
+            }
+            game.point=[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]
+        break
     }
     if(entities.players.filter(player=>player.id>=0).length<game.players){
         print(`Player Spawning Failed`)
@@ -10321,7 +10477,7 @@ function generateLevel(info,layer){
     }else if((!rules.teamMode||duel.experiment[0]==-1)&&duel.trigger){
         for(let a=0,la=duel.sets.length;a<la;a++){
             game.loadout[a]=[
-                {main:duel.sets[a].map((item,index)=>findName(listing[4][duel.numKey[a]][index][item],types.player)),class:duel.numKey[a]}
+                {main:duel.sets[a].slice(0,min(duel.sets[a].length,listing[4][duel.numKey[a]].length)).map((item,index)=>findName(listing[4][duel.numKey[a]][index][item%listing[4][duel.numKey[a]][index].length],types.player)),class:duel.numKey[a]}
             ]
             entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+duel.numKey[a])
         }
@@ -10435,10 +10591,10 @@ function newWave(){
             (game.level==8?(game.attacker?0.5:1.5):1)*
             (game.level==16?0.1:1)*
             (game.level==17?(game.attacker?0.4:1):1)*
-            (game.level==19||game.level==31||game.level==42&&!game.pvp?2.5:1)*
+            (game.level==19||game.level==31||(game.level==42||game.level==141)&&!game.pvp?2.5:1)*
             (game.level==29||game.level==37?(types.mission[game.mission].wave.length==1?0.3:1.8):1)*
             (game.level==32||game.level==33?1.2:1)*
-            (game.level==42?0.5:1)*
+            (game.level==42||game.level==141?0.5:1)*
             (game.level==108||game.level==136?1.25:1)*
             (game.peakWeapon?2:1)*
             (game.classWeapon?1.2:1)*
@@ -11117,7 +11273,7 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                     time=game.stack[0][2]
                 }
                 if(game.stack.length>0&&game.stack[0][1]!='Wait'){
-                    if(game.level==42&&game.pvp){
+                    if((game.level==42||game.level==141)&&game.pvp){
                         deployer.spawn.push(new player(layer,0,0,0,0,[],true,findName(game.stack[0][1],types.player),game.index))
                         game.index++
                         game.spawnIndex++
@@ -11209,7 +11365,7 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                                             entities.players[entities.players.length-1].position.x=[max(1000,entities.players[floor(random(0,game.players))].position.x+random(-240,240)),random(entities.players[floor(random(0,game.players))].position.x,game.edge[0])][floor(random(0,2))]
                                             entities.players[entities.players.length-1].position.y=1000
                                             entities.players[entities.players.length-1].parachute=true
-                                        }else if((game.level==19||game.level==42)&&floor(random(0,6))==0){
+                                        }else if((game.level==19||game.level==42||game.level==141)&&floor(random(0,6))==0){
                                             entities.players[entities.players.length-1].position.x=game.edge[0]/2+random(-800,800)
                                             entities.players[entities.players.length-1].position.y=0
                                             entities.players[entities.players.length-1].parachute=true
@@ -11258,7 +11414,7 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                     (game.level==15||game.level==18?(game.spawnIndex%6==0?5:0.5):1)*
                     (game.level==16&&game.spawnIndex>10?4:1)*
                     ((game.level==20||game.level==21)&&game.spawnIndex>5?2:1)*
-                    (game.level==19||game.level==42&&!game.pvp?0.625:1)*
+                    (game.level==19||(game.level==42||game.level==141)&&!game.pvp?0.625:1)*
                     (game.level==22?constrain(0.75+0.025*total,1,1.5):1)*
                     (game.level==25?constrain(0.4+0.02*total,0.8,1):1)*
                     (game.level==100||game.level==140?constrain(0.7+0.025*total,1,1.5):1)*
@@ -11276,7 +11432,7 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                     g=lg
                 }
             }
-        }else if(game.level==42&&deployer.spawn.length>0){
+        }else if((game.level==42||game.level==141)&&deployer.spawn.length>0){
             let loc=[0,0]
             if(floor(random(0,3))==0){
                 loc[0]=game.edge[0]*random(1/3,2/3)
@@ -11399,7 +11555,8 @@ function initialGraphics(){
         menu.level==96||menu.level==97||menu.level==98||menu.level==99||menu.level==100||menu.level==101||menu.level==103||menu.level==104||menu.level==105||menu.level==106||
         menu.level==108||menu.level==109||menu.level==110||menu.level==111||menu.level==112||menu.level==113||menu.level==114||menu.level==117||menu.level==118||menu.level==119||
         menu.level==120||menu.level==121||menu.level==122||menu.level==123||menu.level==124||menu.level==125||menu.level==126||menu.level==127||menu.level==128||menu.level==129||
-        menu.level==130||menu.level==131||menu.level==132||menu.level==133||menu.level==134||menu.level==135||menu.level==136||menu.level==137||menu.level==138||menu.level==140
+        menu.level==130||menu.level==131||menu.level==132||menu.level==133||menu.level==134||menu.level==135||menu.level==136||menu.level==137||menu.level==138||menu.level==140||
+        menu.level==141
     ){
         graphics.overlay.push(createGraphics(width,(menu.players>5&&!rules.teamMode?400:200)*width/1500))
         graphics.overlay[0].scale(width/1200)
