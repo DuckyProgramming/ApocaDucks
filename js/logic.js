@@ -1,5 +1,6 @@
 player.prototype.logic=function(){
     this.respawned=false
+    this.target.full=-1
     if(game.attacker&&this.id==0&&!this.free&&!this.playerData.name.includes('Buster')){
         let targets=[]
         this.manage[1]=false
@@ -20585,7 +20586,8 @@ player.prototype.logic=function(){
         (lsin(this.direction.main)<0&&this.target.position.x<this.position.x||lsin(this.direction.main)>0&&this.target.position.x>this.position.x)&&
         abs(this.target.position.y-this.position.y)<50
         ||
-        this.target.full.fort&&abs(this.position.x-this.target.position.x)<200&&
+        this.target.full!=-1&&this.target.full.fort&&
+        abs(this.position.x-this.target.position.x)<200&&
         (lsin(this.direction.main)<0&&this.target.position.x<this.position.x||lsin(this.direction.main)>0&&this.target.position.x>this.position.x)
         ?-1:
         this.position.x>this.target.position.x?0:1

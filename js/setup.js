@@ -672,11 +672,13 @@ function mouseClicked(){
                                                 if(inPointBox({position:mouse},{position:{x:pos[0]-37.5,y:pos[1]},width:75,height:45})){
                                                     menu.level=42
                                                     game.classicWeapon=true
+                                                    game.pvp=true
                                                 }else{
                                                     menu.level=141
                                                     menu.players*=6
+                                                    game.pvp=true
+                                                    instant()
                                                 }
-                                                game.pvp=true
                                                 //nuclearmountain
                                             break
                                         }

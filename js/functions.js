@@ -11432,7 +11432,8 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                     g=lg
                 }
             }
-        }else if((game.level==42||game.level==141)&&deployer.spawn.length>0){
+        //}else if((game.level==42||game.level==141)&&deployer.spawn.length>0){
+        }else if(game.level==42&&deployer.spawn.length>0){
             let loc=[0,0]
             if(floor(random(0,3))==0){
                 loc[0]=game.edge[0]*random(1/3,2/3)
