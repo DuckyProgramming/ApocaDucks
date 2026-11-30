@@ -16310,7 +16310,8 @@ class wall{
                                                             break
                                                             case 141:
                                                                 entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,800,1800,0,c.index))
-                                                                if(c.id>0&&c.id<=game.gaming){
+                                                                //if(c.id>0&&c.id<=game.gaming){
+                                                                if(c.effectiveId()>0&&c.effectiveId()<=game.gaming){
                                                                     for(let e=0,le=entities.players.length;e<le;e++){
                                                                         if(entities.players[e].index==c.index){
                                                                             entities.players[e].disable=true

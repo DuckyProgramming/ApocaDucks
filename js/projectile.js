@@ -10867,11 +10867,13 @@ class projectile{
 						/*let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.5:1)
 						entities.players[b].takeDamage(dmg)*/
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff
+						entities.players[b].takeDamage(dmg)
 						entities.players[b].generalizedTake(this)
 						if(entities.players[b].index!=this.index){
 							//total533+=dmg*(entities.players[b].id==0?0.5:1)
-							total533+=dmg*0.5
+							//total533+=dmg*0.5
+							total533+=dmg
 						}
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
 						//if(entities.players[b].jump.time==0||entities.players[b].assort.stickyJump){

@@ -12117,9 +12117,17 @@ class player{
                             this.base.position.x=set[0]
                             this.base.position.y=set[1]-40
                             this.respawn()
+                            if(game.level==141){
+                                for(let a=0,la=entities.players.length;a<la;a++){
+                                    if(entities.players[a].life<=0&&entities.players[a].id==this.id){
+                                        entities.players[a].die.timer-=60
+                                    }
+                                }
+                            }
                         }else if(game.pvp){
                             let playerLength=entities.players.length
-                            let key=this.position.x<game.edge[0]*0.5?'qy'[floor(random(0,1.5))]:'yq'[floor(random(0,1.5))]
+                            let piv=game.level==141?1.25:1.5
+                            let key=this.position.x<game.edge[0]*0.5?'qy'[floor(random(0,piv))]:'yq'[floor(random(0,piv))]
                             let paraTrigger=false
                             for(let a=0,la=levels[game.level].length;a<la;a++){
                                 for(let b=0,lb=levels[game.level][a].length;b<lb;b++){
