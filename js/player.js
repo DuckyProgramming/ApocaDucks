@@ -2837,12 +2837,15 @@ class player{
         }else{
             possible=entities.players.filter(player=>player.id>0&&!player.fort&&player.life>0&&!player.construct)
         }*/
-        possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.life>0&&!player.construct&&player.sidekick)
+        //possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.life>0&&!player.construct&&player.sidekick)
+        possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.die.objectiveTimer<30&&!player.construct&&player.sidekick)
         if(possible.length<=0){
-            possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.life>0&&!player.construct)
+            //possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.life>0&&!player.construct)
+            possible=entities.players.filter(player=>player.id==this.id&&!player.fort&&player.die.objectiveTimer<30&&!player.construct)
         }
         if(possible.length<=0&&!game.pvp){
-            possible=entities.players.filter(player=>player.id>0&&!player.fort&&player.life>0&&!player.construct)
+            //possible=entities.players.filter(player=>player.id>0&&!player.fort&&player.life>0&&!player.construct)
+            possible=entities.players.filter(player=>player.id>0&&!player.fort&&player.die.objectiveTimer<30&&!player.construct)
         }
         if(possible.length<=0){
             return this
@@ -3098,7 +3101,7 @@ class player{
                             valid=false
                         }
                     break
-                    case 42: case 141:
+                    case 42:
                         local=0
                         for(let a=0,la=entities.players.length;a<la;a++){
                             if(entities.players[a].fort&&abs(entities.players[a].pos-this.pos)==1&&entities.players[a].id==this.id&&this.id>0&&this.pos!=9&&entities.players[a].pos!=9){
@@ -3106,6 +3109,7 @@ class player{
                             }
                         }
                         if(local==2&&this.pos!=4){
+                        //if(local==2){
                             valid=false
                         }
                     break
@@ -3150,6 +3154,17 @@ class player{
                             }
                         }
                         if(local>=1||game.time>36000){
+                            valid=false
+                        }
+                    break
+                    case 141:
+                        local=0
+                        for(let a=0,la=entities.players.length;a<la;a++){
+                            if(entities.players[a].fort&&abs(entities.players[a].pos-this.pos)==1&&entities.players[a].id==this.id&&this.id>0&&this.pos!=9&&entities.players[a].pos!=9){
+                                local++
+                            }
+                        }
+                        if(local==2&&!(this.pos==4&&game.point[4]!=game.point[9])){
                             valid=false
                         }
                     break
@@ -9227,6 +9242,10 @@ class player{
         if(game.level==84){
             this.multLife(0.75)
         }
+        if(game.level==141){
+            //this.multLife(2)
+            this.multLife(game.players/20)
+        }
     }
     validTarget(target){
         return (
@@ -12097,7 +12116,7 @@ class player{
                                 }
                             }
                         }
-                    }else if(game.level==39||game.level==42||game.level==141){
+                    }else if(game.level==39||game.level==42){
                         let max=game.edge[0]+game.edge[1]
                         let set=[0,0]
                         for(let a=0,la=entities.walls.length;a<la;a++){
@@ -12117,16 +12136,9 @@ class player{
                             this.base.position.x=set[0]
                             this.base.position.y=set[1]-40
                             this.respawn()
-                            if(game.level==141){
-                                for(let a=0,la=entities.players.length;a<la;a++){
-                                    if(entities.players[a].life<=0&&entities.players[a].id==this.id){
-                                        entities.players[a].die.timer-=60
-                                    }
-                                }
-                            }
                         }else if(game.pvp){
                             let playerLength=entities.players.length
-                            let piv=game.level==141?1.25:1.5
+                            let piv=1.5
                             let key=this.position.x<game.edge[0]*0.5?'qy'[floor(random(0,piv))]:'yq'[floor(random(0,piv))]
                             let paraTrigger=false
                             for(let a=0,la=levels[game.level].length;a<la;a++){
@@ -12145,15 +12157,6 @@ class player{
                                 }
                             }
                             this.respawn()
-                            if(game.level==141){
-                                for(let a=0,la=entities.players.length;a<la;a++){
-                                    if(entities.players[a].life<=0&&entities.players[a].id==this.id){
-                                        //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:60)
-                                        //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:240)
-                                        entities.players[a].die.timer-=120
-                                    }
-                                }
-                            }
                             if(paraTrigger){
                                 this.parachute=true
                                 if(entities.players.length>playerLength){
@@ -12794,6 +12797,76 @@ class player{
                             game.respawners[this.id-1]++
                             if(this.die.timer>960){
                                 this.respawn()
+                            }
+                        }
+                    }else if(game.level==141){
+                        let max=game.edge[0]+game.edge[1]
+                        let set=[0,0]
+                        let all=[]
+                        for(let a=0,la=entities.walls.length;a<la;a++){
+                            for(let b=0,lb=entities.walls[a].length;b<lb;b++){
+                                if(
+                                    (entities.walls[a][b].type==31||entities.walls[a][b].type==36)&&
+                                    (entities.walls[a][b].owner==this.id||entities.walls[a][b].owner>0&&this.id>0&&!game.pvp)
+                                ){
+                                    if(dist(entities.walls[a][b].position.x,entities.walls[a][b].position.y,this.position.x,this.position.y)<max){
+                                        max=dist(entities.walls[a][b].position.x,entities.walls[a][b].position.y,this.position.x,this.position.y)
+                                        set[0]=entities.walls[a][b].position.x
+                                        set[1]=entities.walls[a][b].position.y
+                                    }
+                                    all.push([entities.walls[a][b].position.x,entities.walls[a][b].position.y])
+                                }
+                            }
+                        }
+                        if(floor(random(0,2))==0&&all.length>0){
+                            set=randin(all)
+                        }
+                        if(max<game.edge[0]+game.edge[1]){
+                            this.base.position.x=set[0]
+                            this.base.position.y=set[1]-40
+                            this.respawn()
+                            for(let a=0,la=entities.players.length;a<la;a++){
+                                if(entities.players[a].life<=0&&entities.players[a].id==this.id){
+                                    //entities.players[a].die.timer-=60
+                                    entities.players[a].die.timer-=120
+                                }
+                            }
+                        }else if(game.pvp){
+                            let playerLength=entities.players.length
+                            let piv=1.25
+                            let key=this.position.x<game.edge[0]*0.5?'qy'[floor(random(0,piv))]:'yq'[floor(random(0,piv))]
+                            let paraTrigger=false
+                            for(let a=0,la=levels[game.level].length;a<la;a++){
+                                for(let b=0,lb=levels[game.level][a].length;b<lb;b++){
+                                    if(levels[game.level][a][b]==key){
+                                        this.base.position.x=game.tileset[0]*(b+0.5)
+                                        this.base.position.y=game.tileset[1]*(a+0.5)
+                                        if(floor(random(0,2))==0&&game.level!=39){
+                                            this.base.position.x=game.edge[0]/2+random(-800,800)
+                                            this.base.position.y=0
+                                            paraTrigger=true
+                                        }
+                                        a=la
+                                        b=lb
+                                    }
+                                }
+                            }
+                            this.respawn()
+                            for(let a=0,la=entities.players.length;a<la;a++){
+                                if(entities.players[a].life<=0&&entities.players[a].id==this.id){
+                                    //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:60)
+                                    //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:240)
+                                    //entities.players[a].die.timer-=60
+                                    entities.players[a].die.timer-=120
+                                }
+                            }
+                            if(paraTrigger){
+                                this.parachute=true
+                                if(entities.players.length>playerLength){
+                                    for(let a=playerLength,la=entities.players.length;a<la;a++){
+                                        entities.players[a].parachute=true
+                                    }
+                                }
                             }
                         }
                     }else{

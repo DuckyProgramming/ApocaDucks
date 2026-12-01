@@ -235,7 +235,13 @@ player.prototype.logic=function(){
         this.target.position.y=game.edge[1]
         this.manage[1]=false
         for(let a=0,la=entities.players.length;a<la;a++){
-            if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*(entities.players[a].fort?1000:500)&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
+            //if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*(entities.players[a].fort?1000:500)&&!(game.level==31&&entities.players[a].position.x<this.position.x-200)&&abs(this.position.y-entities.players[a].position.y)<abs(this.position.x-entities.players[a].position.x)*0.3+25&&entities.players[a].life>0){
+            if(
+                this.validTarget(entities.players[a])&&
+                abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*(entities.players[a].fort?1000:500)&&
+                !(game.level==31&&entities.players[a].position.x<this.position.x-200)&&
+                abs(this.position.y-entities.players[a].position.y)<min(250,abs(this.position.x-entities.players[a].position.x)*0.3+25)&&entities.players[a].life>0
+            ){
                 //targets.push([entities.players[a].position.x,entities.players[a].position.y])
                 targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
             }

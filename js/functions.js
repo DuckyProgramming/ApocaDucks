@@ -10333,6 +10333,8 @@ function generateLevel(info,layer){
                     entities.players[a].base.position.y=0
                     entities.players[a].position.x=entities.players[a].base.position.x
                     entities.players[a].position.y=entities.players[a].base.position.y
+                    entities.players[a].velocity.x=0
+                    entities.players[a].velocity.y=random(-5,5)
                     if(game.classWeapon){
                         //DO NOT change the 10s here! they represent 10 classes, not 10 variants!
                         if(duel.trigger&&duel.experiment[0]!=-1){

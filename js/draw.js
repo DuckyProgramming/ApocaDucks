@@ -1706,7 +1706,7 @@ function mainloop(){
                             case 68: case 69: case 70: case 76: case 77: case 78: case 79: case 82: case 83: case 84:
                             case 85: case 86: case 88: case 89: case 94: case 95: case 96: case 97: case 98: case 99:
                             case 100: case 101: case 103: case 104: case 105: case 108: case 109: case 131: case 132: case 133:
-                            case 134: case 135: case 138: case 140:
+                            case 134: case 135: case 138: case 140: case 141:
                                 if(game.margin){
                                     graphics.main[a].noFill()
                                     graphics.main[a].stroke(255)

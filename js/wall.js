@@ -11949,13 +11949,14 @@ class wall{
                             game.level==131||game.level==140?3:
                             1
                         )*
-                        //(this.type==32&&game.level==42?2/3:1)*
-                        (this.type==32&&(game.level==42||game.level==141)?2/3:1)*
+                        (this.type==32&&game.level==42?2/3:1)*
+                        //(this.type==32&&(game.level==42||game.level==141)?2/3:1)*
                         (this.type==35&&game.level==42?1/6:1)*
                         (this.type==35&&(game.level==55||game.level==119)?2:1)*
                         /*(this.type==32&&game.level==141?8/3:1)*
-                        (this.type==35&&game.level==141?2/3:1)*/
-                        (this.type==35&&game.level==141?4/3:1)
+                        (this.type==35&&game.level==141?2/3:1)
+                        (this.type==35&&game.level==141?4/3:1)*/
+                        ((this.type==32||this.type==35)&&game.level==141?4/3:1)
                     }
                 }else if(game.level==42&&this.type==32){
                     this.reload--
@@ -14381,6 +14382,7 @@ class wall{
                             case 9:
                                 this.recharge=1800-(game.gaming-1)*300
                                 c.life=min(max(c.life,c.base.life),c.life+c.base.life/2)
+                                c.clean()
                                 switch(game.level){
                                     case 6:
                                         this.type=[8,12][floor(random(0,2))]
@@ -14689,7 +14691,7 @@ class wall{
                             case 31:
                                 if(c.name!='Buster'&&!c.construct&&!c.sidekick&&!c.fort&&c.id>0&&!game.attacker&&(c.weapon.uses<=0||c.weaponType==-1)&&game.level!=76&&!((
                                     game.level==22||game.level==23||game.level==25||game.level==26||game.level==27||game.level==32||game.level==33||game.level==100||game.level==101||game.level==104||
-                                    game.level==105||game.level==140
+                                    game.level==105||game.level==140||game.level==141
                                 )&&!(c.id==this.owner||(game.level==27||game.level==38)&&game.pvp&&(c.id==1&&this.pos==0||c.id==2&&this.pos==3||c.id==3)||this.owner>=0&&c.id>=0&&!game.pvp))){
                                     if(c.auto){
                                         c.newWeaponSet(c.type)
@@ -14849,6 +14851,7 @@ class wall{
                                 this.recharge=1800-(game.gaming-1)*300
                                 this.remove=true
                                 c.life=min(c.base.life,c.life+c.base.life/2)
+                                c.clean()
                             break
                             case 65:
                                 if(c.sidekick){
@@ -14871,6 +14874,7 @@ class wall{
                             case 68:
                                 this.recharge=1800-(game.gaming-1)*300
                                 c.life=min(max(c.life,c.base.life*2),c.life+c.base.life/2)
+                                c.clean()
                                 if(game.level==55||game.level==92||game.level==119){
                                     this.remove=true
                                 }
@@ -14963,7 +14967,9 @@ class wall{
                             break
                             case 73:
                                 this.recharge=1800-(game.gaming-1)*300
-                                c.life=min(max(c.life,c.base.life*2),c.life+c.base.life/(c.playerData.name=='PlayerMobster'?5:2))
+                                //c.life=min(max(c.life,c.base.life*2),c.life+c.base.life/(c.playerData.name=='PlayerMobster'?5:2))
+                                c.life=min(max(c.life,c.base.life*2),c.life+c.base.life/(c.playerData.name=='PlayerMobster'?4:2))
+                                c.clean()
                                 this.remove=true
                             break
                             case 75:
@@ -15021,6 +15027,7 @@ class wall{
                                 this.recharge=1800-(game.gaming-1)*300
                                 this.remove=true
                                 c.life=min(c.base.life*2,c.life+c.base.life)
+                                c.life=min(max(c.life,c.base.life*2),c.life+c.base.life/(c.playerData.name=='PlayerMobster'?5:2))
                                 c.chillTime=max(c.chillTime,600)
                             break
                             default:
@@ -16309,7 +16316,8 @@ class wall{
                                                                 }
                                                             break
                                                             case 141:
-                                                                entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,800,1800,0,c.index))
+                                                                //entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,800,1800,0,c.index))
+                                                                entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,600,1800,0,c.index))
                                                                 //if(c.id>0&&c.id<=game.gaming){
                                                                 if(c.effectiveId()>0&&c.effectiveId()<=game.gaming){
                                                                     for(let e=0,le=entities.players.length;e<le;e++){
