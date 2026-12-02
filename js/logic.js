@@ -229,7 +229,7 @@ player.prototype.logic=function(){
         this.disable=true
         this.fade=0
         this.position.y=10000
-    }else if(game.level==15||game.level==18||game.level==19||game.level==31||game.level==39||game.level==42||game.level==43||game.level==141){
+    }else if(game.level==15||game.level==18||game.level==19||game.level==31||game.level==39||game.level==42||game.level==43){
         let targets=[]
         this.target.position.x=this.position.x
         this.target.position.y=game.edge[1]
@@ -265,7 +265,17 @@ player.prototype.logic=function(){
                     targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                 }
             }
-            if((game.level==42||game.level==141)&&inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&(this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||!game.pvp)){
+            //if((game.level==42||game.level==141)&&inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&(this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||!game.pvp)){
+            if(
+                (game.level==42||game.level==141)&&
+                inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&
+                (
+                    this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||
+                    this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||
+                    this.target.position.y<game.sectors[0][1]-game.sectors[0][3]*0.5||
+                    !game.pvp
+                )
+            ){
                 if(this.target.position.x<game.edge[0]){
                     this.target.position.x=game.tileset[0]*145.5
                 }else{
@@ -20489,6 +20499,106 @@ player.prototype.logic=function(){
                     this.target.position.y=this.target.position.y
                 }
             }
+        }
+    }else if(game.level==141){
+        let targets=[]
+        this.target.position.x=this.position.x
+        this.target.position.y=game.edge[1]
+        this.manage[1]=false
+        for(let a=0,la=entities.players.length;a<la;a++){
+            if(
+                this.validTarget(entities.players[a])&&
+                abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*(entities.players[a].fort?1000:500)&&
+                abs(this.position.y-entities.players[a].position.y)<min(250,abs(this.position.x-entities.players[a].position.x)*0.4+25)&&
+                entities.players[a].life>0
+            ){
+                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+            }
+        }
+        if(this.playerData.name.includes('Deployer')){
+            this.target.position.x=this.position.x+random(-500,500)
+            this.manage[1]=true
+        }else if(targets.length>0){
+            let target=targets[floor(random(targets.length))]
+            this.target.position.x=target[0]+random(-60,60)
+            this.target.position.y=target[1]
+            this.target.full=target[2]
+            this.manage[1]=true
+        }else{
+            for(let a=0,la=entities.players.length;a<la;a++){
+                if(
+                    this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<(this.blindTime>0?0.5:1)*1000&&
+                    abs(this.position.y-entities.players[a].position.y)<min(250,abs(this.position.x-entities.players[a].position.x)*0.4+25)&&
+                    entities.players[a].life>0&&entities.players[a].fort
+                ){
+                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+                }
+            }
+            if(
+                inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&
+                (
+                    this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||
+                    this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||
+                    this.target.position.y<game.sectors[0][1]-game.sectors[0][3]*0.5||
+                    !game.pvp
+                )
+            ){
+                if(this.target.position.x<game.edge[0]){
+                    this.target.position.x=game.tileset[0]*145.5
+                }else{
+                    this.target.position.x=game.tileset[0]*183.5
+                }
+                this.target.position.y=abs(this.position.x-this.target.position.x)<100?0:game.edge[1]
+            }else{
+                if(targets.length>0){
+                    let target=targets[floor(random(targets.length))]
+                    this.target.position.x=target[0]+random(-60,60)
+                    this.target.position.y=target[1]
+                    this.target.full=target[2]
+                }else{
+                    for(let a=0,la=entities.players.length;a<la;a++){
+                        if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<2000&&entities.players[a].life>0&&entities.players[a].fort){
+                            targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+                        }
+                    }
+                    if(targets.length>0){
+                        let target=targets[floor(random(targets.length))]
+                        this.target.position.x=target[0]+random(-60,60)
+                        this.target.position.y=target[1]
+                        this.target.full=target[2]
+                    }else{
+                        for(let a=0,la=entities.players.length;a<la;a++){
+                            if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<3000&&entities.players[a].life>0){
+                                targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+                            }
+                        }
+                        if(targets.length>0){
+                            let target=targets[floor(random(targets.length))]
+                            this.target.position.x=target[0]+random(-60,60)
+                            this.target.position.y=target[1]
+                            this.target.full=target[2]
+                        }else{
+                            for(let a=0,la=entities.players.length;a<la;a++){
+                                if(this.validTarget(entities.players[a])&&entities.players[a].life>0&&entities.players[a].fort){
+                                    targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+                                }
+                            }
+                            if(targets.length>0){
+                                let target=targets[floor(random(targets.length))]
+                            this.target.position.x=target[0]+random(-60,60)
+                                this.target.position.y=target[1]
+                                this.target.full=target[2]
+                            }else{
+                                this.target.position.x=game.edge[0]*random(0.2,0.8)
+                                this.target.position.y=game.edge[1]/10
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if((game.level==42||game.level==141)&&(abs(this.position.x-game.tileset[0]*139)<100||abs(this.position.x-game.tileset[0]*190)<100)){
+            this.manage[2]=1
         }
     }else{
         //mark

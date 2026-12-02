@@ -582,7 +582,8 @@ class player{
         layer.fill(150,this.fade*this.infoAnim.life)
         layer.rect(x,y,30,4,2)
         let cap=4
-        let cap2=4.5
+        let cap2=4
+        //let cap2=4.5
         if(abs(this.collect.life-this.life)<1){
             layer.fill(min(255,510-max(0,this.life)/this.base.life*510)-max(0,5-max(0,this.life)/this.base.life*30)*25,max(0,this.life)/this.base.life*510,0,this.fade*this.infoAnim.life)
             layer.rect(x+(max(0,this.life)/this.base.life)*15-15,y,(max(0,this.life)/this.base.life)*30,2+min((max(0,this.life)/this.base.life)*60,cap2-2),2)
@@ -603,6 +604,7 @@ class player{
         }
     }
     displayWeapon(layer,x,y,type,ammo,base,anim){
+        let cap=4
         if(base>6){
             layer.fill(150,this.fade*this.infoAnim.life)
             layer.rect(x,y,30,4,2)
@@ -611,7 +613,7 @@ class player{
             }else{
                 layer.fill(0,150,255,this.fade*this.infoAnim.life)
             }
-            layer.rect(x-15+15*ammo/base,y,30*ammo/base,4,2)
+            layer.rect(x-15+15*ammo/base,y,30*ammo/base,cap,2)
         }else if(base==6){
             for(let a=0,la=6;a<la;a++){
                 if(anim[a]>0){
@@ -660,7 +662,7 @@ class player{
                     }else{
                         layer.fill(0,150,255,this.fade*anim[a])
                     }
-                    layer.ellipse(x-12+a*8,y,4)
+                    layer.ellipse(x-12+a*8,y,cap)
                 }
             }
         }
@@ -12828,10 +12830,12 @@ class player{
                             for(let a=0,la=entities.players.length;a<la;a++){
                                 if(entities.players[a].life<=0&&entities.players[a].id==this.id){
                                     //entities.players[a].die.timer-=60
-                                    entities.players[a].die.timer-=120
+                                    //entities.players[a].die.timer-=120
+                                    entities.players[a].die.timer-=150
                                 }
                             }
                         }else if(game.pvp){
+                        //}else if(game.pvp&&this.die.timer>450){
                             let playerLength=entities.players.length
                             let piv=1.25
                             let key=this.position.x<game.edge[0]*0.5?'qy'[floor(random(0,piv))]:'yq'[floor(random(0,piv))]
@@ -12857,7 +12861,8 @@ class player{
                                     //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:60)
                                     //entities.players[a].die.timer-=(game.point[2]==this.id||game.point[6]==this.id?120:240)
                                     //entities.players[a].die.timer-=60
-                                    entities.players[a].die.timer-=120
+                                    //entities.players[a].die.timer-=120
+                                    entities.players[a].die.timer-=150
                                 }
                             }
                             if(paraTrigger){

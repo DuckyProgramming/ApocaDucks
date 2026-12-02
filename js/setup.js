@@ -1,7 +1,8 @@
 function setup(){
     setupLists()
 
-    createCanvas(windowWidth-40,windowHeight-40)
+    //createCanvas(windowWidth-40,windowHeight-40)
+    createCanvas(windowWidth,windowHeight)
     setupGraphics()
     setupRules()
 

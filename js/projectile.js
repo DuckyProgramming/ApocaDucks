@@ -14469,6 +14469,9 @@ class projectile{
 			case 459:
 				target.takeDamage(this.damage*((lsin(this.direction)>0?1:0)==(lsin(target.direction.main)>0?1:0)?3:1))
 			break
+			case 499:
+				target.takeDamage(this.damage*(target.fort?0.5:1))
+			break
 			case 503:
 				target.takeDamage(this.damage*max(1,1.1-this.timer*0.0125))
 			break
