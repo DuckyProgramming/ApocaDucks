@@ -3313,7 +3313,8 @@ class player{
                 (this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006)&&
                 this.visible<585
             ){
-                if(this.visible==0/*&&this.life<this.base.life*0.9*/&&this.assort.firing<=15&&this.life>0){
+                //if(this.visible==0/*&&this.life<this.base.life*0.9*/&&this.assort.firing<=15&&this.life>0){
+                if(this.visible==0&&this.assort.firingTime<=0&&this.assort.firing<=15&&this.life>0){
                     this.visible=600
                     entities.players.push(new player(this.layer,this.previous.position.x,this.previous.position.y+this.height/2-12,-1,0,[],false,findName('Decoy',types.player),game.index))
                     game.index++
@@ -3332,7 +3333,8 @@ class player{
                     entities.players[entities.players.length-1].fade=this.fade
                     entities.players[entities.players.length-1].assort.copyDeaths=this.stats.deaths+1
                     this.fade=0
-                }else if(this.visible>=60){
+                //}else if(this.visible>=60){
+                }else if(this.visible>=120){
                     this.visible2=30
                 }
             }
@@ -3388,7 +3390,10 @@ class player{
         }
     }
     enderArena(){
-        let set=game.spawner.filter(pos=>entities.players.every(player=>dist(pos[0],pos[1],player.position.x,player.position.y)>400))
+        let set=game.spawner.filter(pos=>entities.players.every(player=>dist(pos[0],pos[1],player.position.x,player.position.y)>600))
+        if(set.length==0){
+            set=game.spawner.filter(pos=>entities.players.every(player=>dist(pos[0],pos[1],player.position.x,player.position.y)>300))
+        }
         if(set.length==0){
             set=game.spawner
         }
@@ -3785,8 +3790,11 @@ class player{
             if(weaponType>=0){
                 weapon.reloading=false
                 if(this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006){
-                    if(this.visible>60&&this.visible<480){
+                    /*if(this.visible>60&&this.visible<480){
                         this.visible=60
+                    }*/
+                    if(this.visible>120&&this.visible<600){
+                        this.visible=120
                     }
                 }else if(this.playerData.name!='PlayerSpyC7'&&!(this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1008||this.subWeaponCType==1021))){
                     this.visible=this.rules.spyLineReduced||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1007?180:this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyW'?120:15
@@ -9254,7 +9262,11 @@ class player{
             (this.id<=0?this.id:game.traitor&&this.id-1==game.traitorKey&&!this.fort?0:game.pvp?this.id:1)!=
             (target.id<=0?target.id:game.traitor&&target.id-1==game.traitorKey&&!target.fort?0:game.pvp?target.id:1)||
             this.playerData.name.includes('Buster')&&(game.level==23||game.level==101)
-        )&&target.playerData.name!='PlayerSpy'&&(target.fade>0.6||target.fade>0.2&&floor(random(0,15))==0)&&!(this.playerData.name.includes('Buster')&&target.index!=this.target.index)&&target.life>0&&!(game.level==43&&target.fort&&display.cycle<4)
+            )&&target.playerData.name!='PlayerSpy'&&(target.fade>0.5||target.fade>0&&floor(random(0,5))==0&&this.id!=0)&&
+            !(this.playerData.name.includes('Buster')&&target.index!=this.target.index)&&
+            target.life>0&&
+            !(game.level==43&&target.fort&&display.cycle<4)
+        //)&&target.playerData.name!='PlayerSpy'&&(target.fade>0.6||target.fade>0.2&&floor(random(0,15))==0)&&!(this.playerData.name.includes('Buster')&&target.index!=this.target.index)&&target.life>0&&!(game.level==43&&target.fort&&display.cycle<4)
     }
     updateRules(){
         this.rules={
@@ -14463,7 +14475,8 @@ class player{
                                 if(this.playerData.name=='ColdTank'&&!entities.players[a].fort){
                                     entities.players[a].chillTime=max(entities.players[a].chillTime,300)
                                 }else if(this.playerData.name=='GasTank'&&!entities.players[a].fort){
-                                    entities.players[a].gasTime=max(entities.players[a].gasTime,60)
+                                    //entities.players[a].gasTime=max(entities.players[a].gasTime,60)
+                                    entities.players[a].gasTime=max(entities.players[a].gasTime,300)
                                 }else if(this.playerData.name=='EnigmaTank'&&!entities.players[a].fort){
                                     entities.players[a].enigmaTime=max(entities.players[a].enigmaTime,60)
                                 }else if(this.playerData.name=='TankVulnerable'&&!entities.players[a].fort){
@@ -14904,7 +14917,8 @@ class player{
                     this.playerData.name=='PlayerSpyC2'||
                     this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006
                 ){
-                    this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=60||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=60||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
+                    //this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=60||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=60||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
+                    this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=120||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=120||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
                 }else{
                     this.fade=smoothAnim(this.fade,this.visible>0||this.visible2>0||this.assort.intel,0,this.visible>0||this.assort.intel?1:0.4,this.playerData.name=='PlayerSpyC'||this.playerData.name=='PlayerSpyC3'||this.playerData.name=='PlayerSpyC4'&&this.speedBuff<=0||this.playerData.name=='PlayerSpyC5'||this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyC8'||this.playerData.name=='PlayerSpyC9'||this.playerData.name=='PlayerSpyC10'||this.playerData.name=='PlayerSpyC11'||this.playerData.name=='PlayerSpyC12'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
                 }

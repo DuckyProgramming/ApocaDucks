@@ -15854,7 +15854,7 @@ class wall{
                                                     }
                                                 break
                                                 case 35:
-                                                    if(this.reload<=0&&!c.auto&&!c.construct&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&c.attacking){
+                                                    if(this.reload<=0&&!c.auto&&!c.construct&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&(c.attacking||game.level==141&&c.effectiveId()>game.gaming)){
                                                         if(game.attacker||game.level==17||game.level==18){
                                                             this.align=c.id
                                                         }
@@ -16318,15 +16318,44 @@ class wall{
                                                             break
                                                             case 141:
                                                                 //entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,800,1800,0,c.index))
-                                                                entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,600,1800,0,c.index))
+                                                                //entities.projectiles.push(new projectile(c.layer,this.position.x,this.position.y-this.height/2-5,280,0,c.id,600,1800,0,c.index))
                                                                 //if(c.id>0&&c.id<=game.gaming){
-                                                                if(c.effectiveId()>0&&c.effectiveId()<=game.gaming){
+                                                                /*if(c.effectiveId()>0&&c.effectiveId()<=game.gaming){
                                                                     for(let e=0,le=entities.players.length;e<le;e++){
                                                                         if(entities.players[e].index==c.index){
                                                                             entities.players[e].disable=true
                                                                             entities.players[e].assort.missile=true
                                                                         }
                                                                     }
+                                                                }*/
+                                                                let hit141=false
+                                                                for(let e=0,le=entities.walls[1].length;e<le;e++){
+                                                                    if(
+                                                                        entities.walls[1][e].type==36&&abs(this.position.x-entities.walls[1][e].position.x)<1200&&
+                                                                        (entities.walls[1][e].owner==c.id||entities.walls[1][e].owner>0&&c.id>0&&!game.pvp)&&
+                                                                        !(c.effectiveId()>game.gaming&&(
+                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[1]==this.id||
+                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[6]==this.id
+                                                                        ))
+                                                                    ){
+                                                                        hit141=true
+                                                                        if(entities.walls[1][e].position.x<this.position.x){
+                                                                            for(let e=0,le=7;e<le;e++){
+                                                                                entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,135+(e>=4?-6+(e-4)*6:(2.5+e%2)*(e>=2?1:-1)),this.align,250,240,false,-1))
+                                                                                entities.projectiles[entities.projectiles.length-1].velocity.x*=6-(e>=4?0.3:(e%2)*0.6)
+                                                                                entities.projectiles[entities.projectiles.length-1].velocity.y*=6-(e>=4?0.3:(e%2)*0.6)
+                                                                            }
+                                                                        }else{
+                                                                            for(let e=0,le=7;e<le;e++){
+                                                                                entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,-135+(e>=4?-6+(e-4)*6:(2.5+e%2)*(e>=2?1:-1)),this.align,250,240,false,-1))
+                                                                                entities.projectiles[entities.projectiles.length-1].velocity.x*=6-(e>=4?0.3:(e%2)*0.6)
+                                                                                entities.projectiles[entities.projectiles.length-1].velocity.y*=6-(e>=4?0.3:(e%2)*0.6)
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                                if(!hit141){
+                                                                    this.reload=0
                                                                 }
                                                             break
                                                         }

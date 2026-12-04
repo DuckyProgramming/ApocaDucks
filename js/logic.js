@@ -20535,14 +20535,27 @@ player.prototype.logic=function(){
                 }
             }
             if(
-                inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})&&
+                inBoxBox(this,{position:{x:game.sectors[0][0],y:game.sectors[0][1]},width:game.sectors[0][2]-this.width/2,height:game.sectors[0][3]-this.height/2})/*&&
                 (
                     this.target.position.x<game.edge[0]*0.5-600&&this.position.x<game.edge[0]*0.5-600||
                     this.target.position.x>game.edge[0]*0.5+600&&this.position.x>game.edge[0]*0.5+600||
                     this.target.position.y<game.sectors[0][1]-game.sectors[0][3]*0.5||
                     !game.pvp
-                )
+                )*/
             ){
+                for(let a=0,la=entities.players.length;a<la;a++){
+                    if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<3000&&entities.players[a].life>0&&entities.players[a].fort){
+                        targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
+                    }
+                }
+                if(targets.length>0){
+                    let target=targets[floor(random(targets.length))]
+                    this.target.position.x=target[0]+random(-60,60)
+                    this.target.position.y=target[1]
+                    //this.target.full=target[2]
+                }else{
+                    this.target.position.x=game.edge[0]+random(-10,10)
+                }
                 if(this.target.position.x<game.edge[0]){
                     this.target.position.x=game.tileset[0]*145.5
                 }else{
@@ -20568,7 +20581,8 @@ player.prototype.logic=function(){
                         this.target.full=target[2]
                     }else{
                         for(let a=0,la=entities.players.length;a<la;a++){
-                            if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<3000&&entities.players[a].life>0){
+                            //if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<3000&&entities.players[a].life>0){
+                            if(this.validTarget(entities.players[a])&&abs(this.position.x-entities.players[a].position.x)<2000&&entities.players[a].life>0&&entities.players[a].fort){
                                 targets.push([entities.players[a].position.x,entities.players[a].position.y,entities.players[a]])
                             }
                         }
@@ -20597,7 +20611,7 @@ player.prototype.logic=function(){
                 }
             }
         }
-        if((game.level==42||game.level==141)&&(abs(this.position.x-game.tileset[0]*139)<100||abs(this.position.x-game.tileset[0]*190)<100)){
+        if(abs(this.position.x-game.tileset[0]*139)<100||abs(this.position.x-game.tileset[0]*190)<100){
             this.manage[2]=1
         }
     }else{
@@ -20696,6 +20710,7 @@ player.prototype.logic=function(){
     }
     this.target.position.x=constrain(this.target.position.x,0,game.edge[0])
     this.manage[0]=
+        this.target.full!=-1&&this.target.full.fort&&
         abs(this.position.x-this.target.position.x)<(this.id!=0?1800:900)&&
         this.rules.sniperLine&&!this.weaponRules.closeSniper&&this.manage[3]==1&&
         this.subWeaponAData.name!='Bushwack'&&

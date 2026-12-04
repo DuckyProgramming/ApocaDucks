@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //33
+    //34
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -290,6 +290,14 @@ function setup(){
                 game.gaming=1
                 game.level=141
             break
+            case 34:
+                //testing dead ringer
+                duel.numKey=[0,8]
+                duel.sets=[[0,0],[0,0,1]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
         }
         /*
         8 - normandy
@@ -362,7 +370,8 @@ function setup(){
     }
 }
 function windowResized(){
-    resizeCanvas(windowWidth-40,windowHeight-40)
+    //resizeCanvas(windowWidth-40,windowHeight-40)
+    resizeCanvas(windowWidth,windowHeight)
 }
 function mouseClicked(){
     updateMouse(graphics.main[0])
