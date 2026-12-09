@@ -1,4 +1,18 @@
 
+
+
+1248 - anticannon wq, 1217
+1249 - dead ringer c, 1006
+1250 - adrenaline w, 1159
+1251 - electric chair w, 1141
+1252 - bowling ball, 1155
+
+540 - anticannon wq, 523
+541 - electric chair c, 480
+542 - bowling ball c, 485
+
+
+
 1239 - blastrocket w, 1236
 1240 - nightwatch engineer w, 821
 1241 - nightwatch soldier w, 822
@@ -8,13 +22,10 @@
 1245 - fast stickybomb launcher, 1211
 1246 - sunrise w, 1198
 1247 - mortar rifle c, 1166
-1248 - anticannon wq, 1217
-1249 - dead ringer c, 1006
 
 537 - rocket jump w, 379
 538 - fast stickybomb launcher, 348
 539 - sunrise w, 133
-540 - anticannon wq, 523
 
 
 

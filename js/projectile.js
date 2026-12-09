@@ -381,11 +381,11 @@ class projectile{
 				this.speed=3
 				this.time=time
 			break
-			case 28: case 359: case 366: case 383: case 412: case 431: case 473: case 485: case 521:
-				size=this.type==485?6:2
+			case 28: case 359: case 366: case 383: case 412: case 431: case 473: case 485: case 521: case 542:
+				size=this.type==485||this.type==542?6:2
 				this.width=size
 				this.height=size
-				this.speed=this.type==485?8:this.type==366?12:10
+				this.speed=this.type==485||this.type==542?8:this.type==366?12:10
 				this.time=time*(this.id==0?0.6:1)
 				this.bounces=0
 				this.bounceTimer=0
@@ -405,7 +405,7 @@ class projectile{
 					[this.position.x,this.position.y],
 					[this.position.x,this.position.y]
 				]
-				this.velocity={x:this.speed*lsin(this.direction),y:this.speed*lcos(this.direction)-(this.type==366?3:4)}
+				this.velocity={x:this.speed*lsin(this.direction),y:this.speed*lcos(this.direction)-(this.type==542?6:this.type==366?3:4)}
 				if(this.type==366){
 					this.travel=0
 				}
@@ -725,7 +725,8 @@ class projectile{
 												c.takeDamage(this.damage*max(1,1.2-this.extent/4/this.transverse*0.025))
 											break
 											case 488:
-												c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?5:1))
+												//c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?5:1))
+												c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?2:1))
 											break
 											default:
 												c.takeDamage(this.damage*constrain(1.8-this.extent/1500,0.2,1))
@@ -881,7 +882,7 @@ class projectile{
 				this.width*=3
 				this.height*=3
 			break
-			case 203: case 207: case 306: case 420: case 432: case 480:
+			case 203: case 207: case 306: case 420: case 432: case 480: case 541:
 				this.speed=random(6,8)
 				this.time=random(time,time*2)
 				this.position.x+=this.speed*lsin(this.direction)
@@ -1196,6 +1197,7 @@ class projectile{
 			case 528: case 531:
 				this.speed=5
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
+				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
 				this.time=time
 				this.secondary=false
 				this.hitTime=0
@@ -1210,11 +1212,13 @@ class projectile{
 			case 530: case 533: case 534: case 535:
 				this.speed=5
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
+				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
 				this.time=time
 			break
 			case 532:
 				this.speed=7
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
+				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
 				this.time=time
 			break
 			
@@ -1224,12 +1228,13 @@ class projectile{
 		this.base={
 			time:this.time,damage:this.damage,speed:this.speed,
 			index:this.index,id:this.id,
-			position:{x:this.position.x,y:this.position.y}
+			position:{x:this.position.x,y:this.position.y},
+			velocity:this.base==undefined?undefined:this.base.velocity
 		}
 		if(this.crit==1){
 			this.damage*=2.5
 		}
-		if(this.classification.drone||this.type==499){
+		if(this.classification.drone||this.type==499||this.type==542){
 			this.check=[]
 		}
     }
@@ -7309,7 +7314,7 @@ class projectile{
 				layer.noFill()
 				layer.arc(0,1.5,8,6,-165,-15)
 			break
-			case 432: case 480:
+			case 432: case 480: case 541:
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.rect(0,4,1,8)
 				layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
@@ -7977,7 +7982,7 @@ class projectile{
 				layer.quad(0,0,-1.5,-0.5,-3,0,-1.5,0.5)
 				layer.quad(0,0,1.5,-0.5,3,0,1.5,0.5)
 			break
-			case 485:
+			case 485: case 542:
 				layer.rotate(-this.direction)
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.ellipse(this.past[0][0]-this.position.x,this.past[0][1]-this.position.y,2)
@@ -10730,7 +10735,9 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -11295,7 +11302,7 @@ class projectile{
 			case 437: case 438: case 447: case 448: case 450: case 453: case 457: case 458: case 462: case 463:
 			case 464: case 468: case 472: case 473: case 474: case 475: case 484: case 485: case 490: case 493:
 			case 495: case 496: case 499: case 500: case 501: case 508: case 509: case 512: case 514: case 515:
-			case 518: case 519: case 520: case 521: case 525: case 526: case 527: case 536: case 538:
+			case 518: case 519: case 520: case 521: case 525: case 526: case 527: case 536: case 538: case 542:
 				delete this.past[0]
 				this.past.splice(0,1)
 				this.past.push([this.position.x,this.position.y])
@@ -11328,7 +11335,7 @@ class projectile{
 				case 432: case 434: case 436: case 439: case 440: case 441: case 442: case 443: case 445: case 451:
 				case 454: case 456: case 459: case 460: case 461: case 465: case 466: case 467: case 476: case 480:
 				case 482: case 492: case 497: case 503: case 507: case 511: case 516: case 517: case 523: case 524:
-				case 529: case 530: case 532: case 533: case 534: case 537: case 540:
+				case 529: case 530: case 532: case 533: case 534: case 537: case 540: case 541:
 				    this.position.x+=this.speed*lsin(this.direction)
 				    this.position.y-=this.speed*lcos(this.direction)
 					this.travel+=this.speed
@@ -11350,7 +11357,7 @@ class projectile{
 				case 391: case 402: case 410: case 412: case 413: case 416: case 425: case 431: case 447: case 450: case 453:
 				case 457: case 458: case 462: case 463: case 464: case 468: case 472: case 473: case 474: case 475: case 484:
 				case 485: case 490: case 493: case 495: case 496: case 499: case 500: case 501: case 508: case 512: case 518:
-				case 520: case 521: case 525: case 526: case 527: case 536:
+				case 520: case 521: case 525: case 526: case 527: case 536: case 542:
 					if(this.type==240&&this.timer%20==0&&a==0&&this.active){
 						this.velocity.y*=-1
 					}
@@ -11447,7 +11454,7 @@ class projectile{
 							this.explode()
 						}
 					}
-					if(this.type==485&&a==0&&this.active){
+					if((this.type==485||this.type==542)&&a==0&&this.active){
 						for(let b=0,lb=entities.players.length;b<lb;b++){
 							if(
 								(entities.players[b].id!=this.id&&!(!game.pvp&&entities.players[b].id>0&&this.id>0))&&
@@ -14020,7 +14027,7 @@ class projectile{
 				this.height/=36
 			break
 		}
-		if((this.classification.drone||this.type==499)&&this.timer%30==0){
+		if((this.classification.drone||this.type==499||this.type==542)&&this.timer%(this.type==542?5:30)==0){
 			let rad=this.type==404?5:10
 			if(
 				this.check.length>=4&&
@@ -14047,6 +14054,9 @@ class projectile{
 					}
 				}else if(this.type==416||this.type==468||this.type==472||this.type==498||this.type==510||this.rules.stickybomb){
 					this.fail=true
+				}else if(this.type==541){
+					this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,481,this.direction,this.id,this.base.damage,600,this.crit,this.index))
+					entities.projectiles[entities.projectiles.length-1].objective=-1
 				}
 			}
 			if(this.type==496){
@@ -14870,7 +14880,7 @@ class projectile{
 				}
 				//target.stuckTime=max(target.stuckTime,15)
 			break
-			case 480:
+			case 480: case 541:
 				target.stunTime=max(target.stunTime,15)
 				target.noGravTime=max(target.noGravTime,15)
 				target.velocity.x=0
@@ -14879,7 +14889,7 @@ class projectile{
 				entities.projectiles[entities.projectiles.length-1].objective=target.index
 			break
 			case 481:
-				if(target.index==this.objective){
+				if(this.objective!=-1&&target.index==this.objective){
 					target.stunTime=max(target.stunTime,15)
 					target.noGravTime=max(target.noGravTime,15)
 				}

@@ -1,3 +1,4 @@
+
 class wall{
     constructor(layer,x,y,width,height,type){
         this.layer=layer
@@ -12519,7 +12520,8 @@ class wall{
                             if(this.owner!=game.selected+1){
                                 for(let a=0,la=this.timers.length;a<la;a++){
                                     if(a!=game.selected){
-                                        this.timers[a][1]+=1//1.25
+                                        //this.timers[a][1]+=1//1.25
+                                        this.timers[a][1]++
                                     }
                                 }
                                 if(this.timers[this.owner-1][1]>=3600){
@@ -12545,7 +12547,8 @@ class wall{
                                     }
                                 }
                             }else{
-                                this.timers[this.owner-1][1]+=1//1.25
+                                //this.timers[this.owner-1][1]+=1//1.25
+                                this.timers[this.owner-1][1]++
                                 if(this.timers[this.owner-1][1]>=3600){
                                     if(game.speedArena){
                                         entities.players[this.owner-1].stats.idealKills++
@@ -13365,23 +13368,29 @@ class wall{
             case 42:
                 if(rules.dm||game.level==81){
                     if(this.owner>0){
-                        this.timers[this.owner-1][1]+=game.players>=4?1.5:1.25
+                        //this.timers[this.owner-1][1]+=game.players>=4?1.5:1.25
+                        this.timers[this.owner-1][1]++
                         if(this.timers[this.owner-1][1]>=3600){
-                            this.endTime++
-                            if(this.endTime>30){
-                                this.timers[this.owner-1][0]++
-                                if(game.past){
-                                    for(let a=0,la=entities.players.length;a<la;a++){
-                                        if(entities.players[a].fort||entities.players[a].construct||entities.players[a].sidekick){
-                                            entities.players.splice(a,1)
-                                            a--
-                                            la--
+                            if(game.speedArena){
+                                entities.players[this.owner-1].stats.idealKills++
+                                this.timers[this.owner-1][1]=0
+                            }else{
+                                this.endTime++
+                                if(this.endTime>30){
+                                    this.timers[this.owner-1][0]++
+                                    if(game.past){
+                                        for(let a=0,la=entities.players.length;a<la;a++){
+                                            if(entities.players[a].fort||entities.players[a].construct||entities.players[a].sidekick){
+                                                entities.players.splice(a,1)
+                                                a--
+                                                la--
+                                            }
                                         }
+                                    }else{
+                                        entities.players=[]
                                     }
-                                }else{
-                                    entities.players=[]
+                                    newLoop()
                                 }
-                                newLoop()
                             }
                         }
                     }
@@ -13391,7 +13400,7 @@ class wall{
                             alive.push(entities.players[a].id)
                         }
                     }
-                    if(alive.length<=1&&game.players>=2){
+                    if(alive.length<=1&&game.players>=2&&!game.speedArena){
                         this.endTime++
                         if(this.endTime>120){
                             for(let a=0,la=entities.players.length;a<la;a++){
@@ -13580,7 +13589,7 @@ class wall{
                                             }
                                         }else if(c.velocity.y<0||c.offBouncer&&c.position.y<c.previous.position.y){
                                             c.position.y=this.position.y+this.height/2+c.height/2
-                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                 c.velocity.y=0
                                             }else{
                                                 c.velocity.y*=-1
@@ -13604,7 +13613,7 @@ class wall{
                                             }
                                         }else if(c.velocity.y>0||c.offBouncer&&c.position.y>c.previous.position.y){
                                             c.position.y=this.position.y-this.height/2-c.height/2
-                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                 c.velocity.y=0
                                             }else{
                                                 c.velocity.y*=-1
@@ -13628,7 +13637,7 @@ class wall{
                                             }
                                         }else if(c.velocity.x<0||c.offBouncer&&c.position.x<c.previous.position.x){
                                             c.position.x=this.position.x+this.width/2+c.width/2
-                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                 c.velocity.x=0
                                             }else{
                                                 c.velocity.x*=-1
@@ -13652,7 +13661,7 @@ class wall{
                                             }
                                         }else if(c.velocity.x>0||c.offBouncer&&c.position.x>c.previous.position.x){
                                             c.position.x=this.position.x-this.width/2-c.width/2
-                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                            if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                 c.velocity.x=0
                                             }else{
                                                 c.velocity.x*=-1
@@ -13715,7 +13724,7 @@ class wall{
                                                 c.velocity.y=lcos(incident*2-vecBall[0])*vecBall[1]
                                                 c.position.x+=c.velocity.x*0.1
                                                 c.position.y+=c.velocity.y*0.1
-                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                     let a=[c.velocity.x,c.velocity.y]
                                                     let b=[this.width,this.height]
                                                     let d=(a[0]*b[0]+a[1]*b[1])/(b[0]**2+b[1]**2)
@@ -13777,7 +13786,7 @@ class wall{
                                                 c.velocity.y=lcos(incident*2-vecBall[0])*vecBall[1]
                                                 c.position.x+=c.velocity.x*0.1
                                                 c.position.y+=c.velocity.y*0.1
-                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                     let a=[c.velocity.x,c.velocity.y]
                                                     let b=[this.width,-this.height]
                                                     let d=(a[0]*b[0]+a[1]*b[1])/(b[0]**2+b[1]**2)
@@ -13839,7 +13848,7 @@ class wall{
                                                 c.velocity.y=lcos(incident*2-vecBall[0])*vecBall[1]
                                                 c.position.x+=c.velocity.x*0.1
                                                 c.position.y+=c.velocity.y*0.1
-                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                     let a=[c.velocity.x,c.velocity.y]
                                                     let b=[this.width,-this.height]
                                                     let d=(a[0]*b[0]+a[1]*b[1])/(b[0]**2+b[1]**2)
@@ -13906,7 +13915,7 @@ class wall{
                                                 c.velocity.y=lcos(incident*2-vecBall[0])*vecBall[1]
                                                 c.position.x+=c.velocity.x*0.1
                                                 c.position.y+=c.velocity.y*0.1
-                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                                if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                                     let a=[c.velocity.x,c.velocity.y]
                                                     let b=[this.width,this.height]
                                                     let d=(a[0]*b[0]+a[1]*b[1])/(b[0]**2+b[1]**2)
@@ -13929,7 +13938,7 @@ class wall{
                                                     c.active=false
                                                 }
                                             }
-                                        }else if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                        }else if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                             c.position.y=this.position.y-this.height/2-c.height/2+this.height*max((c.position.x-c.width/2-this.position.x+this.width/2)/this.width,0)
                                             incident=atan2(game.tileset[0]*this.height/this.width,-game.tileset[0])
                                             vecBall=[atan2(-c.velocity.x,-c.velocity.y),sqrt(c.velocity.x**2+c.velocity.y**2)]
@@ -13959,7 +13968,7 @@ class wall{
                                                     c.active=false
                                                 }
                                             }
-                                        }else if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531){
+                                        }else if(c.type==457||c.type==462||c.type==485||c.type==499||c.type==528||c.type==531||c.type==542){
                                             c.position.y=this.position.y-this.height/2-c.height/2+this.height*max((this.position.x+this.width/2-c.position.x-c.width/2)/this.width,0)
                                             incident=atan2(-game.tileset[0]*this.height/this.width,-game.tileset[0])
                                             vecBall=[atan2(-c.velocity.x,-c.velocity.y),sqrt(c.velocity.x**2+c.velocity.y**2)]
@@ -15141,7 +15150,7 @@ class wall{
                                                     if(game.level==25||game.level==26||game.level==104||game.level==105||game.level==110||game.level==127){
                                                         c.bounceTime=15
                                                     }
-                                                    if(this.reload<=0&&!c.auto&&!c.construct&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&c.attacking&&!(c.construct&&(game.level==19||game.level==31))){
+                                                    if(this.reload<=0&&!c.auto&&!c.construct&&!c.decoy&&!c.decoy2&&!c.decoy&&!c.decoy2&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&c.attacking&&!(c.construct&&(game.level==19||game.level==31))){
                                                         if(game.attacker||game.level==17||game.level==18){
                                                             this.align=c.id
                                                         }
@@ -15413,7 +15422,7 @@ class wall{
                                                     }
                                                 break
                                                 case 13: case 15:
-                                                    if(this.reload<=0&&!c.auto&&!c.construct&&(c.id>0||game.attacker||game.level==17||game.level==18)&&c.life>0&&c.attacking){
+                                                    if(this.reload<=0&&!c.auto&&!c.construct&&!c.decoy&&!c.decoy2&&(c.id>0||game.attacker||game.level==17||game.level==18)&&c.life>0&&c.attacking){
                                                         this.reload=480
                                                         if(game.level==19||game.level==31||game.level==32||game.level==33){
                                                             this.align=c.id
@@ -15854,7 +15863,7 @@ class wall{
                                                     }
                                                 break
                                                 case 35:
-                                                    if(this.reload<=0&&!c.auto&&!c.construct&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&(c.attacking||game.level==141&&c.effectiveId()>game.gaming)){
+                                                    if(this.reload<=0&&!c.auto&&!c.construct&&!c.decoy&&!c.decoy2&&(c.id>0||game.attacker||game.level==17||game.level==18||game.level==19||game.level==31)&&c.life>0&&(c.attacking||game.level==141&&c.effectiveId()>game.gaming)){
                                                         if(game.attacker||game.level==17||game.level==18){
                                                             this.align=c.id
                                                         }
@@ -16337,8 +16346,10 @@ class wall{
                                                                             /*entities.walls[1][e].position.x<this.position.x&&game.point[1]==this.id||
                                                                             entities.walls[1][e].position.x>this.position.x&&game.point[6]==this.id*/
                                                                             //entities.walls[1][e].position.x>this.position.x&&game.point[1]==this.id||
-                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[2]==this.id||
-                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[6]==this.id
+                                                                            /*entities.walls[1][e].position.x>this.position.x&&game.point[2]==this.id||
+                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[6]==this.id*/
+                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[2]==c.id||
+                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[6]==c.id
                                                                         ))
                                                                     ){
                                                                         hit141=true
@@ -16454,6 +16465,11 @@ class wall{
                                             if(this.type==38&&game.level==101){
                                                 c.target.point=floor(random(0,5))
                                             }
+                                            if(this.type!=26&&this.type!=30){
+                                                c.thrown=0.15
+                                                c.assort.stickyJump=false
+                                                c.assort.juggled=false
+                                            }
                                         break
                                         case 3:
                                             c.position.x=this.position.x-this.width/2-c.width/2-0.01
@@ -16469,6 +16485,11 @@ class wall{
                                             }
                                             if(this.type==38&&game.level==101){
                                                 c.target.point=floor(random(0,5))
+                                            }
+                                            if(this.type!=26&&this.type!=30){
+                                                c.thrown=0.15
+                                                c.assort.stickyJump=false
+                                                c.assort.juggled=false
                                             }
                                         break
                                         case 4:

@@ -1783,51 +1783,54 @@ class player{
             //(game.level==29&&this.id==0?1.125:1)*
             (this.playerData.name==`AcceleratorTank`?5-this.life/this.base.life*4:1)*
             (
+                this.weaponType==-1?1:
                 (
-                    this.weaponType==616||this.weaponType==725||this.weaponType==797||this.weaponType==854||this.weaponType==924||this.weaponType==925||this.weaponType==927||this.weaponType==928||this.weaponType==984||this.weaponType==1026||
-                    this.weaponType==1030||this.weaponType==1122||this.weaponType==1140||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248
-                )&&this.weapon.reload>this.weaponData.stop*0.8&&this.weapon.uses>0||
-                (this.weaponType==725||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248)&&this.assort.firingTick>0||
-                this.weaponType==1146&&this.assort.firingTick>0&&this.assort.firing>25
-            ?1/3:1)*
-            (this.rules.class&&(
+                    (
+                        this.weaponType==616||this.weaponType==725||this.weaponType==797||this.weaponType==854||this.weaponType==924||this.weaponType==925||this.weaponType==927||this.weaponType==928||this.weaponType==984||this.weaponType==1026||
+                        this.weaponType==1030||this.weaponType==1122||this.weaponType==1140||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248
+                    )&&this.weapon.reload>this.weaponData.stop*0.8&&this.weapon.uses>0||
+                    (this.weaponType==725||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248)&&this.assort.firingTick>0||
+                    this.weaponType==1146&&this.assort.firingTick>0&&this.assort.firing>25
+                ?1/3:1)*
+                (this.rules.class&&(
+                    (
+                        this.subWeaponAType==616||this.subWeaponAType==725||this.subWeaponAType==797||this.subWeaponAType==854||this.subWeaponAType==924||this.subWeaponAType==925||this.subWeaponAType==927||this.subWeaponAType==928||this.subWeaponAType==984||this.subWeaponAType==1026||
+                        this.subWeaponAType==1030||this.subWeaponAType==1122||this.subWeaponAType==1140||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248
+                    )&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.8||
+                    (this.subWeaponAType==725||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248)&&this.assort.firingTick>0&&this.subWeaponA.uses>0&&this.weapon.uses>0||
+                    this.subWeaponAType==801&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.4||
+                    this.subWeaponAType==1146&&this.assort.firingTick>0&&this.assort.firing>25
+                )?1/3:1)*
+                //(this.weaponType==924&&this.weapon.reload>this.weaponData.stop*0.5&&this.weapon.uses>0?1/3:1)*
+                //(this.rules.class&&this.subWeaponAType==924&&(this.subWeaponA.reload>this.subWeaponAData.stop*0.5)&&this.subWeaponA.uses>0&&this.weapon.uses>0?1/3:1)*
+                (this.weaponType==883&&this.weapon.cooldown>0&&this.weapon.uses>0?0.1:1)*
+                (this.weaponType==1033&&this.weapon.cooldown>this.weaponData.cooldown*0.5&&this.weapon.uses>0?0.1:1)*
+                (this.rules.class&&this.subWeaponAType==883&&(this.subWeaponA.cooldown>0||this.assort.firing>0)&&this.subWeaponA.uses>0?0.1:1)*
+                (this.rules.class&&this.subWeaponAType==1033&&(this.subWeaponA.cooldown>this.subWeaponAData.cooldown*0.5||this.assort.firing>0)&&this.subWeaponA.uses>0?0.1:1)*
+                //(this.rules.class&&this.subWeaponAType==728&&this.subWeaponA.uses>0&&this.subWeaponB.uses>0?1/3:1)*
+                (this.rules.class&&(this.subWeaponAType==728&&this.subWeaponA.uses>0&&this.subWeaponB.uses>0||this.subWeaponAType==988&&this.subWeaponA.uses>0||this.subWeaponAType==1114&&this.subWeaponA.uses>0)?0.5:1)*
+                //(this.rules.class&&(this.subWeaponAType==687||this.subWeaponAType==815||this.subWeaponAType==851||this.subWeaponAType==861||this.subWeaponAType==919||this.subWeaponAType==922||this.subWeaponAType==971||this.subWeaponAType==983||this.subWeaponAType==1012||this.subWeaponAType==1013)&&this.assort.firingTime>15?0.5:1)*
+                (this.rules.class&&(this.subWeaponAType==919||this.subWeaponAType==1175||this.subWeaponAType==1219)&&this.assort.firingTime>5?0.5:1)*
                 (
-                    this.subWeaponAType==616||this.subWeaponAType==725||this.subWeaponAType==797||this.subWeaponAType==854||this.subWeaponAType==924||this.subWeaponAType==925||this.subWeaponAType==927||this.subWeaponAType==928||this.subWeaponAType==984||this.subWeaponAType==1026||
-                    this.subWeaponAType==1030||this.subWeaponAType==1122||this.subWeaponAType==1140||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248
-                )&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.8||
-                (this.subWeaponAType==725||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248)&&this.assort.firingTick>0&&this.subWeaponA.uses>0&&this.weapon.uses>0||
-                this.subWeaponAType==801&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.4||
-                this.subWeaponAType==1146&&this.assort.firingTick>0&&this.assort.firing>25
-            )?1/3:1)*
-            //(this.weaponType==924&&this.weapon.reload>this.weaponData.stop*0.5&&this.weapon.uses>0?1/3:1)*
-            //(this.rules.class&&this.subWeaponAType==924&&(this.subWeaponA.reload>this.subWeaponAData.stop*0.5)&&this.subWeaponA.uses>0&&this.weapon.uses>0?1/3:1)*
-            (this.weaponType==883&&this.weapon.cooldown>0&&this.weapon.uses>0?0.1:1)*
-            (this.weaponType==1033&&this.weapon.cooldown>this.weaponData.cooldown*0.5&&this.weapon.uses>0?0.1:1)*
-            (this.rules.class&&this.subWeaponAType==883&&(this.subWeaponA.cooldown>0||this.assort.firing>0)&&this.subWeaponA.uses>0?0.1:1)*
-            (this.rules.class&&this.subWeaponAType==1033&&(this.subWeaponA.cooldown>this.subWeaponAData.cooldown*0.5||this.assort.firing>0)&&this.subWeaponA.uses>0?0.1:1)*
-            //(this.rules.class&&this.subWeaponAType==728&&this.subWeaponA.uses>0&&this.subWeaponB.uses>0?1/3:1)*
-            (this.rules.class&&(this.subWeaponAType==728&&this.subWeaponA.uses>0&&this.subWeaponB.uses>0||this.subWeaponAType==988&&this.subWeaponA.uses>0||this.subWeaponAType==1114&&this.subWeaponA.uses>0)?0.5:1)*
-            //(this.rules.class&&(this.subWeaponAType==687||this.subWeaponAType==815||this.subWeaponAType==851||this.subWeaponAType==861||this.subWeaponAType==919||this.subWeaponAType==922||this.subWeaponAType==971||this.subWeaponAType==983||this.subWeaponAType==1012||this.subWeaponAType==1013)&&this.assort.firingTime>15?0.5:1)*
-            (this.rules.class&&(this.subWeaponAType==919||this.subWeaponAType==1175||this.subWeaponAType==1219)&&this.assort.firingTime>5?0.5:1)*
-            (
-                this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==975||this.subWeaponBType==975)
-                //||this.playerData.name==`PlayerEngineerW`&&(this.subWeaponAType==813||this.subWeaponBType==813)
-                ||(this.playerData.name==`PlayerSoldierW`||this.playerData.name==`PlayerDronerW`)&&(this.subWeaponAType==1||this.subWeaponBType==1)||
-                this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==781||this.subWeaponBType==781||this.subWeaponAType==2||this.subWeaponBType==2)||
-                this.playerData.name==`PlayerInsurgentW`&&this.subWeaponAType==511
-                ?1.1:1
-            )*
-            (
-                //this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==817||this.subWeaponBType==817)
-                this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==1147||this.subWeaponBType==1147)
-                ||this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==795||this.subWeaponBType==795||this.subWeaponAType==1138||this.subWeaponBType==1138)
-                ?1.1:1
-            )*
-            (
-                this.playerData.name==`PlayerMedicW`&&(this.subWeaponAType==854||this.subWeaponBType==854)
-                ||this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==915||this.subWeaponBType==915)
-                ||this.playerData.name==`PlayerSpyW`&&(this.subWeaponAType==885||this.subWeaponBType==885)
-                ?0.9:1
+                    this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==975||this.subWeaponBType==975)
+                    //||this.playerData.name==`PlayerEngineerW`&&(this.subWeaponAType==813||this.subWeaponBType==813)
+                    ||(this.playerData.name==`PlayerSoldierW`||this.playerData.name==`PlayerDronerW`)&&(this.subWeaponAType==1||this.subWeaponBType==1)||
+                    this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==781||this.subWeaponBType==781||this.subWeaponAType==2||this.subWeaponBType==2)||
+                    this.playerData.name==`PlayerInsurgentW`&&this.subWeaponAType==511
+                    ?1.1:1
+                )*
+                (
+                    //this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==817||this.subWeaponBType==817)
+                    this.playerData.name==`PlayerHeavyWeaponsW`&&(this.subWeaponAType==1147||this.subWeaponBType==1147)
+                    ||this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==795||this.subWeaponBType==795||this.subWeaponAType==1138||this.subWeaponBType==1138)
+                    ?1.1:1
+                )*
+                (
+                    this.playerData.name==`PlayerMedicW`&&(this.subWeaponAType==854||this.subWeaponBType==854)
+                    ||this.playerData.name==`PlayerPyroW`&&(this.subWeaponAType==915||this.subWeaponBType==915)
+                    ||this.playerData.name==`PlayerSpyW`&&(this.subWeaponAType==885||this.subWeaponBType==885)
+                    ?0.9:1
+                )
             )
     }
     outputSpeed(){
@@ -3868,7 +3871,7 @@ class player{
                 if(
                     !(
                         (this.rules.spyLine||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1008&&this.subWeaponCType!=1021)&&this.fade<1&&!this.assort.intel&&
-                        (weaponType==684||weaponType==749||weaponType==885||weaponType==939||weaponType==940||weaponType==990||weaponType==991||weaponType==1019||weaponType==1141||weaponType==1204)
+                        (weaponType==684||weaponType==749||weaponType==885||weaponType==939||weaponType==940||weaponType==990||weaponType==991||weaponType==1019||weaponType==1141||weaponType==1204||weaponType==1251)
                     )&&
                     //!((this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006)&&this.visible>=480&&!this.assort.intel)&&
                     !((weaponType==725||weaponType==927)&&this.assort.firingTick<1)&&
@@ -9220,7 +9223,8 @@ class player{
                                 entities.projectiles[entities.projectiles.length-1].speed*=random(0.6,1)
                             }
                             for(let a=0,la=9;a<la;a++){
-                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1]-5+weapon.ammo%2*10,539,faced-10+a*2.5,this.id,weaponData.damage*damageBuff*5,300,crit,this.index))
+                                //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1]-5+weapon.ammo%2*10,539,faced-10+a*2.5,this.id,weaponData.damage*damageBuff*5,300,crit,this.index))
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1]-5+weapon.ammo%2*10,539,faced-10+a*2.5,this.id,weaponData.damage*damageBuff*4,300,crit,this.index))
                                 entities.projectiles[entities.projectiles.length-1].speed*=1.6-abs(a-4)*0.2
                             }
                         break
@@ -9232,6 +9236,20 @@ class player{
                         break
                         case 1248:
                             entities.projectiles.push(new projectile(this.layer,spawn[0]*0.5+this.position.x*0.5,spawn[1],540,faced+random(-0.1,0.1),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1250:
+                            this.critBuff=max(this.critBuff,300)
+                            this.stunTime=max(this.stunTime,30)
+                            this.DOT.damage+=4/3
+                            this.DOT.active=max(300,this.DOT.active)
+                            this.collect.time=max(this.collect.time,450)
+                            this.DOT.inflictor=this
+                        break
+                        case 1251:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],541,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                        break
+                        case 1252:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],542,faced,this.id,weaponData.damage*damageBuff,240,crit,this.index))
                         break
 
                         //mark
@@ -14724,7 +14742,8 @@ class player{
         this.assort.firingTick=smoothAnim(this.assort.firingTick,this.assort.firing>0,0,1,45)
         this.infoAnim.wet=smoothAnim(this.infoAnim.wet,this.wet>0,0,5,60)
         if(this.DOT.active>0){
-            this.DOT.active=max(0,this.DOT.active-(this.id==0?1:2))
+            //this.DOT.active=max(0,this.DOT.active-(this.id==0?1:2))
+            this.DOT.active=max(0,this.DOT.active-1)
             let prev=this.life
             //this.life=max(min(1,this.life),this.life-this.DOT.damage)
             this.life=max(min(1,this.life),this.life-this.DOT.damage*this.life/this.base.life)

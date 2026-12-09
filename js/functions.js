@@ -95,7 +95,7 @@ function setupRules(){
                 a==509||a==510||a==512||a==514||a==515||
                 a==518||a==519||a==520||a==525||a==526||
                 a==527||a==528||a==530||a==531||a==532||
-                a==533||a==535||a==536||a==538,
+                a==533||a==535||a==536||a==538||a==542,
             bounce2:a==91||a==92||a==93||a==96||a==108||
                 a==204||a==208||a==237||a==238||a==239||
                 a==275||a==302,
@@ -12186,7 +12186,7 @@ function setupLists(){
     listing[4]=[
         [
             [`PlayerScattergun`,`PlayerPushScattergun`,`PlayerPeppergunC`,`PlayerPopperScattergunC`,`PlayerRustGun`,`PlayerDeflectorScattergun`,`PlayerTunnelScattergun`,`PlayerPenaltyScattergunQ`],
-            [`PlayerPistolW`,`PlayerCola`,`PlayerBaseball`,`PlayerMinibombC`,`PlayerStargrazer`,`PlayerWingPistolW`,`PlayerPushPistolW`,`PlayerBowlingBall`],
+            [`PlayerPistolW`,`PlayerCola`,`PlayerBaseball`,`PlayerMinibombC`,`PlayerStargrazer`,`PlayerWingPistolW`,`PlayerPushPistolW`,`PlayerBowlingBallC`],
         ],[
             //[`PlayerHeavyRocketLauncher`,`PlayerBazookaC`,`PlayerBlastLauncherC`,`PlayerGarbageLauncherC`,`PlayerMoonshot`,`PlayerAftershockLauncherC`,`PlayerBlackBox`,`PlayerShoulderRocket`],
             [`PlayerRocketLauncherC`,`PlayerBazookaW`,`PlayerGarbageLauncherW`,`PlayerMoonshotC`,`PlayerAftershockLauncherW`,`PlayerBlackBoxC`,`PlayerShoulderRocketC`,`PlayerBlastLauncherQ`],
@@ -12217,7 +12217,7 @@ function setupLists(){
             [`PlayerInvisWatch`,`PlayerDeadRingerC`,`PlayerDecoyWatch`,`PlayerSurvivalWatch`],
         ],[
             [`PlayerAssaultRifleW`,`PlayerBayonetRifle`,`PlayerMediumUzi`,`PlayerMortarRifleC`],
-            [`PlayerPistolQ`,`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineC`,`PlayerDroneW`],
+            [`PlayerPistolQ`,`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineW`,`PlayerDroneW`],
             [`PlayerIEDQ`,`PlayerReinforcement`,`PlayerChlorineBomb`,`PlayerRazor`],
         ],/*[
             [`PlayerHeavyDirector`,`PlayerHeavySwarmer`,`PlayerHeavyMotorizer`,`PlayerDestroyerWC`,`PlayerSoftwareC`,`PlayerCrowdC`,`PlayerHeavyInterceptor`,`PlayerLightSkysweeper`,`PlayerDiscord`,`PlayerOrbital`],

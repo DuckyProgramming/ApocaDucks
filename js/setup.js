@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //38
+    //41
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -246,7 +246,7 @@ function setup(){
                 duel.sets[0]=[0,7]
                 game.players=2
                 game.gaming=1
-                game.level=117
+                game.level=119
             break
             case 29:
                 //testing sunrise
@@ -329,6 +329,30 @@ function setup(){
                 game.gaming=1
                 game.level=119
                 game.speedArena=true
+            break
+            case 39:
+                //testing adrenaline
+                duel.numKey=[0,9]
+                duel.sets=[[0,0],[0,6,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 40:
+                //testing electric chair
+                duel.numKey=[0,8]
+                duel.sets=[[0,0],[0,1,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 41:
+                //demo vs bazooka bot test
+                duel.numKey=[3,1]
+                duel.sets=[[0,0],[1,0]]
+                game.players=2
+                game.gaming=1
+                game.level=139
             break
             //mark test
         }
