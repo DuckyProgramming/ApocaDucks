@@ -31,7 +31,8 @@ function setupRules(){
                 a==516||a==518||a==519||a==520||a==521||
                 a==523||a==524||a==525||a==526||a==527||
                 a==528||a==530||a==531||a==532||a==533||
-                a==534||a==535||a==536||a==537||a==538,
+                a==534||a==535||a==536||a==537||a==538||
+                a==540,
             explodeHit:a==41||a==97||a==98||a==121||a==146||
                 a==353||a==412||a==482||a==508||a==521||a==526,
 			rocket:a==2||a==3||a==16||a==21||a==22||
@@ -47,7 +48,7 @@ function setupRules(){
                 a==498||a==505||a==506||a==507||a==510||
                 a==516||a==521||a==523||a==524||a==528||
                 a==530||a==531||a==532||a==533||a==534||
-                a==535||a==537,
+                a==535||a==537||a==540,
             hitRocket:a==530||a==531||a==532||a==533||a==534||
                 a==535||a==536,
 			bouncer:a==5||a==8||a==17||a==28||a==29||
@@ -113,7 +114,7 @@ function setupRules(){
 				a==88||a==94||a==167||a==175||a==186||
 				a==203||a==251||a==322||a==332||a==361||
 				a==407||a==409||a==421||a==460||a==482||
-                a==516||a==523,
+                a==516||a==523||a==540,
 			hitter:a!=85&&a!=156&&a!=190&&a!=191&&a!=214&&
 				a!=255&&a!=256&&a!=257&&a!=265&&a!=300&&
 				a!=205&&a!=206&&a!=221&&a!=228&&a!=250&&
@@ -12197,7 +12198,7 @@ function setupLists(){
             [`PlayerGrenadierW`,`PlayerShellerW`,`PlayerCaberW`,`PlayerWarningLauncherQ`,`PlayerLingererC`,`PlayerChargeC`,`PlayerStairwayW`,`PlayerRollerLauncherC`,`PlayerSwordW`,`PlayerDaydrinkerQ`],
             [`PlayerStickybombLauncherC`,`PlayerStickyJumperC`,`PlayerStickySniperC`,`PlayerStickywheelW`,`PlayerTickybombLauncherC`,`PlayerDonkerC`],
         ],[
-            [`PlayerMinigunC`,`PlayerLMGC`,`PlayerPumpShotgun`,`PlayerFireworkMinigun`,`PlayerNutter`,`PlayerAnticannonQ`,`PlayerRecoilMinigun`,`PlayerShieldMinigun`],
+            [`PlayerMinigunC`,`PlayerLMGC`,`PlayerPumpShotgun`,`PlayerFireworkMinigun`,`PlayerNutter`,`PlayerAnticannonWQ`,`PlayerRecoilMinigun`,`PlayerShieldMinigun`],
             [`PlayerShotgun`,`PlayerHealthPack`,`PlayerPistolWhip`,`PlayerIceCreamC`,`PlayerDefensePack`,`PlayerChainsawC`,`PlayerReserveShotgun`,`PlayerSpeedPack`],
         ],[
             //[`PlayerShotgun`,`PlayerRepairGun`,`PlayerPomsonC`,`PlayerJusticeShotgunC`,`PlayerTapperC`,`PlayerPistolC`,`PlayerRevolver`,`PlayerBlowtorch`],
@@ -12213,7 +12214,7 @@ function setupLists(){
         ],[
             [`PlayerRevolver`,`PlayerSwitcher`,`PlayerEnforcer`,`PlayerSpeedRevolver`,`PlayerBackshot`,`PlayerTaggerC`],
             [`PlayerKnife`,`PlayerElectricChair`,`PlayerClusterBombC`,`PlayerCritKnife`,`PlayerHealKnife`,`PlayerTeleportKnife`],
-            [`PlayerInvisWatch`,`PlayerDeadRinger`,`PlayerDecoyWatch`,`PlayerSurvivalWatch`],
+            [`PlayerInvisWatch`,`PlayerDeadRingerC`,`PlayerDecoyWatch`,`PlayerSurvivalWatch`],
         ],[
             [`PlayerAssaultRifleW`,`PlayerBayonetRifle`,`PlayerMediumUzi`,`PlayerMortarRifleC`],
             [`PlayerPistolQ`,`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineC`,`PlayerDroneW`],

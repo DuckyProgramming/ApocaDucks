@@ -491,7 +491,9 @@ class player{
                         }
                     }
                 }
-                this.displayLife(layer,0,0)
+            }
+            this.displayLife(layer,0,0)
+            if(this.assort.build<0){
                 if((this.id>0&&this.playerData.name!='PlayerSpy'||this.spy)&&!this.fort&&this.playerData.name!='FieldArmy'){
                     //let obj=this.spy?entities.players[this.copy]:this
                     let obj=this.spy?this.copy:this
@@ -666,6 +668,201 @@ class player{
                 }
             }
         }
+    }
+    displayBar(layer,offsetX=0,offsetY=0){
+        let pos=[this.position.x+this.offset.position.x+offsetX,this.position.y+this.offset.position.y+offsetY]
+        layer.push()
+        layer.translate(...pos)
+        if(layer.index<game.disable.length&&!(this.index==layer.index||this.index==1)&&game.disable[layer.index]==2){
+            layer.translate(0,this.height/2-12*0.75)
+            layer.scale(0.75)
+        }else{
+            layer.scale(this.size)
+        }
+        switch(this.weaponType){
+            case 6: case 17: case 45: case 75: case 92: case 93: case 132: case 145: case 181: case 237:
+            case 249: case 288: case 293: case 299: case 326: case 368: case 369: case 460: case 465: case 519:
+            case 530: case 574: case 639: case 642: case 673: case 778:
+                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+            break
+            case 191: case 202: case 203: case 204: case 205: case 206: case 209: case 211: case 219: case 220:
+            case 226: case 228: case 230: case 247: case 263: case 265: case 266: case 267: case 274: case 284:
+            case 285: case 287: case 302: case 303: case 304: case 305: case 320: case 322: case 323: case 324:
+            case 354: case 355: case 359: case 389: case 408: case 425: case 427: case 428: case 438: case 439:
+            case 456: case 487: case 489: case 509: case 513: case 554: case 557: case 559: case 568: case 607:
+            case 629: case 630: case 644: case 655: case 660:
+                layer.stroke(0,255,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    -900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+                layer.stroke(0,255,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+            break
+            case 12: case 69: case 79:
+                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4,
+                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4
+                )
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4,
+                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4
+                )
+                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4,
+                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4
+                )
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4,
+                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4
+                )
+            break
+            case 54:
+                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    -600+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    600+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                )
+            break
+            case 387: case 682: case 697: case 718: case 743: case 769: case 790: case 810: case 835: case 845:
+            case 876: case 952: case 962:
+                if(
+                    this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
+                    this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'
+                ){
+                    layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        /*this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*/
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                    )
+                    layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        /*this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*/
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                    )
+                }
+            break
+            case 454: case 592:
+                layer.push()
+                layer.translate(+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y)
+                layer.rotate(this.infoAnim.elevate)
+                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    0,0,
+                    -6000,0
+                )
+                layer.rotate(this.infoAnim.elevate*-2)
+                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    0,0,
+                    6000,0
+                )
+                layer.pop()
+            break
+            case 510:
+                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    -3000*sqrt(3)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
+                )
+                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                layer.strokeWeight(3)
+                layer.line(
+                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                    3000*sqrt(3)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
+                )
+            break
+            case 707: case 708: case 720: case 745: case 771: case 792: case 954: case 964: case 1004:
+                if(this.subPlayerAData.name=='PlayerDirector'||this.subPlayerAData.name=='PlayerSwarmer'||this.subPlayerAData.name=='PlayerMotorizer'||this.subPlayerAData.name=='PlayerHeavyDirector'||this.subPlayerAData.name=='PlayerHeavySwarmer'||this.subPlayerAData.name=='PlayerLightSkysweeper'||this.subPlayerAData.name=='PlayerHeavyMotorizer'||this.subPlayerAData.name=='PlayerOrbitalDrone'){
+                    layer.stroke(0,255,0,this.infoAnim.bar[0]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        -900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                    )
+                    layer.stroke(0,255,0,this.infoAnim.bar[1]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                    )
+                }
+            break
+            case 996:
+                if(this.subPlayerAData.name=='PlayerParachuteC'){
+                    layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        -3000*lcos(18)/lsin(18)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
+                    )
+                    layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        3000*lcos(18)/lsin(18)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
+                    )
+                }
+            break
+            case 1002:
+                if(
+                    this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
+                    this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'
+                ){
+                    layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        (this.pointer.x-this.position.x)/this.size,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        //(this.pointer.x-pos[0])/this.size,(this.pointer.y-pos[1])/this.size,
+                    )
+                    layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
+                    layer.strokeWeight(3)
+                    layer.line(
+                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*8,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        (this.pointer.x-this.position.x)/this.size,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
+                        //(this.pointer.x-pos[0])/this.size,(this.pointer.y-pos[1])/this.size,
+                    )
+                }
+            break
+        }
+        layer.pop()
     }
     display(layer,offsetX=0,offsetY=0){
         this.calculateParts()
@@ -918,7 +1115,7 @@ class player{
             layer.line(0,-10,lsin(this.firearc[0])*50,-lcos(this.firearc[0])*50-10)
         }
         if(layer.index<game.disable.length&&!(this.index==layer.index||this.index==1)&&game.disable[layer.index]==2){
-            layer.translate(0,this.hieght/2-12*0.75)
+            layer.translate(0,this.height/2-12*0.75)
             layer.scale(0.75)
         }else{
             layer.scale(this.size)
@@ -972,164 +1169,6 @@ class player{
             layer.rect(0,this.skin.body.level,20,6)
             layer.triangle(-10,this.skin.body.level-6,-10,this.skin.body.level+6,-16,this.skin.body.level)
             layer.triangle(10,this.skin.body.level-6,10,this.skin.body.level+6,16,this.skin.body.level)
-        }
-        switch(this.weaponType){
-            case 6: case 17: case 45: case 75: case 92: case 93: case 132: case 145: case 181: case 237:
-            case 249: case 288: case 293: case 299: case 326: case 368: case 369: case 460: case 465: case 519:
-            case 530: case 574: case 639: case 642: case 673: case 778:
-                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-            break
-            case 191: case 202: case 203: case 204: case 205: case 206: case 209: case 211: case 219: case 220:
-            case 226: case 228: case 230: case 247: case 263: case 265: case 266: case 267: case 274: case 284:
-            case 285: case 287: case 302: case 303: case 304: case 305: case 320: case 322: case 323: case 324:
-            case 354: case 355: case 359: case 389: case 408: case 425: case 427: case 428: case 438: case 439:
-            case 456: case 487: case 489: case 509: case 513: case 554: case 557: case 559: case 568: case 607:
-            case 629: case 630: case 644: case 655: case 660:
-                layer.stroke(0,255,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    -900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-                layer.stroke(0,255,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-            break
-            case 12: case 69: case 79:
-                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4,
-                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4
-                )
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4,
-                    -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4
-                )
-                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4,
-                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y-4
-                )
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4,
-                    6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+4
-                )
-            break
-            case 54:
-                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    -600+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    600+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                )
-            break
-            case 387: case 682: case 697: case 718: case 743: case 769: case 790: case 810: case 835: case 845:
-            case 876: case 952: case 962: case 1002:
-                if(
-                    this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
-                    this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'
-                ){
-                    layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        -6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                    )
-                    layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        6000+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                    )
-                }
-            break
-            case 454: case 592:
-                layer.push()
-                layer.translate(+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y)
-                layer.rotate(this.infoAnim.elevate)
-                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    0,0,
-                    -6000,0
-                )
-                layer.rotate(this.infoAnim.elevate*-2)
-                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    0,0,
-                    6000,0
-                )
-                layer.pop()
-            break
-            case 510:
-                layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    -3000*sqrt(3)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
-                )
-                layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                layer.strokeWeight(3)
-                layer.line(
-                    this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                    3000*sqrt(3)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
-                )
-            break
-            case 707: case 708: case 720: case 745: case 771: case 792: case 954: case 964: case 1004:
-                if(this.subPlayerAData.name=='PlayerDirector'||this.subPlayerAData.name=='PlayerSwarmer'||this.subPlayerAData.name=='PlayerMotorizer'||this.subPlayerAData.name=='PlayerHeavyDirector'||this.subPlayerAData.name=='PlayerHeavySwarmer'||this.subPlayerAData.name=='PlayerLightSkysweeper'||this.subPlayerAData.name=='PlayerHeavyMotorizer'||this.subPlayerAData.name=='PlayerOrbitalDrone'){
-                    layer.stroke(0,255,0,this.infoAnim.bar[0]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        -900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                    )
-                    layer.stroke(0,255,0,this.infoAnim.bar[1]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        900+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                    )
-                }
-            break
-            case 996:
-                if(this.subPlayerAData.name=='PlayerParachuteC'){
-                    layer.stroke(255,0,0,this.infoAnim.bar[0]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        -3000*lcos(18)/lsin(18)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
-                    )
-                    layer.stroke(255,0,0,this.infoAnim.bar[1]*0.5*this.fade)
-                    layer.strokeWeight(3)
-                    layer.line(
-                        this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
-                        3000*lcos(18)/lsin(18)+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y+3000
-                    )
-                }
-            break
         }
         /*for(let a=0,la=2;a<la;a++){
             if(this.skin.arms[a].display&&a==lsin(this.direction.main)<0?1:0){
@@ -1746,17 +1785,17 @@ class player{
             (
                 (
                     this.weaponType==616||this.weaponType==725||this.weaponType==797||this.weaponType==854||this.weaponType==924||this.weaponType==925||this.weaponType==927||this.weaponType==928||this.weaponType==984||this.weaponType==1026||
-                    this.weaponType==1030||this.weaponType==1122||this.weaponType==1140||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217
+                    this.weaponType==1030||this.weaponType==1122||this.weaponType==1140||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248
                 )&&this.weapon.reload>this.weaponData.stop*0.8&&this.weapon.uses>0||
-                (this.weaponType==725||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217)&&this.assort.firingTick>0||
+                (this.weaponType==725||this.weaponType==1144||this.weaponType==1145||this.weaponType==1148||this.weaponType==1149||this.weaponType==1201||this.weaponType==1217||this.weaponType==1248)&&this.assort.firingTick>0||
                 this.weaponType==1146&&this.assort.firingTick>0&&this.assort.firing>25
             ?1/3:1)*
             (this.rules.class&&(
                 (
                     this.subWeaponAType==616||this.subWeaponAType==725||this.subWeaponAType==797||this.subWeaponAType==854||this.subWeaponAType==924||this.subWeaponAType==925||this.subWeaponAType==927||this.subWeaponAType==928||this.subWeaponAType==984||this.subWeaponAType==1026||
-                    this.subWeaponAType==1030||this.subWeaponAType==1122||this.subWeaponAType==1140||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217
+                    this.subWeaponAType==1030||this.subWeaponAType==1122||this.subWeaponAType==1140||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248
                 )&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.8||
-                (this.subWeaponAType==725||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217)&&this.assort.firingTick>0&&this.subWeaponA.uses>0&&this.weapon.uses>0||
+                (this.subWeaponAType==725||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248)&&this.assort.firingTick>0&&this.subWeaponA.uses>0&&this.weapon.uses>0||
                 this.subWeaponAType==801&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.4||
                 this.subWeaponAType==1146&&this.assort.firingTick>0&&this.assort.firing>25
             )?1/3:1)*
@@ -3257,7 +3296,7 @@ class player{
                 this.playerData.name=='PlayerPicker'||this.playerData.name=='PlayerTunneler'
                 ?2:
                 this.playerData.name=='PlayerSpyC2'&&(this.visible==0||this.visible>595)&&spec==0||
-                this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006&&(this.visible==0||this.visible>595)&&spec==0
+                this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1006||this.subWeaponCType==1249)&&(this.visible==0||this.visible>595)&&spec==0
                 ?0.5:
                 this.playerData.name=='PlayerSpyC'||this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyC3'||this.playerData.name=='PlayerSpyC4'||this.playerData.name=='PlayerSpyC5'||
                 this.playerData.name=='PlayerSpyC7'||this.playerData.name=='PlayerSpyC8'||this.playerData.name=='PlayerSpyC9'||this.playerData.name=='PlayerSpyC10'||this.playerData.name=='PlayerSpyC11'||
@@ -3307,7 +3346,7 @@ class player{
             }
             if(this.rules.spyLineReduced/*||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1006*/){
                 this.visible2=30
-            }else if(this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1006){
+            }else if(this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1006&&this.subWeaponCType!=1249){
                 this.visible2=15
             }else if(
                 (this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006)&&
@@ -3333,8 +3372,30 @@ class player{
                     entities.players[entities.players.length-1].fade=this.fade
                     entities.players[entities.players.length-1].assort.copyDeaths=this.stats.deaths+1
                     this.fade=0
-                //}else if(this.visible>=60){
-                }else if(this.visible>=120){
+                }else if(this.visible>=60){
+                //}else if(this.visible>=120){
+                    this.visible2=30
+                }
+            }else if(this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1249&&this.visible<585){
+                if(this.visible==0&&this.assort.firingTime<=0&&this.assort.firing<=15&&this.life>0){
+                    this.visible=600
+                    entities.players.push(new player(this.layer,this.previous.position.x,this.previous.position.y+this.height/2-12,-1,0,[],false,findName('Decoy',types.player),game.index))
+                    game.index++
+                    entities.players[entities.players.length-1].decoy2=true
+                    entities.players[entities.players.length-1].velocity.x=this.velocity.x
+                    entities.players[entities.players.length-1].velocity.y=this.velocity.y
+                    entities.players[entities.players.length-1].lastingForce[0]=this.lastingForce[0]
+                    entities.players[entities.players.length-1].lastingForce[1]=this.lastingForce[1]
+                    entities.players[entities.players.length-1].copy=this
+                    entities.players[entities.players.length-1].copyId=this.id
+                    entities.players[entities.players.length-1].direction.goal=this.direction.goal
+                    entities.players[entities.players.length-1].setColor()
+                    entities.players[entities.players.length-1].life=0
+                    entities.players[entities.players.length-1].collect.life=this.life
+                    entities.players[entities.players.length-1].fade=this.fade
+                    entities.players[entities.players.length-1].assort.copyDeaths=this.stats.deaths+1
+                    this.fade=0
+                }else if(this.visible>=150){
                     this.visible2=30
                 }
             }
@@ -3796,6 +3857,10 @@ class player{
                     if(this.visible>120&&this.visible<600){
                         this.visible=120
                     }
+                }else if(this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1249){
+                    if(this.visible>150&&this.visible<600){
+                        this.visible=150
+                    }
                 }else if(this.playerData.name!='PlayerSpyC7'&&!(this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1008||this.subWeaponCType==1021))){
                     this.visible=this.rules.spyLineReduced||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1007?180:this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyW'?120:15
                 }
@@ -3805,11 +3870,11 @@ class player{
                         (this.rules.spyLine||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1008&&this.subWeaponCType!=1021)&&this.fade<1&&!this.assort.intel&&
                         (weaponType==684||weaponType==749||weaponType==885||weaponType==939||weaponType==940||weaponType==990||weaponType==991||weaponType==1019||weaponType==1141||weaponType==1204)
                     )&&
-                    !((this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006)&&this.visible>=480&&!this.assort.intel)&&
+                    //!((this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006)&&this.visible>=480&&!this.assort.intel)&&
                     !((weaponType==725||weaponType==927)&&this.assort.firingTick<1)&&
                     !((weaponType==1140||weaponType==1144||weaponType==1145||weaponType==1146||weaponType==1148||weaponType==1149||weaponType==1201||weaponType==1207)&&this.assort.firingTick<2/3)&&
                     !(weaponType==928&&this.assort.firingTick<4/9)&&!(weaponType==1122&&this.assort.firingTick<3/9)&&
-                    !((weaponType==1030||weaponType==1161||weaponType==1237)&&this.assort.firingTick<1/3)
+                    !((weaponType==1030||weaponType==1161||weaponType==1237||weaponType==1248)&&this.assort.firingTick<1/3)
                 ){
                     //let faced=(lsin(this.direction.main)<0?-90:90)
                     //let faced=lsin(this.direction.goal)<0?-90:90
@@ -9165,6 +9230,9 @@ class player{
                                 entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],493,faced,this.id,weaponData.damage*damageBuff*2,180,crit,this.index))
                             }
                         break
+                        case 1248:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0]*0.5+this.position.x*0.5,spawn[1],540,faced+random(-0.1,0.1),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
 
                         //mark
                     }
@@ -9374,6 +9442,7 @@ class player{
                 this.playerData.name=='PlayerHeavyWeapons6'||this.playerData.name=='PlayerHeavyWeapons7'||this.playerData.name=='PlayerHeavyWeapons8'||this.playerData.name=='PlayerHeavyWeapons9'||this.playerData.name=='PlayerHeavyWeapons10'||
                 this.playerData.name=='PlayerHeavyWeapons11'||this.playerData.name=='PlayerHeavyWeapons12'||this.playerData.name=='PlayerHeavyWeaponsW'||this.playerData.name=='ConstructSpeedBumpC',
             tank:tank(this.playerData.name),
+            pb:this.playerData.name.includes('Punch')&&!this.playerData.name.includes('Bonker'),
         }
     }
     updateWeaponRules(){
@@ -9445,7 +9514,7 @@ class player{
             case 132: case 145: case 181: case 237: case 249: case 288: case 293: case 299: case 326: case 368:
             case 369: case 454: case 460: case 465: case 510: case 519: case 530: case 574: case 592: case 639:
             case 642: case 673: case 682: case 697: case 718: case 743: case 769: case 790: case 810: case 835:
-            case 845: case 876: case 952: case 962: case 996: case 1002:
+            case 845: case 876: case 952: case 962: case 996:
                 this.infoAnim.bar=[smoothAnim(this.infoAnim.bar[0],lsin(this.direction.main)<0,0,1,5),smoothAnim(this.infoAnim.bar[1],lsin(this.direction.main)>0,0,1,5)]
                 if(this.time%10==0){
                     this.pointer.hit=false
@@ -9524,6 +9593,65 @@ class player{
                     this.pointer.x=this.position.x
                     this.pointer.y=this.position.y
                 }
+            break
+            case 1002:
+                this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
+                this.pointer.hit=false
+                this.pointer.x=lsin(this.direction.main)<0?-2400:2400
+                this.pointer.y=this.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size
+                //let hit=false
+                for(let a=0,la=entities.walls.length;a<la;a++){
+                    for(let b=0,lb=entities.walls[a].length;b<lb;b++){
+                        let c=entities.walls[a][b]
+                        if(
+                            /*(
+                                (!hit&&c.position.x+c.width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&c.position.x+c.width/2+10>this.pointer.x)&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
+                                (!hit&&c.position.x-c.width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&c.position.x-c.width/2-10<this.pointer.x)&&c.position.x>this.position.x&&lsin(this.direction.main)>0
+                            )*/
+                            (
+                                c.position.x+c.width/2>this.pointer.x&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
+                                c.position.x-c.width/2<this.pointer.x&&c.position.x>this.position.x&&lsin(this.direction.main)>0
+                            )&&
+                            c.standard&&c.position.y+c.height/2>this.pointer.y&&c.position.y-c.height/2<this.pointer.y
+                        ){
+                            //if(!hit){
+                            //hit=true
+                            this.pointer.hit=true
+                            this.pointer.x=c.position.x+c.width/2*(lsin(this.direction.main)<0?1:-1)
+                            //this.pointer.x=entities.walls[a][b].position.x+entities.walls[a][b].width/2*(lsin(this.direction.main)<0?1:-1)
+                            //this.pointer.y=this.position.y+this.size*this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                            //}
+                            //this.pointer.x=c.position.x-c.width/2-10
+                        }
+                    }
+                }
+                for(let a=0,la=entities.players.length;a<la;a++){
+                    let c=entities.players[a]
+                    if(
+                        /*(
+                            //(!hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.pointer.x)&&entities.players[a].position.x<this.position.x&&lsin(this.direction.main)<0||
+                            (+entities.players[a].width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.pointer.x)&&entities.players[a].position.x<this.position.x&&lsin(this.direction.main)<0||
+                            //(!hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.pointer.x)&&entities.players[a].position.x>this.position.x&&lsin(this.direction.main)>0
+                            (-entities.players[a].width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.pointer.x)&&entities.players[a].position.x>this.position.x&&lsin(this.direction.main)>0
+                        )&&*/
+                        (
+                            c.position.x+c.width/2>this.pointer.x&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
+                            c.position.x-c.width/2<this.pointer.x&&c.position.x>this.position.x&&lsin(this.direction.main)>0
+                        )&&
+                        c.position.y+c.height/2>this.pointer.y&&c.position.y-c.height/2<this.pointer.y
+                    ){
+                        //hit=true
+                        this.pointer.hit=true
+                        this.pointer.x=c.position.x+c.width/2*(lsin(this.direction.main)<0?1:-1)
+                        //this.pointer.x=entities.players[a].position.x+entities.players[a].width/2*(lsin(this.direction.main)<0?1:-1)
+                        //this.pointer.y=this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                    }
+                }
+                /*if(!hit){
+                    this.pointer.hit=false
+                    //this.pointer.x=this.position.x+(lsin(this.direction.main)<0?-1200:1200)
+                    //this.pointer.y=this.position.y+this.size*this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
+                }*/
             break
             default:
                 if(this.time%10==0){
@@ -14263,7 +14391,8 @@ class player{
                             if(!entities.players[a].dead&&!entities.players[a].fort&&this.validTarget(entities.players[a])&&inBoxBox({position:{x:(this.position.x/2+this.previous.position.x/2),y:(this.position.y/2+this.previous.position.y/2)},width:this.width,height:this.height},entities.players[a])){
                                 entities.players[a].life-=5/3
                                 entities.players[a].generalizedTake(this.index)
-                                entities.players[a].dizzyTime=max(entities.players[a].dizzyTime,300)
+                                //entities.players[a].dizzyTime=max(entities.players[a].dizzyTime,300)
+                                entities.players[a].dizzyTime=max(entities.players[a].dizzyTime,240)
                             }
                         }
                     }
@@ -14597,7 +14726,8 @@ class player{
         if(this.DOT.active>0){
             this.DOT.active=max(0,this.DOT.active-(this.id==0?1:2))
             let prev=this.life
-            this.life=max(min(1,this.life),this.life-this.DOT.damage)
+            //this.life=max(min(1,this.life),this.life-this.DOT.damage)
+            this.life=max(min(1,this.life),this.life-this.DOT.damage*this.life/this.base.life)
             //if(this.life<prev&&this.DOT.inflictor!=-1){
             if(this.life<prev&&this.DOT.inflictor!=-1&&this.DOT.inflictor.index!=this.index){
                 let change=prev-this.life
@@ -14917,8 +15047,10 @@ class player{
                     this.playerData.name=='PlayerSpyC2'||
                     this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1006
                 ){
-                    //this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=60||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=60||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
-                    this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=120||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=120||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
+                    this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=60||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=60||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
+                    //this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=120||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=120||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
+                }else if(this.playerData.name=='PlayerSpyW'&&this.subWeaponCType==1249){
+                    this.fade=smoothAnim(this.fade,this.assort.intel||(this.visible<=150||this.visible2>0)&&!(this.playerData.name=='PlayerSpyW'&&this.speedBuff>300&&(this.subWeaponAType==749||this.subWeaponBType==749||this.subWeaponAType==970||this.subWeaponBType==970)),0,this.visible<=150||this.assort.intel?1:0.4,this.visible>595?5:this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
                 }else{
                     this.fade=smoothAnim(this.fade,this.visible>0||this.visible2>0||this.assort.intel,0,this.visible>0||this.assort.intel?1:0.4,this.playerData.name=='PlayerSpyC'||this.playerData.name=='PlayerSpyC3'||this.playerData.name=='PlayerSpyC4'&&this.speedBuff<=0||this.playerData.name=='PlayerSpyC5'||this.playerData.name=='PlayerSpyC6'||this.playerData.name=='PlayerSpyC8'||this.playerData.name=='PlayerSpyC9'||this.playerData.name=='PlayerSpyC10'||this.playerData.name=='PlayerSpyC11'||this.playerData.name=='PlayerSpyC12'||this.playerData.name=='PlayerSpyW'&&(this.speedBuff<=0||this.subWeaponAType!=749&&this.subWeaponBType!=749&&this.subWeaponAType!=970&&this.subWeaponBType!=970)?48:12)
                 }

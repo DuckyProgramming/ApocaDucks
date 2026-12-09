@@ -8517,6 +8517,12 @@ types={
     },{
       name:'PlayerMortarRifleC',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1247,
+    },{
+      name:'PlayerAnticannonWQ',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1248,
+    },{
+      name:'PlayerDeadRingerC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1249,
     },
 
     //mark c
@@ -8656,6 +8662,9 @@ types={
     },{
       name:'ConstructMiniShotgunC',sizeBuff:0.8,lifeBuff:2,speedBuff:0.6,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1151,
+    },{
+      name:'ConstructHeavyMiniShotgunC',sizeBuff:0.8,lifeBuff:2,speedBuff:0.6,
+      damageBuff:1.5,reloadBuff:1,crit:0,weapon:1151,
     },
     
     {
@@ -20913,7 +20922,7 @@ types={
 		},{
 			name:'Mini Shotgun C',
 			ammo:2,
-			damage:30,
+			damage:20,
 			cooldown:30,
 			stop:60,
 			reload:20,
@@ -21783,6 +21792,24 @@ types={
 			reload:48,
 			speed:1.1,
       uses:45,
+		},{
+			name:'Anticannon WQ',
+			ammo:6,
+			damage:240,
+			cooldown:45,
+			stop:180,
+			reload:36,
+			speed:0.8,
+      uses:24,
+		},{
+			name:'Dead Ringer C',
+			ammo:3,
+			damage:175,
+			cooldown:30,
+			stop:60,
+			reload:20,
+			speed:1.3,
+      uses:12,
 		},
 
     /*{

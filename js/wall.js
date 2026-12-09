@@ -14257,7 +14257,7 @@ class wall{
                         //&&!((this.type==12||this.type==70||this.type==76||this.type==77||this.type==80)&&(c.id<=0||this.recharge>0||c.construct||c.life<=0||c.fort))
                         &&!((this.type==12||this.type==70||this.type==76||this.type==77||this.type==82)&&(c.id<=0||this.recharge>0||c.life<=0||c.construct||c.sidekick||c.auto||c.fort))
                         &&!((this.type==16||this.type==50||this.type==61||this.type==65||this.type==69||this.type==71||this.type==72)&&(c.id<=0||c.id>game.gaming&&game.level!=27&&game.level!=38&&game.level!=44&&game.level!=65&&game.level!=67&&!rules.dm||this.recharge>0||c.construct||c.auto||c.playerData.name=='PlayerMobster'||c.control==1))
-                        &&!((this.type==27||this.type==57)&&(c.id<=0||this.recharge>0||c.construct||c.sidekick||c.fort||c.auto||c.playerData.name=='PlayerMobster'||c.playerData.name=='PlayerTiny'))
+                        &&!((this.type==27||this.type==57)&&(c.id<=0||this.recharge>0||c.construct||c.sidekick||c.fort||c.auto||c.playerData.name=='PlayerMobster'||c.playerData.name=='PlayerTiny'||c.weaponType!=-1&&game.level==141))
                         &&!((this.type==41||this.type==63)&&(this.time<45||c.id<=0||this.recharge>0||c.life<=0||c.life>=c.base.life||c.construct||c.sidekick||c.auto||c.fort))
                         //&&!((this.type==65||this.type==82)&&this.recharge>0)
                         //&&!((this.type==68||this.type==73||this.type==79||this.type==80||this.type==83)&&(this.time<45||c.id<=0||this.recharge>0||c.life>=c.base.life*2||c.construct||c.sidekick||c.auto||c.fort))
@@ -14628,7 +14628,7 @@ class wall{
                                     c.position.y=c.base.position.y
                                     this.recharge=1800
                                 }
-                                if(game.level==55||game.level==92||game.level==119){
+                                if(game.level==55||game.level==92||game.level==119&&this.pos>=0){
                                     this.remove=true
                                 }
                                 if(game.speedArena){
@@ -16334,8 +16334,11 @@ class wall{
                                                                         entities.walls[1][e].type==36&&abs(this.position.x-entities.walls[1][e].position.x)<1200&&
                                                                         (entities.walls[1][e].owner==c.id||entities.walls[1][e].owner>0&&c.id>0&&!game.pvp)&&
                                                                         !(c.effectiveId()>game.gaming&&(
-                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[1]==this.id||
-                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[6]==this.id
+                                                                            /*entities.walls[1][e].position.x<this.position.x&&game.point[1]==this.id||
+                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[6]==this.id*/
+                                                                            //entities.walls[1][e].position.x>this.position.x&&game.point[1]==this.id||
+                                                                            entities.walls[1][e].position.x>this.position.x&&game.point[2]==this.id||
+                                                                            entities.walls[1][e].position.x<this.position.x&&game.point[6]==this.id
                                                                         ))
                                                                     ){
                                                                         hit141=true

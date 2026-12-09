@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //34
+    //38
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -298,6 +298,39 @@ function setup(){
                 game.gaming=2
                 game.level=117
             break
+            case 35:
+                //testing mini shotgun
+                duel.numKey=[0,5]
+                duel.sets=[[0,0],[0,0,2]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 36:
+                //testing anticannon
+                duel.numKey=[0,4]
+                duel.sets=[[0,0],[5,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 37:
+                //testing anticannon
+                duel.numKey=[0,7]
+                duel.sets=[[0,0],[7,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 38:
+                //tailwater speedarena
+                duel.trigger=false
+                game.players=1
+                game.gaming=1
+                game.level=119
+                game.speedArena=true
+            break
+            //mark test
         }
         /*
         8 - normandy

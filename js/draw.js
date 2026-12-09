@@ -1336,6 +1336,9 @@ function mainloop(){
                     for(let a=0,la=run.fore.length;a<la;a++){
                         for(let b=0,lb=run.fore[a].length;b<lb;b++){
                             if(run.fore[a][b].width>0&&run.fore[a][b].height>0){
+                                if(run.fore[a][b].displayBar!=undefined){
+                                    run.fore[a][b].displayBar(graphics.main[c])
+                                }
                                 if(
                                     run.fore[a][b].forceDisplay||
                                     run.fore[a][b].position.x+run.fore[a][b].width>effective[c][0]-(graphics.main[c].width*key[c]*0.5+50)&&
