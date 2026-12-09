@@ -1194,7 +1194,7 @@ class projectile{
 				this.width*=1.5
 				this.height*=1.5
 			break
-			case 528: case 531:
+			case 528: case 531: case 544:
 				this.speed=5
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
 				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
@@ -1209,13 +1209,13 @@ class projectile{
 				this.width*=4
 				this.height*=4
 			break
-			case 530: case 533: case 534: case 535:
+			case 530: case 533: case 534: case 535: case 543: case 546: case 547: case 548:
 				this.speed=5
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
 				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
 				this.time=time
 			break
-			case 532:
+			case 532: case 545:
 				this.speed=7
 				this.velocity={x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}
 				this.base={velocity:{x:this.speed*lsin(this.direction),y:-this.speed*lcos(this.direction)}}
@@ -8570,7 +8570,7 @@ class projectile{
 					layer.ellipse(0,0,80-(this.fade*10/3-7/3)*80)
 				}
 			break
-			case 530:
+			case 530: case 543:
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.rect(0,4,1,8)
 				layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
@@ -8588,7 +8588,7 @@ class projectile{
 					layer.ellipse(0,0,65-this.fade*65)
 				}
 			break
-			case 531:
+			case 531: case 544:
 				if(!this.active){
 					let key=5+5*lsin(this.timer*30)
 					let fade=min(0.2,this.fade)
@@ -8639,7 +8639,7 @@ class projectile{
 					layer.ellipse(0,0,65-(this.fade*10/3-7/3)*65)
 				}
 			break
-			case 532:
+			case 532: case 545:
 				layer.fill(240-this.crit*200,240,240,this.fade)
 				layer.rect(0,4,1,8)
 				layer.fill(200-this.crit*160,200,200,this.fade)
@@ -8660,7 +8660,7 @@ class projectile{
 					layer.ellipse(0,0,65-this.fade*65)
 				}
 			break
-			case 533:
+			case 533: case 546:
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.rect(0,4,1,8)
 				layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
@@ -8680,7 +8680,7 @@ class projectile{
 					layer.ellipse(0,0,65-this.fade*80)
 				}
 			break
-			case 538:
+			case 538: case 547:
 				layer.rotate(-this.direction)
 				if(this.stopAnim>0){
 					layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
@@ -8710,6 +8710,29 @@ class projectile{
 					layer.ellipse(0,0,(128-this.fade*128)*(this.fail?0.25:1))
 					layer.fill(240-this.crit*200,80,40+this.crit*200,this.fade)
 					layer.ellipse(0,0,(64-this.fade*64)*(this.fail?0.25:1))
+				}
+			break
+			case 548:
+				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.rect(0,4,1,8)
+				layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.rect(0,3,1,6)
+				layer.fill(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.rect(0,2,1,4)
+				layer.fill(120,120+this.crit*200,120+this.crit*200,this.fade)
+				layer.ellipse(0,0,6,20)
+				layer.ellipse(0,0,8)
+				layer.stroke(255,this.fade*0.5)
+				layer.strokeWeight(1)
+				layer.arc(0,0,6,6,-75,-15)
+				if(!this.active&&this.fade<1){
+					layer.noStroke()
+					layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
+					layer.ellipse(0,0,276-this.fade*276)
+					layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
+					layer.ellipse(0,0,184-this.fade*184)
+					layer.fill(240-this.crit*200,80,40+this.crit*200,this.fade)
+					layer.ellipse(0,0,92-this.fade*92)
 				}
 			break
 
@@ -10735,9 +10758,9 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
-							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						/*let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)*/
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -10787,7 +10810,7 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -10840,7 +10863,7 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -10899,7 +10922,7 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -10960,7 +10983,7 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -11010,7 +11033,7 @@ class projectile{
 						}*/
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5 )
+						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
 					}
@@ -11098,6 +11121,233 @@ class projectile{
 					}
 				}
 				//same note as 523
+			break			
+			case 543:
+				radius=105
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].generalizedTake(this)
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
+			break
+			case 544:
+				radius=105
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].generalizedTake(this)
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
+				this.hitTime=this.timer
+				this.velocity.x*=0.5
+				this.velocity.y*=0.5
+			break
+			case 532:
+				radius=105
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].generalizedTake(this)
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
+			break
+			case 546:
+				radius=105
+				let total546=0
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff
+						entities.players[b].takeDamage(dmg)
+						entities.players[b].generalizedTake(this)
+						if(entities.players[b].index!=this.index){
+							total546+=dmg
+						}
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
+				if(total546>0){
+					for(let d=0,ld=entities.players.length;d<ld;d++){
+						if(entities.players[d].index==this.index){
+							entities.players[d].life=min(entities.players[d].life+min(40,total546),entities.players[d].base.life)
+						}
+					}
+				}
+			break
+			case 547:
+				radius=105
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						if(this.id!=entities.players[b].id){
+							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+							entities.players[b].generalizedTake(this)
+						}
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
+			break
+			case 535:
+				radius=150
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].generalizedTake(this)
+						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
+						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
+						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
+						entities.players[b].knockbackSet(15*launch,dir,1,1)
+						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
+					}
+				}
+				for(let b=0,lb=entities.projectiles.length;b<lb;b++){
+					if(entities.projectiles[b].rules.stickybomb&&entities.projectiles[b].active){
+						let c=dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)
+						if(c<100&&!this.onTeam(entities.projectiles[b])){
+							let dir=atan2(this.position.x-entities.projectiles[b].position.x,this.position.y-entities.projectiles[b].position.y)
+							entities.projectiles[b].velocity.x=(lsin(entities.projectiles[b].stopPlane)*3-lsin(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].velocity.y=(lcos(entities.projectiles[b].stopPlane)*3-lcos(dir)*12)*min(1,1.5-1.5*c/100)
+							entities.projectiles[b].launch=true
+							entities.projectiles[b].position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.x+=lsin(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].previous.position.y+=lcos(entities.projectiles[b].stopPlane)
+							entities.projectiles[b].stop=false
+							entities.projectiles[b].stopAnim=1
+						}
+					}
+				}
 			break
 		}
 		for(let b=0,lb=entities.projectiles.length;b<lb;b++){
@@ -11335,7 +11585,8 @@ class projectile{
 				case 432: case 434: case 436: case 439: case 440: case 441: case 442: case 443: case 445: case 451:
 				case 454: case 456: case 459: case 460: case 461: case 465: case 466: case 467: case 476: case 480:
 				case 482: case 492: case 497: case 503: case 507: case 511: case 516: case 517: case 523: case 524:
-				case 529: case 530: case 532: case 533: case 534: case 537: case 540: case 541:
+				case 529: case 530: case 532: case 533: case 534: case 537: case 540: case 541: case 543: case 545:
+				case 546: case 547: case 548:
 				    this.position.x+=this.speed*lsin(this.direction)
 				    this.position.y-=this.speed*lcos(this.direction)
 					this.travel+=this.speed
@@ -13946,7 +14197,7 @@ class projectile{
 						this.speed=5
 					}
 				break
-				case 528: case 531:
+				case 528: case 531: case 544:
 				    this.position.x+=this.velocity.x
 				    this.position.y+=this.velocity.y
 					this.travel+=dist(0,0,this.velocity.x,this.velocity.y)

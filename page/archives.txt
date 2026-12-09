@@ -6,10 +6,25 @@
 1250 - adrenaline w, 1159
 1251 - electric chair w, 1141
 1252 - bowling ball, 1155
+1253 - rocket launcher w, 1230
+1254 - bazooka q, 1231
+1255 - aftershock, 1232
+1256 - moonshot w, 1233
+1257 - black box w, 1234
+1258 - garbage launcher q, 1235
+1259 - blast launcher q, 1236
+1260 - shoulder rocket w, 1237
+1261 - blast rocket q, 1239
 
 540 - anticannon wq, 523
 541 - electric chair c, 480
 542 - bowling ball c, 485
+543 - rocket launcher c, 530
+544 - aftershock w, 531
+545 - moonshot c, 532
+546 - black box c, 533
+547 - rocket jumper, 534
+548 - shoulder rocket c, 535
 
 
 

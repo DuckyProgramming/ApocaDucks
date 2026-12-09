@@ -32,7 +32,8 @@ function setupRules(){
                 a==523||a==524||a==525||a==526||a==527||
                 a==528||a==530||a==531||a==532||a==533||
                 a==534||a==535||a==536||a==537||a==538||
-                a==540,
+                a==540||a==543||a==544||a==545||a==546||
+                a==547||a==548,
             explodeHit:a==41||a==97||a==98||a==121||a==146||
                 a==353||a==412||a==482||a==508||a==521||a==526,
 			rocket:a==2||a==3||a==16||a==21||a==22||
@@ -48,9 +49,11 @@ function setupRules(){
                 a==498||a==505||a==506||a==507||a==510||
                 a==516||a==521||a==523||a==524||a==528||
                 a==530||a==531||a==532||a==533||a==534||
-                a==535||a==537||a==540,
+                a==535||a==537||a==540||a==543||a==544||
+                a==545||a==546||a==547||a==548,
             hitRocket:a==530||a==531||a==532||a==533||a==534||
-                a==535||a==536,
+                a==535||a==536||a==543||a==544||a==545||a==546||
+                a==547||a==548,
 			bouncer:a==5||a==8||a==17||a==28||a==29||
 				a==30||a==34||a==35||a==42||a==51||
 				a==52||a==60||a==61||a==62||a==65||
@@ -95,7 +98,9 @@ function setupRules(){
                 a==509||a==510||a==512||a==514||a==515||
                 a==518||a==519||a==520||a==525||a==526||
                 a==527||a==528||a==530||a==531||a==532||
-                a==533||a==535||a==536||a==538||a==542,
+                a==533||a==535||a==536||a==538||a==542||
+                a==543||a==544||a==545||a==546||a==547||
+                a==548,
             bounce2:a==91||a==92||a==93||a==96||a==108||
                 a==204||a==208||a==237||a==238||a==239||
                 a==275||a==302,
@@ -172,14 +177,15 @@ function setupRules(){
                 a==509||a==512||a==518||a==519||a==520||
                 a==521||a==524||a==525||a==526||a==527||
                 a==530||a==533||a==534||a==535||a==536||
-                a==537||a==538,
+                a==537||a==538||a==543||a==545||a==546||
+                a==547||a==548,
 			fader2:a==48||a==89||a==103||a==193||a==194||
 				a==195||a==270||a==310||a==330||a==385||
 				a==398||a==484,
 			fader3:a==190||a==191||a==214||a==255||a==256||
 				a==257||a==265||a==300||a==365||a==470,
             fader4:a==280||a==316||a==326||a==433||a==481||
-                a==496||a==528||a==531,
+                a==496||a==528||a==531||a==544,
             hitstack:a==91||a==92||a==93||a==96||a==108||
                 a==192||a==203||a==204||a==207||a==208||
                 a==237||a==238||a==239||a==275||a==296||
@@ -12189,7 +12195,7 @@ function setupLists(){
             [`PlayerPistolW`,`PlayerCola`,`PlayerBaseball`,`PlayerMinibombC`,`PlayerStargrazer`,`PlayerWingPistolW`,`PlayerPushPistolW`,`PlayerBowlingBallC`],
         ],[
             //[`PlayerHeavyRocketLauncher`,`PlayerBazookaC`,`PlayerBlastLauncherC`,`PlayerGarbageLauncherC`,`PlayerMoonshot`,`PlayerAftershockLauncherC`,`PlayerBlackBox`,`PlayerShoulderRocket`],
-            [`PlayerRocketLauncherC`,`PlayerBazookaW`,`PlayerGarbageLauncherW`,`PlayerMoonshotC`,`PlayerAftershockLauncherW`,`PlayerBlackBoxC`,`PlayerShoulderRocketC`,`PlayerBlastLauncherQ`],
+            [`PlayerRocketLauncherW`,`PlayerBazookaQ`,`PlayerGarbageLauncherQ`,`PlayerMoonshotW`,`PlayerAftershock`,`PlayerBlackBoxW`,`PlayerShoulderRocketW`,`PlayerBlastLauncherQ`],
             [`PlayerShotgun`,`PlayerParachute`,`PlayerReserveShotgun`,`PlayerMusket`,`PlayerBanner`,`PlayerRocketJumpW`,`PlayerSemiHeavyPistol`,`PlayerEscapeShotgun`],
         ],[
             [`PlayerHeavyFlamethrower`,`PlayerFlameStream`,`PlayerFlickerC`,`PlayerKeroseneC`,`PlayerBubbleBlaster`,`PlayerDegreaser`],

@@ -2444,7 +2444,7 @@ class player{
             break
             case 'PlayerNightwatchSoldierW':
                 this.newSubWeaponASet(findName('PlayerNightwatchShotgun',types.player))
-                this.newSubWeaponBSet(findName('PlayerBlastRocketW',types.player))
+                this.newSubWeaponBSet(findName('PlayerBlastRocketQ',types.player))
             break
         }
         if(this.playerData.name!='PlayerSpy'){
@@ -3225,20 +3225,22 @@ class player{
         this.lastingForce[0]+=power*lsin(dir)*x*this.getKnockback()*(abs(this.lastingForce[0])>9?0.216:abs(this.lastingForce[0])>6?0.36:abs(this.lastingForce[0])>3?0.6:1)
         this.lastingForce[1]-=power*lcos(dir)*y*this.getKnockback()*(abs(this.lastingForce[1])>3?0.216:abs(this.lastingForce[1])>2?0.36:abs(this.lastingForce[1])>1?0.6:1)
     }
-    knockbackSet(power,dir,x,y,set){
+    /*knockbackSet(power,dir,x,y,set){
         this.velocity.x=this.velocity.x*set+power*lsin(dir)*x*this.getKnockback()*(abs(this.velocity.x)>30?0.1296:abs(this.velocity.x)>24?0.216:abs(this.velocity.x)>18?0.36:abs(this.velocity.x)>12?0.6:1)
         this.velocity.y=this.velocity.y*set-power*lcos(dir)*y*this.getKnockback()*(abs(this.velocity.y)>10?0.1296:abs(this.velocity.y)>8?0.216:abs(this.velocity.y)>6?0.36:abs(this.velocity.y)>4?0.6:1)
     }
     knockbackSetForce(power,dir,x,y,set){
         this.lastingForce[0]=this.lastingForce[0]*set+power*lsin(dir)*x*this.getKnockback()*(abs(this.lastingForce[0])>9?0.216:abs(this.lastingForce[0])>6?0.36:abs(this.lastingForce[0])>3?0.6:1)
         this.lastingForce[1]=this.lastingForce[1]*set-power*lcos(dir)*y*this.getKnockback()*(abs(this.lastingForce[1])>3?0.216:abs(this.lastingForce[1])>2?0.36:abs(this.lastingForce[1])>1?0.6:1)
-    }
+    }*/
     knockbackSet(power,dir,x,y){
-        this.velocity.x=power*(this.velocity.x>0.5?0.5:this.velocity.x<0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.velocity.x)>30?0.1296:abs(this.velocity.x)>24?0.216:abs(this.velocity.x)>18?0.36:abs(this.velocity.x)>12?0.6:1)
+        //this.velocity.x=power*(this.velocity.x>0.5?0.5:this.velocity.x<0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.velocity.x)>30?0.1296:abs(this.velocity.x)>24?0.216:abs(this.velocity.x)>18?0.36:abs(this.velocity.x)>12?0.6:1)
+        this.velocity.x=power*(this.velocity.x>0.5?0.5:this.velocity.x<-0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.velocity.x)>30?0.1296:abs(this.velocity.x)>24?0.216:abs(this.velocity.x)>18?0.36:abs(this.velocity.x)>12?0.6:1)
         this.velocity.y=-power*lcos(dir)*y*this.getKnockback()*(abs(this.velocity.y)>10?0.1296:abs(this.velocity.y)>8?0.216:abs(this.velocity.y)>6?0.36:abs(this.velocity.y)>4?0.6:1)
     }
     knockbackSetForce(power,dir,x,y){
-        this.lastingForce[0]=power*(this.velocity.x>0.5?0.5:this.velocity.x<0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.lastingForce[0])>9?0.216:abs(this.lastingForce[0])>6?0.36:abs(this.lastingForce[0])>3?0.6:1)
+        //this.lastingForce[0]=power*(this.velocity.x>0.5?0.5:this.velocity.x<0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.lastingForce[0])>9?0.216:abs(this.lastingForce[0])>6?0.36:abs(this.lastingForce[0])>3?0.6:1)
+        this.lastingForce[0]=power*(this.velocity.x>0.5?0.5:this.velocity.x<-0.5?-0.5:0)*this.getKnockback()+power*lsin(dir)*x*this.getKnockback()*(abs(this.lastingForce[0])>9?0.216:abs(this.lastingForce[0])>6?0.36:abs(this.lastingForce[0])>3?0.6:1)
         this.lastingForce[1]=-power*lcos(dir)*y*this.getKnockback()*(abs(this.lastingForce[1])>3?0.216:abs(this.lastingForce[1])>2?0.36:abs(this.lastingForce[1])>1?0.6:1)
     }
     getKnockback(){
@@ -3877,7 +3879,7 @@ class player{
                     !((weaponType==725||weaponType==927)&&this.assort.firingTick<1)&&
                     !((weaponType==1140||weaponType==1144||weaponType==1145||weaponType==1146||weaponType==1148||weaponType==1149||weaponType==1201||weaponType==1207)&&this.assort.firingTick<2/3)&&
                     !(weaponType==928&&this.assort.firingTick<4/9)&&!(weaponType==1122&&this.assort.firingTick<3/9)&&
-                    !((weaponType==1030||weaponType==1161||weaponType==1237||weaponType==1248)&&this.assort.firingTick<1/3)
+                    !((weaponType==1030||weaponType==1161||weaponType==1237||weaponType==1248||weaponType==1260)&&this.assort.firingTick<1/3)
                 ){
                     //let faced=(lsin(this.direction.main)<0?-90:90)
                     //let faced=lsin(this.direction.goal)<0?-90:90
@@ -9251,6 +9253,51 @@ class player{
                         case 1252:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],542,faced,this.id,weaponData.damage*damageBuff,240,crit,this.index))
                         break
+                        case 1253:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],543,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1254:
+                            if(variant==1||variant==2){
+                                weapon.uses+=this.effectiveId()>game.gaming?0.5:this.auto?3:1
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],543,faced+random(-4.5,4.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            }else if(weapon.ammo>=4){
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],543,faced+random(-4.5,4.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                                entities.projectiles[entities.projectiles.length-1].explode()
+                                entities.projectiles[entities.projectiles.length-1].active=false
+                                entities.projectiles[entities.projectiles.length-1].speed=0
+                                /*this.velocity.x+=25*(lsin(this.direction.main)<0?1:-1)
+                                this.lastingForce[0]+=7.5*(lsin(this.direction.main)<0?1:-1)*/
+                                this.velocity.x+=15*(lsin(this.direction.main)<0?1:-1)
+                                this.lastingForce[0]+=6*(lsin(this.direction.main)<0?1:-1)
+                                weapon.ammo=0
+                            }
+                        break
+                        case 1255:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],544,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1256:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],545,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1257:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],546,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1258:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],543,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],530,faced+random(-5,5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.16/3,300,crit,this.index))
+                            entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],217,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.32/3,300,crit,this.index))
+                            entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],34,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.24/3,150,crit,this.index))
+                            entities.projectiles[entities.projectiles.length-1].velocity.x*=1.5
+                            entities.projectiles[entities.projectiles.length-1].velocity.y*=1.25
+                        break
+                        case 1259: case 1261:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],547,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1260:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],548,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
 
                         //mark
                     }
@@ -10299,7 +10346,7 @@ class player{
                             }
                         }
                     }
-                    if(this.rules.class&&(this.subWeaponAType==1024||this.subWeaponAType==1231)){
+                    if(this.rules.class&&(this.subWeaponAType==1024||this.subWeaponAType==1231||this.subWeaponAType==1254)){
                         if((this.subWeaponA.ammo<=0&&this.subWeaponB.ammo>0&&floor(random(0,120))==0||floor(random(0,300))==0)&&this.life>0&&this.rules.class){
                             this.swapSubWeapons()
                         }
@@ -10316,7 +10363,7 @@ class player{
                                 this.subWeaponA.assort=0
                             }
                         }
-                    }else if(this.rules.class&&(this.subWeaponAType==1220||this.subWeaponAType==1228)&&(this.subWeaponBType==1024||this.subWeaponBType==1231)){
+                    }else if(this.rules.class&&(this.subWeaponAType==1220||this.subWeaponAType==1228)&&(this.subWeaponBType==1024||this.subWeaponBType==1231||this.subWeaponBType==1254)){
                         if(floor(random(0,300))==0&&this.life>0&&this.rules.class){
                             this.swapSubWeapons()
                         }
@@ -10334,14 +10381,14 @@ class player{
                             }
                         }
                     }else if(this.rules.class&&this.subWeaponAType==1219){
-                        if((this.subWeaponA.ammo<=0&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231)&&floor(random(0,10))==0||floor(random(0,300))==0)&&this.life>0&&this.rules.class){
+                        if((this.subWeaponA.ammo<=0&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231||this.subWeaponBType==1254)&&floor(random(0,10))==0||floor(random(0,300))==0)&&this.life>0&&this.rules.class){
                             this.swapSubWeapons()
                         }
                         if(this.subWeaponA.ammo>0&&this.assort.firingTime>=10+abs(this.target.position.x-this.position.x)/5){
                             this.attack(1)
                         }
                     }else if(this.rules.class&&(this.subWeaponAType==1224||this.subWeaponAType==1225)){
-                        if(((this.subWeaponA.ammo<=0||this.assort.banner<=1200)&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231)&&floor(random(0,10))==0||floor(random(0,300))==0)&&this.life>0&&this.rules.class){
+                        if(((this.subWeaponA.ammo<=0||this.assort.banner<=1200)&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231||this.subWeaponBType==1254)&&floor(random(0,10))==0||floor(random(0,300))==0)&&this.life>0&&this.rules.class){
                             this.swapSubWeapons()
                         }
                         this.attack(1)
@@ -10351,7 +10398,7 @@ class player{
                         this.rules.class&&(this.subWeaponAType==1152||this.subWeaponAType==1153||this.subWeaponAType==1166||this.subWeaponAType==1247)&&this.subWeaponA.ammo%3!=0&&!this.subWeaponA.reloading
                     ){
                         if(
-                            (this.subWeaponA.ammo<=0&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231)&&floor(random(0,10))==0||
+                            (this.subWeaponA.ammo<=0&&(this.subWeaponB.ammo>0||this.subWeaponBType==1024||this.subWeaponBType==1231||this.subWeaponBType==1254)&&floor(random(0,10))==0||
                             floor(random(0,300))==0)&&this.life>0&&this.rules.class&&
                             !((this.subWeaponBType==1224||this.subWeaponBType==1225)&&this.assort.banner<1200)
                         ){
@@ -10720,7 +10767,7 @@ class player{
                     if(this.rules.class&&this.subWeaponAType==1218&&this.life<=this.base.life*0.5){
                         this.speedBuff=max(this.speedBuff,15)
                     }
-                    if(this.rules.class&&(this.subWeaponAType==1024||this.subWeaponAType==1231)){
+                    if(this.rules.class&&(this.subWeaponAType==1024||this.subWeaponAType==1231||this.subWeaponAType==1254)){
                         if(inputSet[3]){
                             if(this.subWeaponA.reload<=0){
                                 this.attack(4)
@@ -10733,7 +10780,7 @@ class player{
                                 this.attack(1)
                             }
                         }
-                    }else if(this.rules.class&&(this.subWeaponAType==1220||this.subWeaponAType==1228)&&(this.subWeaponBType==1024||this.subWeaponBType==1231)){
+                    }else if(this.rules.class&&(this.subWeaponAType==1220||this.subWeaponAType==1228)&&(this.subWeaponBType==1024||this.subWeaponBType==1231||this.subWeaponAType==1254)){
                         if(inputSet[3]){
                             if(this.subWeaponB.reload<=0){
                                 this.attack(5)
