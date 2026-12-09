@@ -6228,7 +6228,7 @@ class projectile{
 				layer.fill(200,250,200,this.fade)
 				layer.ellipse(0,0,3)
 			break
-			case 351: case 524: case 534: case 537:
+			case 351: case 524: case 534: case 537: case 547:
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.rect(0,4,1,8)
 				layer.fill(240-this.crit*200,160,40+this.crit*200,this.fade)
@@ -8680,7 +8680,7 @@ class projectile{
 					layer.ellipse(0,0,65-this.fade*80)
 				}
 			break
-			case 538: case 547:
+			case 538:
 				layer.rotate(-this.direction)
 				if(this.stopAnim>0){
 					layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
@@ -14824,7 +14824,7 @@ class projectile{
 					}else if(this.type==516||this.type==523){
 						//target.takeDamage(this.damage*0.2)
 						target.takeDamage(this.damage*0.2*constrain(1.1-this.timer/this.base.time*8,0.6,1))
-					}else if(this.type==528||this.type==531){
+					}else if(this.type==528||this.type==531||this.type==544){
 						this.velocity.x*=0.5
 						this.velocity.y*=0.5
 					}

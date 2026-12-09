@@ -14207,7 +14207,7 @@ class wall{
                                         c.explode()
                                         c.active=false
                                     }*/
-                                }else if(c.type==528||c.type==531){
+                                }else if(c.type==528||c.type==531||c.type==544){
                                     if(c.active){
                                         c.active=false
                                         c.explodeHalt.trigger=true
