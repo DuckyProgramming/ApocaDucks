@@ -20722,7 +20722,7 @@ player.prototype.logic=function(){
         abs(this.position.x-this.target.position.x)<200&&
         abs(this.target.position.y-this.position.y)<25&&
         (lsin(this.direction.main)<0&&this.target.position.x<this.position.x||lsin(this.direction.main)>0&&this.target.position.x>this.position.x)&&
-        !this.rules.pb
+        !this.rules.pb&&!this.rules.tank&&this.weaponType!=-1
         ?-1:
         this.position.x>this.target.position.x?0:1
 }

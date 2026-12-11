@@ -12246,11 +12246,14 @@ class wall{
                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                 }
                             break
-                            case 49: case 131: case 142:
+                            case 49: case 131:
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x+this.width/2-25,this.position.y,65,random(97.5,112.5),this.align,200,180,false,-1))
                             break
                             case 136:
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x-this.width/2-10,this.position.y-20,65,random(-92,-88),this.align,200,180,false,-1))
+                            break
+                            case 142:
+                                entities.projectiles.push(new projectile(graphics.main[0],this.position.x+this.width/2-25,this.position.y,65,105,this.align,200,180,false,-1))
                             break
                             default:
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x-this.width/2-10,this.position.y,65,random(-92,-88),this.align,200,180,false,-1))
@@ -15184,11 +15187,12 @@ class wall{
                                                         }
                                                         this.reload=480
                                                         let hit=false
+                                                        let mult
                                                         switch(game.level){
                                                             case 6:
                                                                 for(let e=0,le=15;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-155,-175),this.align,100,240,false,-1))
-                                                                    let mult=random(2,5)
+                                                                    mult=random(2,5)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }
@@ -15216,14 +15220,14 @@ class wall{
                                                                         if(entities.walls[1][e].position.x<this.position.x){
                                                                             for(let e=0,le=6;e<le;e++){
                                                                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(120,150),this.align,100,240,false,-1))
-                                                                                let mult=random(1.25,2.5)
+                                                                                mult=random(1.25,2.5)
                                                                                 entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                                 entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                             }
                                                                         }else{
                                                                             for(let e=0,le=6;e<le;e++){
                                                                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-150,-120),this.align,100,240,false,-1))
-                                                                                let mult=random(1.25,2.5)
+                                                                                mult=random(1.25,2.5)
                                                                                 entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                                 entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                             }
@@ -15238,7 +15242,7 @@ class wall{
                                                                 if(game.pointAnim[0]<1){
                                                                     for(let e=0,le=20;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(97.5,142.5),this.align,100,240,false,-1))
-                                                                        let mult=random(1.5,3)
+                                                                        mult=random(1.5,3)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                     }
@@ -15251,7 +15255,7 @@ class wall{
                                                                     hit=true
                                                                     for(let e=0,le=20;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,this.position.x<game.edge[0]*0.5?random(97.5,142.5):random(-142.5,-97.5),this.align,100,240,false,-1))
-                                                                        let mult=random(1.5,3)
+                                                                        mult=random(1.5,3)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.6
                                                                     }
@@ -15273,7 +15277,7 @@ class wall{
                                                             case 28:
                                                                 for(let e=0,le=20;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(112.5,157.5),this.align,100,240,false,-1))
-                                                                    let mult=random(1,2)
+                                                                    mult=random(1,2)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }
@@ -15282,7 +15286,7 @@ class wall{
                                                                 if(this.position.y>game.edge[1]-game.tileset[1]*15){
                                                                     for(let e=0,le=8;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(120,150),this.align,100,240,false,-1))
-                                                                        let mult=random(1.25,2.5)
+                                                                        mult=random(1.25,2.5)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                     }
@@ -15293,14 +15297,14 @@ class wall{
                                                                             if(entities.walls[1][e].position.x<this.position.x){
                                                                                 for(let e=0,le=8;e<le;e++){
                                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(120,150),this.align,100,240,false,-1))
-                                                                                    let mult=random(1.25,2.5)
+                                                                                    mult=random(1.25,2.5)
                                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                                 }
                                                                             }else{
                                                                                 for(let e=0,le=8;e<le;e++){
                                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-150,-120),this.align,100,240,false,-1))
-                                                                                    let mult=random(1.25,2.5)
+                                                                                    mult=random(1.25,2.5)
                                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                                 }
@@ -15315,7 +15319,7 @@ class wall{
                                                             case 34: case 50: case 118:
                                                                 for(let e=0,le=9;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,-151+e*4+random(-6.5,6.5),this.align,100,240,false,-1))
-                                                                    let mult=random(1.25,2.5)
+                                                                    mult=random(1.25,2.5)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }
@@ -15323,7 +15327,7 @@ class wall{
                                                             case 35:
                                                                 for(let e=0,le=20;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,this.position.x<game.edge[0]*0.5?random(97.5,142.5):random(-142.5,-97.5),this.align,100,240,false,-1))
-                                                                    let mult=random(1.5,3)
+                                                                    mult=random(1.5,3)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.6
                                                                 }
@@ -15332,7 +15336,7 @@ class wall{
                                                                 if(game.pointAnim[0]<1){
                                                                     for(let e=0,le=20;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-142.5,-97.5),this.align,100,240,false,-1))
-                                                                        let mult=random(0.8,1.6)
+                                                                        mult=random(0.8,1.6)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                     }
@@ -15344,7 +15348,7 @@ class wall{
                                                                 if(game.pointAnim[0]<1&&!game.pvp||game.point[0]==c.id&&game.pvp){
                                                                     for(let e=0,le=20;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-132.5,-112.5),this.align,100,240,false,-1))
-                                                                        let mult=random(2.5,4)
+                                                                        mult=random(2.5,4)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.5
                                                                     }
@@ -15366,7 +15370,7 @@ class wall{
                                                             case 59: case 79:
                                                                 for(let e=0,le=12;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-157.5,-112.5),this.align,100,300,false,-1))
-                                                                    let mult=random(1.25,2.5)
+                                                                    mult=random(1.25,2.5)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }
@@ -15386,7 +15390,7 @@ class wall{
                                                                 if(game.pointAnim[0]<1){
                                                                     for(let e=0,le=8;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x+20,this.position.y-this.height/2,60,random(97.5,112.5),this.align,100,240,false,-1))
-                                                                        let mult=random(1.5,2.5)
+                                                                        mult=random(1.5,2.5)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y+=2
@@ -15399,14 +15403,14 @@ class wall{
                                                                 if(this.position.x<game.edge[0]*0.5){
                                                                     for(let e=0,le=5;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-115,-135),this.align,100,240,false,-1))
-                                                                        let mult=random(1.5,2.5)
+                                                                        mult=random(1.5,2.5)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                     }
                                                                 }else{
                                                                     for(let e=0,le=5;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(115,135),this.align,100,240,false,-1))
-                                                                        let mult=random(1.5,2.5)
+                                                                        mult=random(1.5,2.5)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                     }
@@ -15416,7 +15420,7 @@ class wall{
                                                                 if(game.pointAnim[0]<1&&!game.pvp||game.point[0]==c.id&&game.pvp){
                                                                     for(let e=0,le=1;e<le;e++){
                                                                         entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-93,-92),this.align,500,240,false,-1))
-                                                                        let mult=random(3,4)
+                                                                        mult=random(3,4)
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                         entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.5
                                                                     }
@@ -15427,29 +15431,34 @@ class wall{
                                                             case 136:
                                                                 for(let e=0,le=5;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-147.5,-122.5),this.align,100,240,false,-1))
-                                                                    let mult=random(2.8,3.5)
+                                                                    mult=random(2.8,3.5)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }
                                                             break
                                                             case 140:
                                                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-103,-102),this.align,500,240,false,-1))
-                                                                let mult=random(3.8,4)
+                                                                mult=random(3.8,4)
                                                                 entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                 entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.5
                                                             break
                                                             case 142:
-                                                                for(let e=0,le=1;e<le;e++){
+                                                                /*for(let e=0,le=1;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-93,-92),this.align,500,240,false,-1))
-                                                                    let mult=random(3,4)
+                                                                    mult=random(3,4)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.5
-                                                                }
+                                                                }*/
+                                                                entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,-93,this.align,500,240,false,-1))
+                                                                //mult=random(3,4)
+                                                                mult=3.5
+                                                                entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
+                                                                entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.5
                                                             break
                                                             default:
                                                                 for(let e=0,le=15;e<le;e++){
                                                                     entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,random(-157.5,-112.5),this.align,100,240,false,-1))
-                                                                    let mult=random(1.25,2.5)
+                                                                    mult=random(1.25,2.5)
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
                                                                     entities.projectiles[entities.projectiles.length-1].velocity.y*=mult
                                                                 }

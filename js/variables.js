@@ -8559,6 +8559,9 @@ types={
     },{
       name:'PlayerBlastRocketQ',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1261,
+    },{
+      name:'PlayerChillerC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1262,
     },
 
     //mark c
@@ -21954,6 +21957,15 @@ types={
 			reload:30,
 			speed:0.8,
       uses:12,
+		},{
+			name:'Chiller C',
+			ammo:8,
+			damage:44,
+			cooldown:9,
+			stop:60,
+			reload:4,
+			speed:1.15,
+      uses:40,
 		},
 
     /*{

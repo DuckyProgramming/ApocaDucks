@@ -1672,7 +1672,8 @@ class player{
     }
     newWeapon(){
         let stoppage=false
-        if(rules.teamMode&&game.classWeapon/*||game.level==79||game.level==82*/){
+        ///if(rules.teamMode&&game.classWeapon||game.level==79||game.level==82){
+        if(rules.teamMode&&game.classWeapon||duel.trigger&&rules.dm){
             if(game.level==141){
                 this.type=this.assort.storeWeapon
             }
@@ -9302,6 +9303,9 @@ class player{
                         case 1260:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],548,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
                         break
+                        case 1262:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],346,faced+random(-2,2),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
 
                         //mark
                     }
@@ -9664,6 +9668,16 @@ class player{
                 }
             break
             case 1002:
+                if(
+                    this.life>0&&(
+                        this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
+                        this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'
+                    )
+                ){
+                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                    let faced=lsin(this.direction.main)<0?-90:90
+                    entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],550,faced,this.id,0,1,0,this.index))
+                }
                 /*this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
                 this.pointer.hit=false
                 this.pointer.x=lsin(this.direction.main)<0?-2400:2400

@@ -590,7 +590,7 @@ class projectile{
 			break
 			case 190: case 191: case 214: case 255: case 256: case 257: case 265: case 300: case 358: case 363:
 			case 365: case 400: case 406: case 415: case 426: case 446: case 455: case 470: case 477: case 478:
-			case 486: case 487: case 488: case 491: case 522:
+			case 486: case 487: case 488: case 491: case 522: case 550:
 				if(this.divergence==undefined){
 					this.divergence=0
 				}
@@ -701,7 +701,7 @@ class projectile{
 										}
 										this.hitPlayer(c)
 										this.type=type
-									}else{
+									}else if(this.type!=550){
 										switch(this.type){
 											case 406:
 												this.damage*=(this.crit?2.5:1)*constrain(0.25+0.75*this.extent/500,0.5,1)*constrain(1.375-this.extent/400,1,1.25)*constrain(2-this.extent/1000,0.4,1)
@@ -851,6 +851,7 @@ class projectile{
 						}
 					}
 				}
+				this.fade=1
 				for(let c=0,lc=game.gaming;c<lc;c++){
 					this.display(graphics.main[c])
 				}
@@ -8735,6 +8736,11 @@ class projectile{
 					layer.fill(240-this.crit*200,80,40+this.crit*200,this.fade)
 					layer.ellipse(0,0,92-this.fade*92)
 				}
+			break
+			case 550:
+				layer.stroke(240-this.crit*240,40+this.crit*160,40+this.crit*160,this.fade*0.5)
+				layer.strokeWeight(2)
+				layer.line(0,0,0,-this.extent)
 			break
 
 			//mark

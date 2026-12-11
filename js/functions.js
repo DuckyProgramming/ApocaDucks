@@ -127,7 +127,8 @@ function setupRules(){
 				a!=360&&a!=368&&a!=372&&a!=375&&a!=392&&
 				a!=417&&a!=435&&a!=438&&a!=444&&a!=448&&
                 a!=457&&a!=470&&a!=490&&a!=495&&a!=496&&
-                a!=500&&a!=509&&a!=519&&a!=536&&a!=538,
+                a!=500&&a!=509&&a!=519&&a!=536&&a!=538&&
+                a!=550,
 			destroyAfter:a!=89&&a!=103&&a!=138&&a!=152&&a!=155&&
 				a!=193&&a!=194&&a!=195&&a!=215&&a!=270&&
 				a!=297&&a!=304&&a!=310&&a!=330&&a!=335&&
@@ -183,7 +184,8 @@ function setupRules(){
 				a==195||a==270||a==310||a==330||a==385||
 				a==398||a==484,
 			fader3:a==190||a==191||a==214||a==255||a==256||
-				a==257||a==265||a==300||a==365||a==470,
+				a==257||a==265||a==300||a==365||a==470||
+                a==550,
             fader4:a==280||a==316||a==326||a==433||a==481||
                 a==496||a==528||a==531||a==544,
             hitstack:a==91||a==92||a==93||a==96||a==108||
@@ -4328,8 +4330,10 @@ function generateLevel(info,layer){
                         case 125: case 126: case 127: case 128: case 129: case 130: case 131: case 137: case 138: case 142:
                         case 143: case 144:
                         //case 125: case 126: case 127: case 128: case 129: case 130: case 131: case 133: case 137: case 138:
-                            entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,16))
-                            entities.walls[1][entities.walls[1].length-1].weapon=weaponize(cluster)
+                            if(!duel.trigger){
+                                entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,16))
+                                entities.walls[1][entities.walls[1].length-1].weapon=weaponize(cluster)
+                            }
                         break
                         case 25: case 26: case 104: case 105: case 132:
                             entities.walls[2].push(new wall(graphics.main,b*game.tileset[0],a*game.tileset[1],0,0,3))
@@ -4439,7 +4443,11 @@ function generateLevel(info,layer){
                             }
                         break
                         case 68: case 69: case 96: case 97: case 114: case 142: case 144:
-                            entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,69))
+                            if(duel.trigger){
+                                entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,9))
+                            }else{
+                                entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,69))
+                            }
                         break
                         case 72: case 81:
                             entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,77))
@@ -10505,6 +10513,9 @@ function generateLevel(info,layer){
                 entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+duel.numKey[a])
                 entities.players[a].position.x=game.edge[0]*0.5+(mix[a]*1000-la*500+500)*(game.level==117?1.25:1)
                 entities.players[a].position.y+=500
+                if(game.level!=17){
+                    entities.players[a].enderArena()
+                }
             }
         }
     }else if((!rules.teamMode||duel.experiment[0]==-1)&&duel.trigger){
@@ -12240,7 +12251,7 @@ function setupLists(){
             [`PlayerHealthPack`,`PlayerChromaC`,`PlayerDefensePack`,`PlayerAnthrax`,`PlayerShield`,`PlayerVitasawC`,`PlayerSpeedPack`,`PlayerPotion`],
         ],[
             [`PlayerHeavySniper`,`PlayerBorer`,`PlayerPushSniper`,`PlayerRecoilSniper`,`PlayerPierceSniper`,`PlayerHuntSniper`,`PlayerScatterSniperC`,`PlayerBowC`],
-            [`PlayerSubmachine`,`PlayerChiller`,`PlayerScope`,`PlayerTrenchSubmachine`,`PlayerScopedSubmachine`,`PlayerOutback`,`PlayerFireworkSubmachine`,`PlayerBushwackC`],
+            [`PlayerSubmachine`,`PlayerChillerC`,`PlayerScope`,`PlayerTrenchSubmachine`,`PlayerScopedSubmachine`,`PlayerOutback`,`PlayerFireworkSubmachine`,`PlayerBushwackC`],
         ],[
             [`PlayerRevolver`,`PlayerSwitcher`,`PlayerEnforcer`,`PlayerSpeedRevolver`,`PlayerBackshot`,`PlayerTaggerC`],
             [`PlayerKnife`,`PlayerElectricChair`,`PlayerClusterBombC`,`PlayerCritKnife`,`PlayerHealKnife`,`PlayerTeleportKnife`],
