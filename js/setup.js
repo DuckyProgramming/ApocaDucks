@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //41
+    //45
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -354,6 +354,36 @@ function setup(){
                 game.gaming=1
                 game.level=139
             break
+            case 42:
+                //snipe pain
+                duel.numKey=[0,7]
+                duel.sets=[[0,0],[0,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 43:
+                //andrew mge
+                duel.numKey=[3,0]
+                duel.sets=[[2,1],[0,0]]
+                game.players=2
+                game.gaming=2
+                game.level=120
+            break
+            case 44:
+                //lisp arena
+                game.players=2
+                game.gaming=2
+                duel.trigger=false
+                game.level=142
+            break
+            case 45:
+                //agar updated
+                game.players=1
+                game.gaming=1
+                duel.trigger=false
+                game.level=144
+            break
             //mark test
         }
         /*
@@ -384,6 +414,9 @@ function setup(){
         139 - flat
         140 - ferrum 2 ad
         141 - nuclearmountain 30 players troll mode
+        142 - lisp dm1
+        143 - rocksalt brick (UNPLAYABLE)
+        144 - agar updated dm
         */
         menu.level=game.level
         updateRules()
@@ -445,7 +478,8 @@ function mouseClicked(){
             for(let a=0,la=4+set[menu.mode].length;a<la;a++){
                 for(let b=0,lb=a>=4?set[menu.mode][a-4].length:[5,5,3,6][a];b<lb;b++){
                     let pos=a>=4?[
-                        width/2-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
+                        //width/2-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
+                        width/2-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2||menu.mode==4?255:340):0),
                         355+floor(ticker/5)*55
                     ]:[
                         a==3?width/2+b*140-lb*70+70:width/2+b*170-lb*85+85,
@@ -1352,12 +1386,20 @@ function mouseClicked(){
                                     case 4:
                                         switch(b){
                                             case 0:
-                                                menu.level=114
+                                                if(inPointBox({position:mouse},{position:{x:pos[0]-37.5,y:pos[1]},width:75,height:45})){
+                                                    menu.level=114
+                                                }else{
+                                                    menu.level=144
+                                                }
                                                 //agar
                                             break
                                             case 1:
                                                 menu.level=130
                                                 //falloff
+                                            break
+                                            case 2:
+                                                menu.level=142
+                                                //lisp
                                             break
                                         }
                                         game.pvp=true

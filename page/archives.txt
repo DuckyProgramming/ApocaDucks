@@ -1,6 +1,12 @@
 
 
 
+1262 - sniper beam
+
+549 - snowball 2, 258
+
+
+
 1248 - anticannon wq, 1217
 1249 - dead ringer c, 1006
 1250 - adrenaline w, 1159
@@ -447,7 +453,14 @@ walltype 83 - ice cream, 63
 
 
 995 - scout w
--
+996 - soldier w
+997 - pyro w
+998 - demoman w
+999 - heavy w
+1000 - engineer w
+1001 - medic w
+1002 - sniper w
+1003 - spy w
 1004 - droner w
 
 1005 - invis watch

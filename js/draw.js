@@ -13,7 +13,8 @@ function mainloop(){
                 for(let b=0,lb=a>=4?set[menu.mode][a-4].length:[5,5,3,6][a];b<lb;b++){
                     let pos=a>=4?[
                         //width/2-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
-                        -340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
+                        //-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
+                        -340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?0:ticker>=25?(menu.mode==2||menu.mode==4?255:340):0),
                         355+floor(ticker/5)*55
                     ]:[
                         //a==3?width/2+b*140-lb*70+70:width/2+b*170-lb*85+85,
@@ -105,6 +106,7 @@ function mainloop(){
                         menu.mode==4&&a==8&&b==1||
                         menu.mode==4&&a==9&&b==1||
                         menu.mode==4&&a==9&&b==3||
+                        menu.mode==4&&a==10&&b==0||
 
                         menu.mode==6&&a==4&&b==2
                     ){
@@ -291,6 +293,14 @@ function mainloop(){
                                 case 9:
                                     switch(b){
                                         case 1: case 3:
+                                            text(`Base`,pos[0]-37,pos[1]+15)
+                                            text(`Updated`,pos[0]+37,pos[1]+15)
+                                        break
+                                    }
+                                break
+                                case 10:
+                                    switch(b){
+                                        case 0:
                                             text(`Base`,pos[0]-37,pos[1]+15)
                                             text(`Updated`,pos[0]+37,pos[1]+15)
                                         break
@@ -1688,8 +1698,21 @@ function mainloop(){
                             case 21:
                                 graphics.main[a].text('Weapons\nHere',3500,1200)
                             break
-                            case 22: case 23:
-                                if(game.margin){
+                            case 106:
+                                graphics.main[a].text('Weapons\nHere',game.edge[0]*0.5,game.edge[1]-game.tileset[1]*6.5)
+                            break
+                            case 107:
+                                graphics.main[a].text('Weapons\nHere',game.tileset[0]*4.5,game.edge[1]-game.tileset[1]*21)
+                            break
+                            case 136:
+                                if(!game.classicRespawn){
+                                    graphics.main[a].text('Weapons\nHere',game.edge[0]-game.tileset[0]*8,game.edge[1]-690)
+                                }
+                            break
+                        }
+                        if(game.margin){
+                            switch(game.level){
+                                case 22: case 23:
                                     graphics.main[a].noFill()
                                     graphics.main[a].stroke(255)
                                     graphics.main[a].strokeWeight(10)
@@ -1702,15 +1725,13 @@ function mainloop(){
                                     for(let b=0,lb=game.sectors.length;b<lb;b++){
                                         graphics.main[a].text(b,game.sectors[b][0],game.sectors[b][1]*9/8)
                                     }
-                                }
-                            break
-                            case 25: case 26: case 27: case 32: case 33: case 34: case 38: case 40: case 42: case 44:
-                            case 47: case 49: case 54: case 55: case 58: case 59: case 63: case 65: case 66: case 67:
-                            case 68: case 69: case 70: case 76: case 77: case 78: case 79: case 82: case 83: case 84:
-                            case 85: case 86: case 88: case 89: case 94: case 95: case 96: case 97: case 98: case 99:
-                            case 100: case 101: case 103: case 104: case 105: case 108: case 109: case 131: case 132: case 133:
-                            case 134: case 135: case 138: case 140: case 141:
-                                if(game.margin){
+                                break
+                                case 25: case 26: case 27: case 32: case 33: case 34: case 38: case 40: case 42: case 44:
+                                case 47: case 49: case 54: case 55: case 58: case 59: case 63: case 65: case 66: case 67:
+                                case 68: case 69: case 70: case 76: case 77: case 78: case 79: case 82: case 83: case 84:
+                                case 85: case 86: case 88: case 89: case 94: case 95: case 96: case 97: case 98: case 99:
+                                case 100: case 101: case 103: case 104: case 105: case 108: case 109: case 131: case 132: case 133:
+                                case 134: case 135: case 138: case 140: case 141: case 142: case 143: case 144:
                                     graphics.main[a].noFill()
                                     graphics.main[a].stroke(255)
                                     graphics.main[a].strokeWeight(10)
@@ -1723,10 +1744,8 @@ function mainloop(){
                                     for(let b=0,lb=game.sectors.length;b<lb;b++){
                                         graphics.main[a].text(b,game.sectors[b][0],game.sectors[b][1])
                                     }
-                                }
-                            break
-                            case 30:
-                                if(game.margin){
+                                break
+                                case 30:
                                     graphics.main[a].noFill()
                                     graphics.main[a].stroke(255)
                                     graphics.main[a].strokeWeight(10)
@@ -1747,19 +1766,8 @@ function mainloop(){
                                             }
                                         }
                                     }
-                                }
-                            break
-                            case 106:
-                                graphics.main[a].text('Weapons\nHere',game.edge[0]*0.5,game.edge[1]-game.tileset[1]*6.5)
-                            break
-                            case 107:
-                                graphics.main[a].text('Weapons\nHere',game.tileset[0]*4.5,game.edge[1]-game.tileset[1]*21)
-                            break
-                            case 136:
-                                if(!game.classicRespawn){
-                                    graphics.main[a].text('Weapons\nHere',game.edge[0]-game.tileset[0]*8,game.edge[1]-690)
-                                }
-                            break
+                                break
+                            }
                         }
                     }
                 }

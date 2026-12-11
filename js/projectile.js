@@ -541,6 +541,7 @@ class projectile{
 				this.time=time
 			break
 			case 147: case 244: case 258: case 285: case 289: case 290: case 291: case 296: case 410: case 453:
+			case 549:
 				this.speed=16
 				this.time=time
 				this.midpoint={position:{x:this.position.x,y:this.position.y}}
@@ -4813,7 +4814,7 @@ class projectile{
 				layer.strokeWeight(1)
 				layer.line(0,0,0,-this.extent)
 			break
-			case 258:
+			case 258: case 549:
 				layer.rotate(-this.direction)
 				layer.fill(240-this.crit*240,240,240,this.fade)
 				layer.ellipse(this.past[0][0]-this.position.x,this.past[0][1]-this.position.y,1.5)
@@ -11195,7 +11196,7 @@ class projectile{
 				this.velocity.x*=0.5
 				this.velocity.y*=0.5
 			break
-			case 532:
+			case 545:
 				radius=105
 				for(let b=0,lb=entities.players.length;b<lb;b++){
 					let c=this.distExplosion(entities.players[b],0)
@@ -11553,6 +11554,7 @@ class projectile{
 			case 464: case 468: case 472: case 473: case 474: case 475: case 484: case 485: case 490: case 493:
 			case 495: case 496: case 499: case 500: case 501: case 508: case 509: case 512: case 514: case 515:
 			case 518: case 519: case 520: case 521: case 525: case 526: case 527: case 536: case 538: case 542:
+			case 549:
 				delete this.past[0]
 				this.past.splice(0,1)
 				this.past.push([this.position.x,this.position.y])
@@ -11608,7 +11610,7 @@ class projectile{
 				case 391: case 402: case 410: case 412: case 413: case 416: case 425: case 431: case 447: case 450: case 453:
 				case 457: case 458: case 462: case 463: case 464: case 468: case 472: case 473: case 474: case 475: case 484:
 				case 485: case 490: case 493: case 495: case 496: case 499: case 500: case 501: case 508: case 512: case 518:
-				case 520: case 521: case 525: case 526: case 527: case 536: case 542:
+				case 520: case 521: case 525: case 526: case 527: case 536: case 542: case 549:
 					if(this.type==240&&this.timer%20==0&&a==0&&this.active){
 						this.velocity.y*=-1
 					}
@@ -14338,7 +14340,7 @@ class projectile{
 		!(this.id==-1&&(this.type==60||this.type==73)&&this.timer<12&&target.id>0)&&
 		//!(this.rules.hitmed&&(this.index==target.index||target.fort&&(!game.pvp&&target.id>0&&this.id>0||game.pvp&&target.id>0&&target.id==this.id)))&&
 		!(this.rules.hitstack&&this.hit.includes(target.index))&&
-		!(this.type==258&&target.fort&&this.index==-1)&&
+		!((this.type==258||this.type==549)&&target.fort&&this.index==-1)&&
 		!(this.type==434&&this.onTeam(target)&&target.construct)&&
 		target.life>0&&this.active&&
 		(this.fade>0.5||this.forceDisplay)
@@ -15445,7 +15447,7 @@ class projectile{
 				case 332:
 					target.blindTime=max(target.blindTime+300,900)
 				break
-				case 336:
+				case 336: case 549:
 					target.chillTime=max(target.chillTime,300)
 				break
 				case 338:

@@ -840,7 +840,7 @@ class player{
                     )
                 }
             break
-            case 1002:
+            /*case 1002:
                 if(
                     this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
                     this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'
@@ -859,8 +859,9 @@ class player{
                         (this.pointer.x-this.position.x)/this.size,this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y,
                         //(this.pointer.x-pos[0])/this.size,(this.pointer.y-pos[1])/this.size,
                     )
+                    //print(this.pointer.x)
                 }
-            break
+            break*/
         }
         layer.pop()
     }
@@ -1857,18 +1858,21 @@ class player{
         }
     }
     critCheck(){
-        if(this.id<=0){
+        if(this.id<=0||this.fort||duel.trigger){
             return 0
         }
         let chance=1
-        if(!game.pvp){
+        /*if(!game.pvp){
+        if(!game.pvp&&!game.classicRespawn){
             for(let a=0,la=game.gaming;a<la;a++){
                 if(entities.players[a].life<=0){
                     chance+=2
                 }
             }
-        }
-        return (this.id>0&&floor(random(0,100))<chance?1:0)&&this.weaponRules.randomCrit&&!this.fort
+        }*/
+        //for a while you actually got more random crits when your teammates were dead wtf
+        return (this.id>0&&floor(random(0,100))<chance?1:0)&&this.weaponRules.randomCrit
+        //return (this.id>0&&floor(random(0,100))<chance?1:0)&&this.weaponRules.randomCrit&&!this.fort
     }
     initialWeapon(){
         if(game.pane&&this.id>0&&this.id<=game.gaming){
@@ -9358,7 +9362,7 @@ class player{
         this.base.life=this.life
         this.collect.life=this.life
         if(this.id>0&&game.level!=29&&game.level!=38&&game.level!=44&&game.level!=65&&game.level!=77){
-            this.multLife(game.level==23||game.level==24||game.level==26||game.level==101||game.level==105||game.level==131?1.5:game.level==40||game.level==49||game.level==55?3:2)
+            this.multLife(game.level==23||game.level==24||game.level==26||game.level==101||game.level==105||game.level==131||game.level==142?1.5:game.level==40||game.level==49||game.level==55?3:2)
         }
         if(game.level==44||game.level==65||game.level==77){
             this.multLife(game.players/8)
@@ -9660,20 +9664,20 @@ class player{
                 }
             break
             case 1002:
-                this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
+                /*this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
                 this.pointer.hit=false
                 this.pointer.x=lsin(this.direction.main)<0?-2400:2400
-                this.pointer.y=this.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size
+                this.pointer.y=this.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size*/
                 //let hit=false
-                for(let a=0,la=entities.walls.length;a<la;a++){
+                /*for(let a=0,la=entities.walls.length;a<la;a++){
                     for(let b=0,lb=entities.walls[a].length;b<lb;b++){
                         let c=entities.walls[a][b]
-                        if(
+                        if(*/
                             /*(
                                 (!hit&&c.position.x+c.width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&c.position.x+c.width/2+10>this.pointer.x)&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
                                 (!hit&&c.position.x-c.width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&c.position.x-c.width/2-10<this.pointer.x)&&c.position.x>this.position.x&&lsin(this.direction.main)>0
                             )*/
-                            (
+                            /*(
                                 c.position.x+c.width/2>this.pointer.x&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
                                 c.position.x-c.width/2<this.pointer.x&&c.position.x>this.position.x&&lsin(this.direction.main)>0
                             )&&
@@ -9692,14 +9696,14 @@ class player{
                 }
                 for(let a=0,la=entities.players.length;a<la;a++){
                     let c=entities.players[a]
-                    if(
+                    if(*/
                         /*(
                             //(!hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.pointer.x)&&entities.players[a].position.x<this.position.x&&lsin(this.direction.main)<0||
                             (+entities.players[a].width/2+10>this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x+entities.players[a].width/2+10>this.pointer.x)&&entities.players[a].position.x<this.position.x&&lsin(this.direction.main)<0||
                             //(!hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.pointer.x)&&entities.players[a].position.x>this.position.x&&lsin(this.direction.main)>0
                             (-entities.players[a].width/2-10<this.position.x+(lsin(this.direction.main)<0?-2400:2400)||hit&&entities.players[a].position.x-entities.players[a].width/2-10<this.pointer.x)&&entities.players[a].position.x>this.position.x&&lsin(this.direction.main)>0
                         )&&*/
-                        (
+                        /*(
                             c.position.x+c.width/2>this.pointer.x&&c.position.x<this.position.x&&lsin(this.direction.main)<0||
                             c.position.x-c.width/2<this.pointer.x&&c.position.x>this.position.x&&lsin(this.direction.main)>0
                         )&&
@@ -9707,11 +9711,11 @@ class player{
                     ){
                         //hit=true
                         this.pointer.hit=true
-                        this.pointer.x=c.position.x+c.width/2*(lsin(this.direction.main)<0?1:-1)
+                        this.pointer.x=c.position.x+c.width/2*(lsin(this.direction.main)<0?1:-1)*/
                         //this.pointer.x=entities.players[a].position.x+entities.players[a].width/2*(lsin(this.direction.main)<0?1:-1)
                         //this.pointer.y=this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y
-                    }
-                }
+                    /*}
+                }*/
                 /*if(!hit){
                     this.pointer.hit=false
                     //this.pointer.x=this.position.x+(lsin(this.direction.main)<0?-1200:1200)
@@ -11097,7 +11101,7 @@ class player{
                     pos.length>0&&dist(this.position.x,this.position.y,pos[0],pos[1])<pos[2]&&this.effectiveId()>0&&(
                         this.effectiveId()<=game.gaming||game.level==23||game.level==26||game.level==27||game.level==33||game.level==101||game.level==105
                     )&&!game.attacker||
-                    this.effectiveId()>game.gaming&&rules.botResupply&&!(game.level==49&&game.pvp)&&!(game.level==89&&game.pvp)&&!(game.level==94&&game.pvp)&&!(game.level==131&&game.pvp)&&!(game.level==141&&game.pvp)||
+                    this.effectiveId()>game.gaming&&rules.botResupply&&!(game.level==49&&game.pvp)&&!(game.level==89&&game.pvp)&&!(game.level==94&&game.pvp)&&!((game.level==131||game.level==142)&&game.pvp)&&!(game.level==141&&game.pvp)||
                     game.attacker&&this.effectiveId()!=0||
                     this.storeWeapon
                 )
@@ -11146,7 +11150,7 @@ class player{
                     }
                     let bust=game.bust&&rules.bust&&!rules.dm&&!rules.teamMode&&!(game.level==55&&this.peace)&&!(game.traitor&&game.traitorKey==this.index-1)
                     let threshold=(game.pvp?[1600,1500,1400,1300,1200][game.players-1]:game.attacker?[3200,2800,2400,2000,1600][game.players-1]:[8000,6000,5000,4000,3200][game.players-1])*(game.classWeapon?1.25:1)*(game.peakWeapon?2:1)*rules.key.bustMult
-                    let ct=game.pvp?(game.level==28||game.level==38||game.level==49||game.level==131?1:4):1
+                    let ct=game.pvp?(game.level==28||game.level==38||game.level==49||game.level==131||game.level==142?1:4):1
                     if(bust){
                         if(entities.players[a].stats.bust>=threshold*(entities.players[a].construct?0.5:1)&&entities.players[a].id>0&&game.players>1&&!entities.players[a].fort){
                             let busts=entities.players.filter(p=>p.playerData.name.includes('Buster')&&p.target.index==entities.players[a].index)

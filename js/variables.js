@@ -64,7 +64,7 @@ game={
           ['Rocksalt','Globus','Cranberry','Mill'],
           ['Rocketyard','Sulfite','Burnt','Confines'],
           ['Zone 54','Cysteine','Ascent','Bluestone'],
-          ['Agar','Falloff'],
+          ['Agar','Falloff','Lisp'],
       ],[
           ['Pacman','Stalingrad','Prison','Steep'],
           ['Hard Hat'],
