@@ -16174,7 +16174,7 @@ player.prototype.logic=function(){
                             this.target.position.x=game.tileset[0]*53.5
                             this.target.position.y=game.edge[1]
                         break
-                        case 6:
+                        case 6: case 17:
                             switch(goalPoint){
                                 case 0:
                                     this.target.position.x=game.tileset[0]*98.5+random(-60,60)*(this.weaponData.name.includes('Punch')?0.2:1)*(this.id>0||game.pvp?8:1)

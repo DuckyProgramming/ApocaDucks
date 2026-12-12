@@ -430,6 +430,7 @@ function getKey(spawn){
         game.level==39||game.level==79||game.level==82||game.level==83||game.level==85||game.level==86||game.level==101||game.level==103||game.level==106?'AB'[spawn%2]:
         game.level==96||game.level==97||game.level==107||game.level==108||game.level==109||game.level==131||game.level==142?'A':
         game.level==100||game.level==140?'AB'[spawn==11?1:0]:
+        game.level==104||game.level==105?randin('AAAAAAAABC'):
         '123456ABCDEF'[spawn]
 }
 function stanh(value){
@@ -3186,6 +3187,7 @@ function generateLevel(info,layer){
 
                 [game.tileset[0]*81,game.tileset[1]*40,game.tileset[0]*100,game.tileset[1]*6],
                 [game.tileset[0]*15.5,game.tileset[1]*53,game.tileset[0]*31,game.tileset[1]*26],
+                [game.tileset[0]*73.5,game.tileset[1]*56.5,game.tileset[0]*17,game.tileset[1]*3],
             ]
         break
         case 107: case 111:
@@ -4463,10 +4465,14 @@ function generateLevel(info,layer){
                         case 88: case 91: case 126:
                             entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,68))
                         break
-                        case 89: case 90: case 94: case 104: case 105: case 110: case 127: case 132: case 133:
+                        //case 89: case 90: case 94: case 104: case 105: case 110: case 127: case 132: case 133:
+                        case 89: case 90: case 94: case 105: case 110: case 127: case 132: case 133:
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]*0.5+b*game.tileset[0],a*game.tileset[1],game.tileset[0],game.tileset[1]*2,43))
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]*-0.4+b*game.tileset[0],a*game.tileset[1],game.tileset[0]*0.8,game.tileset[1]*2,45))
                             entities.walls[0].push(new wall(graphics.main,game.tileset[0]*1.4+b*game.tileset[0],a*game.tileset[1],game.tileset[0]*0.8,game.tileset[1]*2,44))
+                        break
+                        case 104:
+                            entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[0],game.tileset[1],15))
                         break
                         case 123:
                             entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,70))
@@ -6458,7 +6464,11 @@ function generateLevel(info,layer){
                             entities.walls[0].splice(0,0,new wall(graphics.main,(b+0.5)*game.tileset[0],(a+0.5)*game.tileset[1],game.tileset[0],game.tileset[1],62))
                         break
                         case 104:
-                            entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,12))
+                            if(b>lb/2){
+                                entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,27))
+                            }else{
+                                entities.walls[1].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+a*game.tileset[1],game.tileset[1]*0.6,game.tileset[1]*0.6,12))
+                            }
                         break
                         case 106:
                             if(b<20){
@@ -7715,7 +7725,8 @@ function generateLevel(info,layer){
                 1.0,color(139,184,216)
             )
             entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*111,game.tileset[1]*51.5,game.tileset[0]*136,game.tileset[1]*15,62))
-            entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*36,game.tileset[1]*56.5,game.tileset[0]*16,game.tileset[1]*5,62))
+            //entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*36,game.tileset[1]*56.5,game.tileset[0]*16,game.tileset[1]*5,62))
+            entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*36,game.tileset[1]*56,game.tileset[0]*16,game.tileset[1]*6,62))
             entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*74.5,game.tileset[1]*42.5,game.tileset[0]*6,game.tileset[1]*5,62))
             entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*120,game.tileset[1]*40.5,game.tileset[0]*32,game.tileset[1]*9,62))
             entities.walls[2].splice(0,0,new wall(graphics.main,game.tileset[0]*175.5,game.tileset[1]*42.5,game.tileset[0]*6,game.tileset[1]*5,62))
@@ -11413,7 +11424,8 @@ Standard Errors: ${se[index]} vs ${se[index2]}
                                             entities.players[entities.players.length-1].position.x=game.edge[0]/2+random(-800,800)
                                             entities.players[entities.players.length-1].position.y=0
                                             entities.players[entities.players.length-1].parachute=true
-                                        }else if((game.level==25||game.level==26||game.level==27||game.level==104||game.level==105)&&a<=5){
+                                        //}else if((game.level==25||game.level==26||game.level==27||game.level==104||game.level==105)&&a<=5){
+                                        }else if((game.level==25||game.level==26||game.level==27||game.level==104)&&a<=5){
                                             entities.players[entities.players.length-1].position.x=random(500,game.edge[0]-500)
                                             entities.players[entities.players.length-1].position.y=0
                                             entities.players[entities.players.length-1].parachute=true

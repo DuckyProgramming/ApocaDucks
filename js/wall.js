@@ -3358,9 +3358,11 @@ class wall{
                     break
                     case 104: case 105: case 110:
                         if(this.position.y<game.tileset[1]*40&&abs(this.position.x-game.tileset[0]*126.5)>1&&abs(this.position.x-game.tileset[0]*130.5)>1){
-                            layer.fill(140,106,90)
+                            //layer.fill(140,106,90)
+                            layer.fill(120,86,70)
                             layer.rect(0,0,this.width+1,this.height)
-                            layer.fill(88,69,60)
+                            //layer.fill(88,69,60)
+                            layer.fill(78,59,50)
                             for(let a=0,la=floor(this.height/game.tileset[1]*2.25);a<la;a++){
                                 layer.rect(0,(a-la*0.5+0.5)*4/9*game.tileset[1],this.width,game.tileset[1]/15)
                             }
@@ -4274,6 +4276,10 @@ class wall{
                             this.width/2-20,-this.height/2+15,
                             this.width/2-5,-this.height/2-0.5
                         )
+                    break
+                    case 104:
+                        layer.fill(...game.tilecolor[1])
+                        layer.rect(0,0,this.width+1,this.height+1)
                     break
                     default:
                         layer.fill(220-min(480,this.reload)/5,170-min(480,this.reload)/10,120)
@@ -10788,7 +10794,7 @@ class wall{
                             this.width/2,-this.height/2-0.5
                         )
                     break
-                    case 32: case 33:
+                    case 32: case 33: case 104:
                         layer.fill(220-min(480,this.reload)/5,170-min(480,this.reload)/10,120)
                         layer.quad(
                             -this.width/2-10,-this.height/2-0.5,
@@ -12265,7 +12271,7 @@ class wall{
             case 15:
                 if(this.reload>0){
                     this.reload-=(game.level==19||game.level==31||game.level==55||game.level==92||game.level==103||game.level==119?0.5:1)
-                    if(game.level!=55&&game.level!=92&&game.level!=103  ){
+                    if(game.level!=55&&game.level!=92&&game.level!=103&&game.level!=104){
                         switch(game.level){
                             case 19: case 22: case 23: case 24: case 31: case 35: case 100: case 101: case 103: case 140:
                                 if(this.reload>=399&&this.reload<=479&&this.reload%16==15){
@@ -14769,13 +14775,15 @@ class wall{
                                     let chunk=game.classWeapon?3:game.peakWeapon?1:game.level==27&&game.pvp?0:floor(random(0,1.5))
                                     this.weapon=weaponize(chunk)
                                     this.recharge=game.level==23||game.level==101?1200:3600-(game.gaming-1)*600
-                                    c.stunTime=480
+                                    //c.stunTime=480
+                                    c.stunTime=240
                                 }else{
                                     c.newWeaponSet(this.weapon)
                                     let clump=game.classWeapon?3:1
                                     this.weapon=listing[clump][floor(random(listing[clump].length))]
                                     this.recharge=game.level==23||game.level==101?1200:3600-(game.gaming-1)*600
-                                    c.stunTime=480
+                                    //c.stunTime=480
+                                    c.stunTime=240
                                 }
                                 if(game.level==55||game.level==92||game.level==119){
                                     this.remove=true
@@ -15584,6 +15592,14 @@ class wall{
                                                                             entities.players[e].assort.remote=true
                                                                         }
                                                                     }
+                                                                }
+                                                            break
+                                                            case 104:
+                                                                for(let e=0,le=1;e<le;e++){
+                                                                    entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y-this.height/2,60,this.position.x>game.tileset[0]*76?random(92,93):random(-93,-92),this.align,500,240,false,-1))
+                                                                    let mult=random(3,4)
+                                                                    entities.projectiles[entities.projectiles.length-1].velocity.x*=mult
+                                                                    entities.projectiles[entities.projectiles.length-1].velocity.y*=mult*0.4
                                                                 }
                                                             break
                                                         }

@@ -9,7 +9,7 @@
 1267 - sniper vulnerable
 1268 - semi auto sniper
 1269 - pierce sniper c, 936
-1270 - az gun
+1270 - az gun c
 
 549 - snowball 2, 258
 550 - sniper beam, 191

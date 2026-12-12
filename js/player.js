@@ -9332,7 +9332,8 @@ class player{
                         break
                         case 1270:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],551,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,weaponData.damage*damageBuff*4,300,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,weaponData.damage*damageBuff*4,300,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
                             entities.projectiles[entities.projectiles.length-1].speed*=2
                         break
 
@@ -9395,7 +9396,7 @@ class player{
         this.base.life=this.life
         this.collect.life=this.life
         if(this.id>0&&game.level!=29&&game.level!=38&&game.level!=44&&game.level!=65&&game.level!=77){
-            this.multLife(game.level==23||game.level==24||game.level==26||game.level==101||game.level==105||game.level==131||game.level==142?1.5:game.level==40||game.level==49||game.level==55?3:2)
+            this.multLife(game.level==23||game.level==24||game.level==26||game.level==101||game.level==105||game.level==131||game.level==142?1.5:game.level==40||game.level==49||game.level==55||game.level==104?3:2)
         }
         if(game.level==44||game.level==65||game.level==77){
             this.multLife(game.players/8)

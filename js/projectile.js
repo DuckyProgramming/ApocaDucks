@@ -892,6 +892,27 @@ class projectile{
 						}
 					}
 				}
+				if(this.type!=550){
+					for(let a=0,la=entities.projectiles.length;a<la;a++){
+						if(entities.projectiles[a].rules.stickybomb){
+							let c=entities.projectiles[a]
+							if(intersect(this.position,extend,
+								{x:c.position.x-c.width*0.6,y:c.position.y-c.height*0.6},
+								{x:c.position.x+c.width*0.6,y:c.position.y+c.height*0.6}
+							)){
+								c.active=false
+								c.fail=true
+							}
+							if(intersect(this.position,extend,
+								{x:c.position.x-c.width*0.6,y:c.position.y+c.height*0.6},
+								{x:c.position.x+c.width*0.6,y:c.position.y-c.height*0.6}
+							)){
+								c.active=false
+								c.fail=true
+							}
+						}
+					}
+				}
 				this.fade=1
 				for(let c=0,lc=game.gaming;c<lc;c++){
 					this.display(graphics.main[c])
@@ -11454,8 +11475,9 @@ class projectile{
 					}
 				}
 			break
-			case 535:
-				radius=150
+			case 548:
+				//radius=150
+				radius=135
 				for(let b=0,lb=entities.players.length;b<lb;b++){
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
@@ -11727,7 +11749,7 @@ class projectile{
 				case 454: case 456: case 459: case 460: case 461: case 465: case 466: case 467: case 476: case 480:
 				case 482: case 492: case 497: case 503: case 507: case 511: case 516: case 517: case 523: case 524:
 				case 529: case 530: case 532: case 533: case 534: case 537: case 540: case 541: case 543: case 545:
-				case 546: case 547: case 548:
+				case 546: case 547:
 				    this.position.x+=this.speed*lsin(this.direction)
 				    this.position.y-=this.speed*lcos(this.direction)
 					this.travel+=this.speed
@@ -14135,7 +14157,7 @@ class projectile{
 						}
 					}
 				break
-				case 489: case 535:
+				case 489: case 535: case 548:
 				    this.position.x+=this.speed*lsin(this.direction)
 				    this.position.y-=this.speed*lcos(this.direction)
 					this.travel+=this.speed

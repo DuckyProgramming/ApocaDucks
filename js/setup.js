@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //46
+    //49
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -155,7 +155,7 @@ function setup(){
             case 17:
                 //general soldier test 1 (1228-1237)
                 duel.numKey=[0,1]
-                duel.sets=[[0,0],[0,5]]
+                duel.sets=[[0,0],[6,0]]
                 game.players=2
                 game.gaming=2
                 game.level=117
@@ -388,6 +388,30 @@ function setup(){
                 //testing fresh sniper
                 duel.numKey=[0,7]
                 duel.sets=[[0,0],[7,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 47:
+                //testing cysteine
+                game.players=1
+                game.gaming=1
+                game.level=104
+                dev.sight=true
+                game.margin=true
+            break
+            case 48:
+                //testing fresh sniper 2
+                duel.numKey=[7]
+                duel.sets=[[7,0]]
+                game.players=5
+                game.gaming=1
+                game.level=47
+            break
+            case 49:
+                //testing stickies getting sniped
+                duel.numKey=[3,7]
+                duel.sets=[[0,0],[0,0]]
                 game.players=2
                 game.gaming=2
                 game.level=117
