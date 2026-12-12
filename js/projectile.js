@@ -590,7 +590,8 @@ class projectile{
 			break
 			case 190: case 191: case 214: case 255: case 256: case 257: case 265: case 300: case 358: case 363:
 			case 365: case 400: case 406: case 415: case 426: case 446: case 455: case 470: case 477: case 478:
-			case 486: case 487: case 488: case 491: case 522: case 550:
+			case 486: case 487: case 488: case 491: case 522: case 550: case 551: case 552: case 553: case 554:
+			case 555: case 556:
 				if(this.divergence==undefined){
 					this.divergence=0
 				}
@@ -656,194 +657,234 @@ class projectile{
 								if(dist(this.position.x,this.position.y,point.x,point.y)<this.extent){
 									this.extent=dist(this.position.x,this.position.y,point.x,point.y)
 									extend={x:this.position.x+lsin(this.direction)*this.extent,y:this.position.y-lcos(this.direction)*this.extent}
+									switch(this.type){
+										case 555:
+											c.takeDamage(this.damage)
+											c.die.killer=this.index
+											c.die.projectile=this
+											c.collect.time=450
+										break
+									}
 								}
 							}
 						}
 					}
 				}
-				this.hit=false
-				for(let a=0,la=entities.players.length;a<la;a++){
-					let c=entities.players[a]
-					if(this.canHit(c)){
-						let bound=[
-							[
-								{x:c.position.x-c.width/2-this.divergence,y:c.position.y-c.height/2-this.divergence},
-								{x:c.position.x+c.width/2+this.divergence,y:c.position.y-c.height/2-this.divergence},
-							],[
-								{x:c.position.x-c.width/2-this.divergence,y:c.position.y+c.height/2+this.divergence},
-								{x:c.position.x+c.width/2+this.divergence,y:c.position.y+c.height/2+this.divergence},
-							],[
-								{x:c.position.x-c.width/2-this.divergence,y:c.position.y-c.height/2-this.divergence},
-								{x:c.position.x-c.width/2-this.divergence,y:c.position.y+c.height/2+this.divergence},
-							],[
-								{x:c.position.x+c.width/2+this.divergence,y:c.position.y-c.height/2-this.divergence},
-								{x:c.position.x+c.width/2+this.divergence,y:c.position.y+c.height/2+this.divergence},
-							],
-						]
-						for(let b=0,lb=bound.length;b<lb;b++){
-							if(intersect(this.position,extend,bound[b][0],bound[b][1])){
-								let point=intersectKey(this.position,extend,bound[b][0],bound[b][1])
-								if(dist(this.position.x,this.position.y,point.x,point.y)==this.extent){
-									this.hit=true
-									if(this.crit==1){
-										this.damage*=2.5
-									}
-									if(this.hitscanConvert){
-										this.timer=this.extent/4/this.transverse
-										let type=this.type
-										this.type=this.prevType
-										this.speed=this.prevSpeed
-										this.travel=this.extent
-										this.base={
-											time:this.time,damage:this.damage,speed:this.speed,
-											index:this.index,id:this.id,
-											position:{x:this.position.x,y:this.position.y}
+				if(this.type!=555){
+					this.hit=false
+					for(let a=0,la=entities.players.length;a<la;a++){
+						let c=entities.players[a]
+						if(this.canHit(c)){
+							let bound=[
+								[
+									{x:c.position.x-c.width/2-this.divergence,y:c.position.y-c.height/2-this.divergence},
+									{x:c.position.x+c.width/2+this.divergence,y:c.position.y-c.height/2-this.divergence},
+								],[
+									{x:c.position.x-c.width/2-this.divergence,y:c.position.y+c.height/2+this.divergence},
+									{x:c.position.x+c.width/2+this.divergence,y:c.position.y+c.height/2+this.divergence},
+								],[
+									{x:c.position.x-c.width/2-this.divergence,y:c.position.y-c.height/2-this.divergence},
+									{x:c.position.x-c.width/2-this.divergence,y:c.position.y+c.height/2+this.divergence},
+								],[
+									{x:c.position.x+c.width/2+this.divergence,y:c.position.y-c.height/2-this.divergence},
+									{x:c.position.x+c.width/2+this.divergence,y:c.position.y+c.height/2+this.divergence},
+								],
+							]
+							for(let b=0,lb=bound.length;b<lb;b++){
+								if(intersect(this.position,extend,bound[b][0],bound[b][1])){
+									let point=intersectKey(this.position,extend,bound[b][0],bound[b][1])
+									if(dist(this.position.x,this.position.y,point.x,point.y)==this.extent){
+										this.hit=true
+										if(this.crit==1){
+											this.damage*=2.5
 										}
-										this.hitPlayer(c)
-										this.type=type
-									}else if(this.type!=550){
-										switch(this.type){
-											case 406:
-												this.damage*=(this.crit?2.5:1)*constrain(0.25+0.75*this.extent/500,0.5,1)*constrain(1.375-this.extent/400,1,1.25)*constrain(2-this.extent/1000,0.4,1)
-												c.takeDamage(this.damage)
-											break
-											case 415:
-												c.takeDamage(this.damage*(c.fort?2:1)*constrain(1.8-this.extent/1500,0.2,1))
-											break
-											case 455:
+										if(this.hitscanConvert){
+											this.timer=this.extent/4/this.transverse
+											let type=this.type
+											this.type=this.prevType
+											this.speed=this.prevSpeed
+											this.travel=this.extent
+											this.base={
+												time:this.time,damage:this.damage,speed:this.speed,
+												index:this.index,id:this.id,
+												position:{x:this.position.x,y:this.position.y}
+											}
+											this.hitPlayer(c)
+											this.type=type
+										//}else if(this.type!=550){
+										}else if(this.type==550){
+											if(floor(random(0,10))==0){
+												c.manage[1]=true
+											}
+										}else{
+											switch(this.type){
+												case 406:
+													this.damage*=(this.crit?2.5:1)*constrain(0.25+0.75*this.extent/500,0.5,1)*constrain(1.375-this.extent/400,1,1.25)*constrain(2-this.extent/1000,0.4,1)
+													c.takeDamage(this.damage)
+												break
+												case 415:
+													c.takeDamage(this.damage*(c.fort?2:1)*constrain(1.8-this.extent/1500,0.2,1))
+												break
+												case 455:
+													if(c.id==this.id){
+														c.life=min(max(c.life,c.base.life),c.life+this.damage)
+														c.defendBuff=max(c.defendBuff,120)
+													}else{
+														c.takeDamage(this.damage*constrain(1.8-this.extent/1500,0.2,1))
+													}
+													this.remove=true
+												break
+												case 477: case 486: case 487: case 491:
+													c.takeDamage(this.damage)
+												break
+												case 478:
+													c.takeDamage(this.damage*max(1,1.2-this.extent/4/this.transverse*0.025))
+												break
+												case 488:
+													//c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?5:1))
+													c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?2:1))
+												break
+												case 551: case 556:
+													c.takeDamage(this.damage)
+												break
+												case 552:
+													c.takeDamage(this.damage)
+													c.knockback(16,this.direction,1,1)
+													c.knockbackForce(4,this.direction,1,1)
+													c.stuckTime=max(c.stuckTime,5)
+												break
+												case 553:
+													c.takeDamage(this.damage)
+													if(c.life<=0&&(c.playerData.sizeBuff>1||c.id>0)){
+														for(let d=0,ld=entities.players.length;d<ld;d++){
+															if(entities.players[d].index==this.index){
+																entities.players[d].critBuff=max(entities.players[d].critBuff,150)
+															}
+														}
+													}
+												break
+												case 554:
+													c.takeDamage(this.damage)
+													if(!c.immune()){
+														c.vulnerableTime=max(c.vulnerableTime,240)
+													}
+												break
+												default:
+													c.takeDamage(this.damage*constrain(1.8-this.extent/1500,0.2,1))
+												break
+											}
+											c.die.killer=this.index
+											c.die.projectile=this
+											c.collect.time=450
+											if(this.type==190&&!c.immune()){
+												c.chillTime=max(c.chillTime,3600)
+											}else if(this.type==256){
+												this.addProjectile(new projectile(this.layer,point.x,point.y,6,random(0,360),this.id,this.damage,10,this.crit,this.index))
+											}else if(this.type==257){
+												c.shrinkTime=max(c.shrinkTime+4,120)
+											}else if(this.type==265&&!c.fort){
+												c.stunTime=5
+											}else if(this.type==300){
+												c.knockback(this.speed*3,this.direction,1,1)
+											}else if(this.type==363){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*20,this.direction,1,1)
+												c.knockbackForce(this.speed*3,this.direction,1,1)
+												//c.stuckTime=max(c.stuckTime,15)
+												c.stuckTime=max(c.stuckTime,10)
+												this.remove=true
+											}else if(this.type==365&&!c.fort){
+												entities.players[b].dizzyTime=max(entities.players[b].dizzyTime,25)
+											}else if(this.type==400){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												if(!c.immune()){
+													c.stuckTime=max(c.stuckTime,10)
+													c.vulnerableTime=max(c.vulnerableTime,240)
+												}
+												this.remove=true
+											}else if(this.type==415){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												for(let d=0,ld=entities.players.length;d<ld;d++){
+													if(entities.players[d].index==this.index){
+														entities.players[d].speedBuff=max(entities.players[d].speedBuff,300)
+													}
+												}
+												this.remove=true
+											}else if(this.type==426){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												for(let d=0,ld=entities.players.length;d<ld;d++){
+													if(entities.players[d].index==this.index&&!entities.players[d].fort){
+														entities.players[d].life=max(entities.players[d].life,min(entities.players[d].base.life*2,entities.players[d].life+entities.players[d].base.life*0.125))
+													}
+												}
+												this.remove=true
+											}/*else if(this.type==455){
 												if(c.id==this.id){
 													c.life=min(max(c.life,c.base.life),c.life+this.damage)
 													c.defendBuff=max(c.defendBuff,120)
-												}else{
-													c.takeDamage(this.damage*constrain(1.8-this.extent/1500,0.2,1))
 												}
 												this.remove=true
-											break
-											case 477: case 486: case 487: case 491:
-												c.takeDamage(this.damage)
-											break
-											case 478:
-												c.takeDamage(this.damage*max(1,1.2-this.extent/4/this.transverse*0.025))
-											break
-											case 488:
-												//c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?5:1))
-												c.takeDamage(this.damage*(c.fort||c.construct||c.rules.tank?2:1))
-											break
-											default:
-												c.takeDamage(this.damage*constrain(1.8-this.extent/1500,0.2,1))
-											break
-										}
-										c.die.killer=this.index
-										c.die.projectile=this
-										c.collect.time=450
-										if(this.type==190&&!c.immune()){
-											c.chillTime=max(c.chillTime,3600)
-										}else if(this.type==256){
-											this.addProjectile(new projectile(this.layer,point.x,point.y,6,random(0,360),this.id,this.damage,10,this.crit,this.index))
-										}else if(this.type==257){
-											c.shrinkTime=max(c.shrinkTime+4,120)
-										}else if(this.type==265&&!c.fort){
-											c.stunTime=5
-										}else if(this.type==300){
-											c.knockback(this.speed*3,this.direction,1,1)
-										}else if(this.type==363){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*20,this.direction,1,1)
-											c.knockbackForce(this.speed*3,this.direction,1,1)
-											//c.stuckTime=max(c.stuckTime,15)
-											c.stuckTime=max(c.stuckTime,10)
-											this.remove=true
-										}else if(this.type==365&&!c.fort){
-											entities.players[b].dizzyTime=max(entities.players[b].dizzyTime,25)
-										}else if(this.type==400){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											if(!c.immune()){
-												c.stuckTime=max(c.stuckTime,10)
-												c.vulnerableTime=max(c.vulnerableTime,240)
-											}
-											this.remove=true
-										}else if(this.type==415){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											for(let d=0,ld=entities.players.length;d<ld;d++){
-												if(entities.players[d].index==this.index){
-													entities.players[d].speedBuff=max(entities.players[d].speedBuff,300)
+											}*/else if(this.type==446){
+												for(let d=0,ld=entities.players.length;d<ld;d++){
+													if(entities.players[d].builder==this.index&&entities.players[d].construct){
+														//entities.players[d].weaponData.cooldown=0
+														entities.players[d].weapon.cooldown=0
+														entities.players[d].weapon.ammo=entities.players[d].weaponData.ammo
+														entities.players[d].weapon.reloading=false
+														entities.players[d].hasteBuff=max(entities.players[d].hasteBuff,120)
+														entities.players[d].assort.autoTarget=[c]
+													}
 												}
-											}
-											this.remove=true
-										}else if(this.type==426){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											for(let d=0,ld=entities.players.length;d<ld;d++){
-												if(entities.players[d].index==this.index&&!entities.players[d].fort){
-													entities.players[d].life=max(entities.players[d].life,min(entities.players[d].base.life*2,entities.players[d].life+entities.players[d].base.life*0.125))
+											}else if(this.type==470){
+												if(!c.immune()){
+													c.critBuff=max(c.critBuff,120)
+													c.DOT.damage+=this.damage/600
+													c.DOT.active=max(c.DOT.active,120)
+													c.DOT.inflictor=this
+													c.vulnerableTime=max(c.vulnerableTime,120)
 												}
-											}
-											this.remove=true
-										}/*else if(this.type==455){
-											if(c.id==this.id){
-												c.life=min(max(c.life,c.base.life),c.life+this.damage)
-												c.defendBuff=max(c.defendBuff,120)
-											}
-											this.remove=true
-										}*/else if(this.type==446){
-											for(let d=0,ld=entities.players.length;d<ld;d++){
-												if(entities.players[d].builder==this.index&&entities.players[d].construct){
-													//entities.players[d].weaponData.cooldown=0
-													entities.players[d].weapon.cooldown=0
-													entities.players[d].weapon.ammo=entities.players[d].weaponData.ammo
-													entities.players[d].weapon.reloading=false
-													entities.players[d].hasteBuff=max(entities.players[d].hasteBuff,120)
-													entities.players[d].assort.autoTarget=[c]
+											}else if(this.type==486){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												if(!c.immune()){
+													c.stuckTime=max(c.stuckTime,10)
+													c.vulnerableTime=max(c.vulnerableTime,240)
 												}
-											}
-										}else if(this.type==470){
-											if(!c.immune()){
-												c.critBuff=max(c.critBuff,120)
-												c.DOT.damage+=this.damage/600
-												c.DOT.active=max(c.DOT.active,120)
-												c.DOT.inflictor=this
-												c.vulnerableTime=max(c.vulnerableTime,120)
-											}
-										}else if(this.type==486){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											if(!c.immune()){
-												c.stuckTime=max(c.stuckTime,10)
-												c.vulnerableTime=max(c.vulnerableTime,240)
-											}
-											for(let d=0,ld=entities.players.length;d<ld;d++){
-												if(entities.players[d].index==this.index){
-													entities.players[d].speedBuff=max(entities.players[d].speedBuff,60)
+												for(let d=0,ld=entities.players.length;d<ld;d++){
+													if(entities.players[d].index==this.index){
+														entities.players[d].speedBuff=max(entities.players[d].speedBuff,60)
+													}
 												}
-											}
-											this.remove=true
-										}else if(this.type==488){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											if(!c.immune()){
-												c.dizzyTime=max(c.dizzyTime,30)
-											}
-											this.remove=true
-										}else if(this.type==491){
-											this.remove=true
-										}else if(this.type==522){
-											c.velocity.x*=0.5
-											c.knockback(this.speed*10,this.direction,1,1)
-											c.knockbackForce(this.speed*2,this.direction,1,1)
-											for(let d=0,ld=entities.players.length;d<ld;d++){
-												if(entities.players[d].index==this.index&&!entities.players[d].fort){
-													//entities.players[d].life=max(entities.players[d].life,min(entities.players[d].base.life*2,entities.players[d].life+entities.players[d].base.life*0.125))
-													entities.players[d].collect.time=0
+												this.remove=true
+											}else if(this.type==488){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												if(!c.immune()){
+													c.dizzyTime=max(c.dizzyTime,30)
 												}
+												this.remove=true
+											}else if(this.type==491){
+												this.remove=true
+											}else if(this.type==522){
+												c.velocity.x*=0.5
+												c.knockback(this.speed*10,this.direction,1,1)
+												c.knockbackForce(this.speed*2,this.direction,1,1)
+												for(let d=0,ld=entities.players.length;d<ld;d++){
+													if(entities.players[d].index==this.index&&!entities.players[d].fort){
+														//entities.players[d].life=max(entities.players[d].life,min(entities.players[d].base.life*2,entities.players[d].life+entities.players[d].base.life*0.125))
+														entities.players[d].collect.time=0
+													}
+												}
+												this.remove=true
 											}
-											this.remove=true
 										}
 									}
 								}
@@ -8742,6 +8783,98 @@ class projectile{
 				layer.strokeWeight(2)
 				layer.line(0,0,0,-this.extent)
 			break
+			case 551:
+				/*layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.9)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)*/
+				layer.stroke(250,this.fade)
+				//layer.strokeWeight(0.7)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+			break
+			case 552:
+				/*layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.9)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)*/
+				//layer.stroke(250-this.crit*200,250,100+this.crit*200,this.fade)
+				layer.stroke(250-this.crit*200,250,200+this.crit*200,this.fade)
+				//layer.strokeWeight(0.7)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+			break
+			case 553:
+				/*layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.9)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)*/
+				layer.stroke(200-this.crit*200,250,250,this.fade)
+				//layer.strokeWeight(0.7)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+			break
+			case 554:
+				/*layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.9)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)*/
+				//layer.stroke(250-this.crit*200,100+this.crit*200,100+this.crit*200,this.fade)
+				layer.stroke(250-this.crit*200,200+this.crit*200,200+this.crit*200,this.fade)
+				//layer.strokeWeight(0.7)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+			break
+			case 555:
+				/*layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.9)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)*/
+				layer.stroke(250-this.crit*200,150+this.crit*200,50+this.crit*200,this.fade)
+				//layer.strokeWeight(0.7)
+				layer.strokeWeight(1)
+				layer.line(0,8,0,-this.extent)
+			break
+			case 556:
+				/*layer.stroke(240-this.crit*200,240,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,160,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.7)
+				layer.line(0,8,0,-this.extent)
+				layer.stroke(240-this.crit*200,80,40+this.crit*200,this.fade)
+				layer.strokeWeight(0.6)
+				layer.line(0,8,0,-this.extent)*/
+				layer.stroke(250,this.fade)
+				//layer.strokeWeight(0.5)
+				layer.strokeWeight(0.8)
+				layer.line(0,8,0,-this.extent)
+			break
 
 			//mark
         }
@@ -11496,7 +11629,7 @@ class projectile{
 			this.fade=smoothAnim(this.fade,this.active,0,1,this.time<=0?15:60)
 		}else if(this.type==444){
 			this.fade=smoothAnim(this.fade,this.active,0,1,3)
-		}else if(this.type==446||this.type==477||this.type==478){
+		}else if(this.type==446||this.type==477||this.type==478||this.type==551||this.type==552||this.type==553||this.type==554||this.type==555||this.type==556){
 			this.fade-=0.25
 		}else if(this.type==494||this.type==498||this.type==510){
 			this.fade=smoothAnim(this.fade,this.active,0,1,30)

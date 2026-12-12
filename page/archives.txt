@@ -2,9 +2,23 @@
 
 
 1262 - chiller c, 734
+1263 - sniper q, 801
+1264 - push sniper c, 1263
+1265 - recoil sniper q, 969
+1266 - hunt sniper c, 987
+1267 - sniper vulnerable
+1268 - semi auto sniper
+1269 - pierce sniper c, 936
+1270 - az gun
 
 549 - snowball 2, 258
 550 - sniper beam, 191
+551 - sniper q, 358
+552 - push sniper c
+553 - hunt sniper c
+554 - sniper vulnerable
+555 - pierce sniper c
+556 - semi auto sniper
 
 
 

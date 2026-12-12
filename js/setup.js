@@ -364,7 +364,7 @@ function setup(){
             break
             case 43:
                 //andrew mge
-                duel.numKey=[1,0]
+                duel.numKey=[7,7]
                 duel.sets=[[0,0],[0,0]]
                 game.players=2
                 game.gaming=2
@@ -387,7 +387,7 @@ function setup(){
             case 46:
                 //testing fresh sniper
                 duel.numKey=[0,7]
-                duel.sets=[[0,0],[0,1]]
+                duel.sets=[[0,0],[7,0]]
                 game.players=2
                 game.gaming=2
                 game.level=117

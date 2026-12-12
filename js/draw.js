@@ -1278,7 +1278,8 @@ function mainloop(){
                         key[c]*=dev.sight?game.edge[0]/graphics.main[0].width*(game.level==44?0.25:1):min(
                             game.edge[0]/graphics.main[0].width,entities.players[c].blindTime>0?0.5:entities.players[c].parachute?(game.level==39||game.level==41||game.level==43||game.level==52?2:3):
                             entities.players[c].weaponRules.seeFar
-                            ?(game.level==7?1.5:1.75):
+                            ?1.5:
+                            //?(game.level==7?1.5:1.75):
                             entities.players[c].weaponType==845||
                             entities.players[c].weaponType==846||
                             entities.players[c].rules.class&&(

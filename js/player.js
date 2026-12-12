@@ -1801,6 +1801,7 @@ class player{
                     )&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.8||
                     (this.subWeaponAType==725||this.subWeaponAType==1144||this.subWeaponAType==1145||this.subWeaponAType==1148||this.subWeaponAType==1149||this.subWeaponAType==1201||this.subWeaponAType==1217||this.subWeaponAType==1248)&&this.assort.firingTick>0&&this.subWeaponA.uses>0&&this.weapon.uses>0||
                     this.subWeaponAType==801&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.4||
+                    (this.subWeaponAType==1263||this.subWeaponAType==1264||this.subWeaponAType==1265||this.subWeaponAType==1266||this.subWeaponAType==1267||this.subWeaponAType==1268||this.subWeaponAType==1269||this.subWeaponAType==1270)&&this.subWeaponA.ammo<this.subWeaponAData.ammo&&this.subWeaponA.reload>this.subWeaponAData.stop*0.5||
                     this.subWeaponAType==1146&&this.assort.firingTick>0&&this.assort.firing>25
                 )?1/3:1)*
                 //(this.weaponType==924&&this.weapon.reload>this.weaponData.stop*0.5&&this.weapon.uses>0?1/3:1)*
@@ -9290,9 +9291,9 @@ class player{
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],543,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],530,faced+random(-5,5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.16/3,300,crit,this.index))
-                            entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
+                            //entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],217,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.32/3,300,crit,this.index))
-                            entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
+                            //entities.projectiles[entities.projectiles.length-1].speed*=random(0.8,1)
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],34,faced+random(-5,5),this.id,weaponData.damage*damageBuff*0.24/3,150,crit,this.index))
                             entities.projectiles[entities.projectiles.length-1].velocity.x*=1.5
                             entities.projectiles[entities.projectiles.length-1].velocity.y*=1.25
@@ -9305,6 +9306,34 @@ class player{
                         break
                         case 1262:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],346,faced+random(-2,2),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1263:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],551,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1264:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],552,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1265:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],551,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            this.velocity.x+=16*(lsin(this.direction.main)<0?1:-1)
+                            this.lastingForce[0]+=4*(lsin(this.direction.main)<0?1:-1)
+                        break
+                        case 1266:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],553,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1267:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],554,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1268:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],556,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1269:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],555,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1270:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],551,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,weaponData.damage*damageBuff*4,300,crit,this.index))
+                            entities.projectiles[entities.projectiles.length-1].speed*=2
                         break
 
                         //mark
@@ -9671,7 +9700,8 @@ class player{
                 if(
                     this.life>0&&(
                         this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
-                        this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'
+                        this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'||this.subPlayerAData.name=='PlayerClassicSniperC'||this.subPlayerAData.name=='PlayerSniperQ'||this.subPlayerAData.name=='PlayerPushSniperC'||this.subPlayerAData.name=='PlayerRecoilSniperQ'||this.subPlayerAData.name=='PlayerHuntSniperC'||
+                        this.subPlayerAData.name=='PlayerSniperVulnerable'||this.subPlayerAData.name=='PlayerSemiAutoSniper'||this.subPlayerAData.name=='PlayerPierceSniperC'||this.subPlayerAData.name=='PlayerAZGunC'
                     )
                 ){
                     let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
@@ -10739,6 +10769,7 @@ class player{
                     if(this.playerData.name=='PlayerUltraviolet'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
                         let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=240
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*2.5,300,crit,this.index))
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced-4,this.id,this.weaponData.damage*this.playerData.damageBuff*2.5,300,crit,this.index))
@@ -10750,6 +10781,7 @@ class player{
                     if(this.playerData.name=='PlayerRegional'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
                         let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=60
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],68,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*4,300,crit,this.index))
                         entities.projectiles[entities.projectiles.length-1].velocity.x*=1.5
@@ -10758,6 +10790,7 @@ class player{
                     if(this.playerData.name=='PlayerOw'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
                         let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=120
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],241,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*5,300,crit,this.index))
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],241,faced-15,this.id,this.weaponData.damage*this.playerData.damageBuff*5,300,crit,this.index))
@@ -11803,6 +11836,7 @@ class player{
                         }
                     }
                     if(entities.players[a].life>0&&entities.players[a].playerData.name=='PlayerKinoko'&&dist(this.position.x,this.position.y,entities.players[a].position.x,entities.players[a].position.y)<750){
+                        let faced=lsin(entities.players[a].assort.facing)<0?-90:90
                         entities.projectiles.push(new projectile(this.layer,this.position.x,this.position.y,137,faced,entities.players[a].id,120,1200,false,entities.players[a].index))
                     }
                 }
@@ -14230,6 +14264,7 @@ class player{
                 break
                 case 'PlayerColonizer':
                     if(this.time%(90*(game.pvp?2:1))==0){
+                        let faced=lsin(this.assort.facing)<0?-90:90
                         entities.projectiles.push(new projectile(this.layer,this.position.x,this.position.y,295,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*2,1200,crit,this.index))
                     }
                 break

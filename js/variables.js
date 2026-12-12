@@ -7644,6 +7644,9 @@ types={
       name:'PlayerClassicSniper',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:2,crit:0,weapon:801,
     },{
+      name:'PlayerClassicSniperC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1.6,crit:0,weapon:801,
+    },{
       name:'PlayerMagnifyingGlass',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:802,
     },{
@@ -8562,6 +8565,30 @@ types={
     },{
       name:'PlayerChillerC',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1262,
+    },{
+      name:'PlayerSniperQ',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1263,
+    },{
+      name:'PlayerPushSniperC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1264,
+    },{
+      name:'PlayerRecoilSniperQ',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1265,
+    },{
+      name:'PlayerHuntSniperC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1266,
+    },{
+      name:'PlayerSniperVulnerable',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1267,
+    },{
+      name:'PlayerSemiAutoSniper',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1268,
+    },{
+      name:'PlayerPierceSniperC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1269,
+    },{
+      name:'PlayerAZGunC',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1270,
     },
 
     //mark c
@@ -21966,6 +21993,78 @@ types={
 			reload:4,
 			speed:1.15,
       uses:40,
+		},{
+			name:'Sniper Q',
+			ammo:1,
+			damage:320,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'Push Sniper C',
+			ammo:1,
+			damage:320,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'Recoil Sniper Q',
+			ammo:1,
+			damage:320,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'Hunt Sniper C',
+			ammo:1,
+			damage:240,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'Sniper Vulnerable',
+			ammo:1,
+			damage:240,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'Semi Auto Sniper',
+			ammo:4,
+			damage:180,
+			cooldown:24,
+			stop:90,
+			reload:21,
+			speed:0.85,
+      uses:24,
+		},{
+			name:'Pierce Sniper C',
+			ammo:1,
+			damage:240,
+			cooldown:75,
+			stop:75,
+			reload:75,
+			speed:0.85,
+      uses:10,
+		},{
+			name:'AZ Gun C',
+			ammo:1,
+			damage:320,
+			cooldown:135,
+			stop:135,
+			reload:135,
+			speed:0.85,
+      uses:10,
 		},
 
     /*{

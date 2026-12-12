@@ -4238,7 +4238,7 @@ function generateLevel(info,layer){
                             }
                         }
                         entities.walls[0].push(new wall(graphics.main,game.tileset[0]/2+b*game.tileset[0],game.tileset[1]/2+(a+extent/2)*game.tileset[1],game.tileset[0],game.tileset[1]*(1+extent),43))
-                    }else if(!reject.includes(a*lb+b)){
+                    }else if(!reject.includes(a*lb+b)&&!(duel.trigger&&rules.dm&&a<10)){
                         if(game.level==23||game.level==35){
                             let extent=0
                             let gapper=[]
@@ -10513,7 +10513,7 @@ function generateLevel(info,layer){
                 entities.players[a].newWeaponSet(findName('PlayerScoutW',types.player)+duel.numKey[a])
                 entities.players[a].position.x=game.edge[0]*0.5+(mix[a]*1000-la*500+500)*(game.level==117?1.25:1)
                 entities.players[a].position.y+=500
-                if(game.level!=17){
+                if(game.level!=117){
                     entities.players[a].enderArena()
                 }
             }
@@ -12250,7 +12250,9 @@ function setupLists(){
             [`PlayerHeavyMedic`,`PlayerBuffMedic`,`PlayerDonutQ`,`PlayerMachineMedic`,`PlayerRejuvenator`,`PlayerLeechMedic`,`PlayerOverMedicC`,`PlayerTransmissionC`],
             [`PlayerHealthPack`,`PlayerChromaC`,`PlayerDefensePack`,`PlayerAnthrax`,`PlayerShield`,`PlayerVitasawC`,`PlayerSpeedPack`,`PlayerPotion`],
         ],[
-            [`PlayerHeavySniper`,`PlayerBorer`,`PlayerPushSniper`,`PlayerRecoilSniper`,`PlayerPierceSniper`,`PlayerHuntSniper`,`PlayerScatterSniperC`,`PlayerBowC`],
+            //[`PlayerHeavySniper`,`PlayerBorer`,`PlayerPushSniper`,`PlayerRecoilSniper`,`PlayerPierceSniper`,`PlayerHuntSniper`,`PlayerScatterSniperC`,`PlayerBowC`],
+            //['PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC','PlayerClassicSniperC'],
+            ['PlayerSniperQ','PlayerPushSniperC','PlayerRecoilSniperQ','PlayerHuntSniperC','PlayerSniperVulnerable','PlayerSemiAutoSniper','PlayerPierceSniperC','PlayerAZGunC'],
             [`PlayerSubmachine`,`PlayerChillerC`,`PlayerScope`,`PlayerTrenchSubmachine`,`PlayerScopedSubmachine`,`PlayerOutback`,`PlayerFireworkSubmachine`,`PlayerBushwackC`],
         ],[
             [`PlayerRevolver`,`PlayerSwitcher`,`PlayerEnforcer`,`PlayerSpeedRevolver`,`PlayerBackshot`,`PlayerTaggerC`],
