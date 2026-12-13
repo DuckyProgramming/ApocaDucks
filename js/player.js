@@ -9336,6 +9336,44 @@ class player{
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
                             entities.projectiles[entities.projectiles.length-1].speed*=2
                         break
+                        case 1271:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],347,faced+random(-1.5,1.5),this.id,weaponData.damage*damageBuff,20,crit,this.index))
+                        break
+                        case 1272:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],557,faced+random(-3,3),this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
+                        case 1273:
+                            for(let a=0,la=8;a<la;a++){
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],9,faced+random(-7.5,7.5),this.id,weaponData.damage*damageBuff,15,crit,this.index))
+                            }
+                        break
+                        case 1274:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],558,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1275:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],559,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1276:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],560,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1277:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],561,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1278:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],562,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1279:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],563,faced,this.id,weaponData.damage*damageBuff,720,crit,this.index))
+                        break
+                        case 1280:
+                            for(let a=0,la=8;a<la;a++){
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-9,9),this.id,weaponData.damage*damageBuff,15,crit,this.index))
+                            }
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],564,faced,this.id,weaponData.damage*damageBuff,1,crit,this.index))
+                        break
+                        case 1281:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],565,faced,this.id,weaponData.damage*damageBuff,300,crit,this.index))
+                        break
 
                         //mark
                     }
@@ -9572,13 +9610,15 @@ class player{
             medA:this.subWeaponAType==11||this.subWeaponAType==703||this.subWeaponAType==727||this.subWeaponAType==800||
                 this.subWeaponAType==854||this.subWeaponAType==862||this.subWeaponAType==887||this.subWeaponAType==926||
                 this.subWeaponAType==932||this.subWeaponAType==986||this.subWeaponAType==1020||this.subWeaponAType==1118||
-                this.subWeaponAType==1172||this.subWeaponAType==1209||this.subWeaponAType==1227,
+                this.subWeaponAType==1172||this.subWeaponAType==1209||this.subWeaponAType==1227||this.subWeaponAType==1272||
+                this.subWeaponAType==1273||this.subWeaponAType==1274||this.subWeaponAType==1275||this.subWeaponAType==1276||
+                this.subWeaponAType==1277||this.subWeaponAType==1278||this.subWeaponAType==1279||this.subWeaponAType==1281,
             fastHeal:this.weaponType==11||this.weaponType==13||this.weaponType==14||this.weaponType==62||this.weaponType==66||
                 this.weaponType==83||this.weaponType==100||this.weaponType==127||this.weaponType==185||this.weaponType==250||
                 this.weaponType==356||this.weaponType==514||this.weaponType==589||this.weaponType==681||this.weaponType==696||
                 this.weaponType==717||this.weaponType==742||this.weaponType==768||this.weaponType==789||this.weaponType==809||
                 this.weaponType==834||this.weaponType==844||this.weaponType==875||this.weaponType==932||this.weaponType==961||
-                this.weaponType==1001&&this.subWeaponAType!=932&&this.subWeaponBType!=932,
+                this.weaponType==1001&&this.subWeaponAType!=932&&this.subWeaponBType!=932&&this.subWeaponAType!=1276&&this.subWeaponBType!=1276,
             randomCrit:this.weaponType!=334&&this.weaponType!=335&&this.weaponType!=360&&this.weaponType!=394&&this.weaponType!=478&&
                 this.weaponType!=479&&this.weaponType!=480&&this.weaponType!=481&&this.weaponType!=557&&this.weaponType!=575&&
                 this.weaponType!=576&&this.weaponType!=1128,
@@ -13942,7 +13982,8 @@ class player{
                                         }
                                     break
                                 }
-                                this.collect.time=450
+                                //this.collect.time=450
+                                this.collect.time=game.collect
                             }else if(inBoxBox(this,entities.players[a])&&(this.validTarget(this,entities.players[a])||game.level==23)&&!entities.players[a].dead&&!this.dead){
                                 let dir=[entities.players[a].position.x-this.position.x,entities.players[a].position.y+entities.players[a].height/2-this.position.y-this.height/2]
                                 entities.players[a].lastingForce[0]+=dir[0]/(sqrt(dir[0]**2+dir[1]**2))*2
@@ -13967,7 +14008,8 @@ class player{
                                         }
                                     break
                                 }
-                                this.collect.time=450
+                                //this.collect.time=450
+                                this.collect.time=game.collect
                             }
                         }
                     }
@@ -14186,7 +14228,8 @@ class player{
                                     entities.players[a].velocity.y=dir[1]/(sqrt(dir[0]**2+dir[1]**2))*20+this.velocity.y
                                     entities.players[a].lastingForce[0]+=dir[0]/(sqrt(dir[0]**2+dir[1]**2))*2
                                     entities.players[a].lastingForce[1]+=dir[1]/(sqrt(dir[0]**2+dir[1]**2))
-                                    entities.players[a].collect.time=450
+                                    //entities.players[a].collect.time=450
+                                    entities.players[a].collect.time=game.collect
                                     entities.players[a].die.killer=this.index
                                     break
                                 }
@@ -14235,7 +14278,8 @@ class player{
                         if(((entities.players[a].id==0?1:0)!=(this.id==0?1:0)||game.pvp&&entities.players[a].id!=this.id)&&inBoxBox({position:{x:this.position.x+(lsin(this.direction.main)<0?-80:80),y:this.position.y+this.offset.position.y-10},width:20,height:100},entities.players[a])){
                             entities.players[a].takeDamage(crit==1?50:20)
                             entities.players[a].die.killer=this.index
-                            entities.players[a].collect.time=450
+                            entities.players[a].collect.time=game.collect
+                            //entities.players[a].collect.time=450
                         }
                     }
                 break
@@ -14369,7 +14413,8 @@ class player{
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y,377,0,this.id,300,2,false,this.index))
                                 this.life=0
                                 this.record.life=0
-                                this.collect.time=450
+                                //this.collect.time=450
+                                this.collect.time=game.collect
                             }else if(inBoxBox(this,entities.players[a])&&this.validTarget(entities.players[a])&&!entities.players[a].dead&&!this.dead){
                                 let dir=[entities.players[a].position.x-this.position.x,entities.players[a].position.y+entities.players[a].height/2-this.position.y-this.height/2]
                                 entities.players[a].lastingForce[0]+=dir[0]/(sqrt(dir[0]**2+dir[1]**2))*2
@@ -14379,7 +14424,8 @@ class player{
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y,377,0,this.id,300,2,false,this.index))
                                 this.life=0
                                 this.record.life=0
-                                this.collect.time=450
+                                //this.collect.time=450
+                                this.collect.time=game.collect
                             }
                         }
                     }
@@ -14634,7 +14680,8 @@ class player{
                                     entities.players[a].velocity.y=dir[1]/(sqrt(dir[0]**2+dir[1]**2))*20+this.velocity.y
                                     entities.players[a].lastingForce[0]+=dir[0]/(sqrt(dir[0]**2+dir[1]**2))*2
                                     entities.players[a].lastingForce[1]+=dir[1]/(sqrt(dir[0]**2+dir[1]**2))
-                                    entities.players[a].collect.time=450
+                                    //entities.players[a].collect.time=450
+                                    entities.players[a].collect.time=game.collect
                                     entities.players[a].die.killer=this.index
                                     break
                                 }
@@ -14748,7 +14795,8 @@ class player{
                                 entities.players[a].velocity.x=this.velocity.x*0.5+dir[0]/(sqrt(dir[0]**2+dir[1]**2))*20+this.velocity.x
                                 entities.players[a].velocity.y=this.velocity.y*0.5+dir[1]/(sqrt(dir[0]**2+dir[1]**2))*20+this.velocity.y
                             }
-                            entities.players[a].collect.time=450
+                            entities.players[a].collect.time=game.collect
+                            //entities.players[a].collect.time=450
                             entities.players[a].die.killer=this.index
                             if(this.weaponType==246&&this.assort.detonate==0){
                                 entities.projectiles.push(new projectile(graphics.main[0],this.position.x,this.position.y,153,0,this.id,120,2,false,this.index))

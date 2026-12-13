@@ -33,7 +33,7 @@ function setupRules(){
                 a==528||a==530||a==531||a==532||a==533||
                 a==534||a==535||a==536||a==537||a==538||
                 a==540||a==543||a==544||a==545||a==546||
-                a==547||a==548,
+                a==547||a==548||a==565,
             explodeHit:a==41||a==97||a==98||a==121||a==146||
                 a==353||a==412||a==482||a==508||a==521||a==526,
 			rocket:a==2||a==3||a==16||a==21||a==22||
@@ -50,7 +50,7 @@ function setupRules(){
                 a==516||a==521||a==523||a==524||a==528||
                 a==530||a==531||a==532||a==533||a==534||
                 a==535||a==537||a==540||a==543||a==544||
-                a==545||a==546||a==547||a==548,
+                a==545||a==546||a==547||a==548||a==565,
             hitRocket:a==530||a==531||a==532||a==533||a==534||
                 a==535||a==536||a==543||a==544||a==545||a==546||
                 a==547||a==548,
@@ -128,7 +128,7 @@ function setupRules(){
 				a!=417&&a!=435&&a!=438&&a!=444&&a!=448&&
                 a!=457&&a!=470&&a!=490&&a!=495&&a!=496&&
                 a!=500&&a!=509&&a!=519&&a!=536&&a!=538&&
-                a!=550,
+                a!=550&&a!=564,
 			destroyAfter:a!=89&&a!=103&&a!=138&&a!=152&&a!=155&&
 				a!=193&&a!=194&&a!=195&&a!=215&&a!=270&&
 				a!=297&&a!=304&&a!=310&&a!=330&&a!=335&&
@@ -179,7 +179,7 @@ function setupRules(){
                 a==521||a==524||a==525||a==526||a==527||
                 a==530||a==533||a==534||a==535||a==536||
                 a==537||a==538||a==543||a==545||a==546||
-                a==547||a==548,
+                a==547||a==548||a==565,
 			fader2:a==48||a==89||a==103||a==193||a==194||
 				a==195||a==270||a==310||a==330||a==385||
 				a==398||a==484,
@@ -202,9 +202,12 @@ function setupRules(){
 				a==345||a==350||a==364||a==378||a==396||
                 a==398||a==409||a==418||a==434||a==436||
                 a==439||a==449||a==456||a==463||a==464||
-                a==479||a==497||a==529,
+                a==479||a==497||a==529||a==557||a==558||
+                a==559||a==560||a==561||a==562||a==563||
+                a==565,
             physBouncer:a!=68&&a!=135&&a!=136&&a!=169&&a!=170&&
-                a!=240&&a!=311&&a!=312&&a!=367&&a!=463&&a!=464,
+                a!=240&&a!=311&&a!=312&&a!=367&&a!=463&&a!=464&&
+                a!=558&&a!=559&&a!=560&&a!=561&&a!=562&&a!=563,
             offBouncer:a==135||a==136||a==169||a==170,
             baseGrenade:a==30||a==60||a==65||a==73||a==83||
                 a==104||a==110||a==235||a==264||a==293||
@@ -12243,7 +12246,7 @@ function setupLists(){
         ],[
             //[`PlayerHeavyRocketLauncher`,`PlayerBazookaC`,`PlayerBlastLauncherC`,`PlayerGarbageLauncherC`,`PlayerMoonshot`,`PlayerAftershockLauncherC`,`PlayerBlackBox`,`PlayerShoulderRocket`],
             [`PlayerRocketLauncherW`,`PlayerBazookaQ`,`PlayerGarbageLauncherQ`,`PlayerMoonshotW`,`PlayerAftershock`,`PlayerBlackBoxW`,`PlayerShoulderRocketW`,`PlayerBlastLauncherQ`],
-            [`PlayerShotgun`,`PlayerParachute`,`PlayerReserveShotgun`,`PlayerMusket`,`PlayerBanner`,`PlayerRocketJumpW`,`PlayerSemiHeavyPistol`,`PlayerEscapeShotgun`],
+            [`PlayerShotgun`,`PlayerParachute`,`PlayerReserveShotgun`,`PlayerNightwatch`,`PlayerBanner`,`PlayerRocketJumpW`,`PlayerSemiHeavyPistol`,`PlayerEscapeShotgun`],
         ],[
             [`PlayerHeavyFlamethrower`,`PlayerFlameStream`,`PlayerFlickerC`,`PlayerKeroseneC`,`PlayerBubbleBlaster`,`PlayerDegreaser`],
             [`PlayerReflector`,`PlayerGustC`,`PlayerFlareGun`,`PlayerLightBooster`,`PlayerDetonatorC`,`PlayerShotgun`,`PlayerSteamblast`,`PlayerSunriseW`,`PlayerMolotov`,`PlayerScorchShot`],
@@ -12259,7 +12262,8 @@ function setupLists(){
             [`PlayerPistolC`,`PlayerBlowtorch`,`PlayerRevolver`,`PlayerWingPistolC`,`PlayerWrench`,`PlayerPushPistolC`],
             range(0,64).map(num=>types.player[findName(`PlayerBuild111`,types.player)+num].name),
         ],[
-            [`PlayerHeavyMedic`,`PlayerBuffMedic`,`PlayerDonutQ`,`PlayerMachineMedic`,`PlayerRejuvenator`,`PlayerLeechMedic`,`PlayerOverMedicC`,`PlayerTransmissionC`],
+            //[`PlayerHeavyMedic`,`PlayerBuffMedic`,`PlayerDonutQ`,`PlayerMachineMedic`,`PlayerRejuvenator`,`PlayerLeechMedic`,`PlayerOverMedicC`,`PlayerCandyMedic`],
+            [`PlayerMedicQ`,`PlayerBuffMedicC`,`PlayerLeechMedicC`,`PlayerOverMedicW`,`PlayerCandyMedicC`,`PlayerTransmissionW`,`PlayerDonutQ`,`PlayerRejuvenatorC`],
             [`PlayerHealthPack`,`PlayerChromaC`,`PlayerDefensePack`,`PlayerAnthrax`,`PlayerShield`,`PlayerVitasawC`,`PlayerSpeedPack`,`PlayerPotion`],
         ],[
             //[`PlayerHeavySniper`,`PlayerBorer`,`PlayerPushSniper`,`PlayerRecoilSniper`,`PlayerPierceSniper`,`PlayerHuntSniper`,`PlayerScatterSniperC`,`PlayerBowC`],
@@ -12267,7 +12271,7 @@ function setupLists(){
             ['PlayerSniperQ','PlayerPushSniperC','PlayerRecoilSniperQ','PlayerHuntSniperC','PlayerSniperVulnerable','PlayerSemiAutoSniper','PlayerPierceSniperC','PlayerAZGunC'],
             [`PlayerSubmachine`,`PlayerChillerC`,`PlayerScope`,`PlayerTrenchSubmachine`,`PlayerScopedSubmachine`,`PlayerOutback`,`PlayerFireworkSubmachine`,`PlayerBushwackC`],
         ],[
-            [`PlayerRevolver`,`PlayerSwitcher`,`PlayerEnforcer`,`PlayerSpeedRevolver`,`PlayerBackshot`,`PlayerTaggerC`],
+            [`PlayerRevolver`,`PlayerSwitcherC`,`PlayerEnforcer`,`PlayerSpeedRevolver`,`PlayerBackshot`,`PlayerTaggerC`],
             [`PlayerKnife`,`PlayerElectricChair`,`PlayerClusterBombC`,`PlayerCritKnife`,`PlayerHealKnife`,`PlayerTeleportKnife`],
             [`PlayerInvisWatch`,`PlayerDeadRingerC`,`PlayerDecoyWatch`,`PlayerSurvivalWatch`],
         ],[

@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //49
+    //53
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -416,6 +416,38 @@ function setup(){
                 game.gaming=2
                 game.level=117
             break
+            case 50:
+                //testing switcher
+                duel.numKey=[8,0]
+                duel.sets=[[1,0,0],[0,0]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
+            case 51:
+                //testing candy medic
+                duel.numKey=[6,6]
+                duel.sets=[[4,7],[4,7]]
+                game.players=30
+                game.gaming=2
+                game.level=141
+            break
+            case 52:
+                //testing prospective medic
+                duel.numKey=[6,6]
+                duel.sets=[[7,0],[7,0]]
+                game.players=2
+                game.gaming=2
+                game.level=47
+            break
+            case 53:
+                //testing nightwatch
+                duel.numKey=[1,1]
+                duel.sets=[[0,3],[0,3]]
+                game.players=2
+                game.gaming=2
+                game.level=117
+            break
             //mark test
         }
         /*
@@ -483,6 +515,8 @@ function setup(){
 
         //entities.players[0].newWeaponSet(findName('PlayerScout',types.player)+floor(random(0,9)))
 
+        /*entities.players[0].newWeaponSet(findName('PlayerBallista',types.player))
+        entities.players[1].newWeaponSet(findName('PlayerBallista',types.player))*/
         /*entities.players[1].newWeaponSet(findName('Tank',types.player))
         entities.players[0].position.x=game.edge[0]/2-50
         entities.players[1].position.x=game.edge[0]/2+50
