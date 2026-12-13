@@ -14,7 +14,7 @@ function mainloop(){
                     let pos=a>=4?[
                         //width/2-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
                         //-340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2?255:340):0),
-                        -340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?0:ticker>=25?(menu.mode==2||menu.mode==4?255:340):0),
+                        -340+ticker%5*170+(menu.mode==1&&ticker==10||menu.mode==6&&ticker==10?340:ticker>=25?(menu.mode==2||menu.mode==4?255:340):0),
                         355+floor(ticker/5)*55
                     ]:[
                         //a==3?width/2+b*140-lb*70+70:width/2+b*170-lb*85+85,

@@ -720,7 +720,8 @@ class projectile{
 											}
 										}else if(this.type==564){
 											if(!c.immune()){
-												c.vulnerableTime=max(c.vulnerableTime,60)
+												//c.vulnerableTime=max(c.vulnerableTime,60)
+												c.vulnerableTime=max(c.vulnerableTime,120)
 											}
 										}else{
 											switch(this.type){
