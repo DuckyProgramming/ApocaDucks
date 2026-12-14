@@ -9,6 +9,7 @@
 1279 - transmission w
 1280 - nightwatch, 820
 1281 - rejuvenator c, 887
+1282 - chainsaw w, 1140
 
 558 - medic musket / medic q, 367
 559 - buff medic c, 345
@@ -18,6 +19,7 @@
 563 - transmission w, 436
 564 - nightwatch beam, 365
 565 - rejuvenator c, 378
+566 - chainsaw w, 25
 
 
 

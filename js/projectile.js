@@ -1317,6 +1317,12 @@ class projectile{
 				]
 				this.velocity={x:this.speed*lsin(this.direction),y:this.speed*lcos(this.direction)}
 			break
+			case 566:
+				this.width*=15
+				this.height*=15
+				this.speed=time/4
+				this.time=1
+			break
 			
 		}
 		this.timer=0
@@ -1623,7 +1629,7 @@ class projectile{
 				layer.fill(250,this.fade)
 				layer.ellipse(0,0,3)
 			break
-			case 25:
+			case 25: case 566:
 				if(!this.active&&this.fade<1){
 					layer.fill(200-this.crit*200,200,200+this.crit*200,this.fade)
 					layer.ellipse(0,0,36-this.fade*36,27-this.fade*27)
@@ -10844,13 +10850,14 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?2:1)*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						let sdc=entities.players[b].selfDamageCheck(this.index)
+						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?2:1)*(1-c/ver)*sdc)
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].immune()){
-							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius),720)
-							//entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)
-							entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)*entities.players[b].selfDamageCheck(this.index)
-							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius),720)
+							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius)*sdc,720)
+							entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)
+							//entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)*entities.players[b].selfDamageCheck(this.index)
+							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius)*sdc,720)
 							entities.players[b].DOT.inflictor=this
 						}
 					}

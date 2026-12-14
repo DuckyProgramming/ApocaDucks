@@ -8622,6 +8622,9 @@ types={
     },{
       name:'PlayerRejuvenatorC',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1281,
+    },{
+      name:'PlayerChainsawW',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1282,
     },
 
     //mark c
@@ -22073,7 +22076,9 @@ types={
       uses:10,
 		},{
 			name:'Semi Auto Sniper',
-			ammo:4,
+			//ammo:4,
+      //this didn't work well with the scope ui...
+      ammo:3,
 			damage:180,
 			cooldown:24,
 			stop:90,
@@ -22183,11 +22188,11 @@ types={
 			name:'Nightwatch',
 			ammo:3,
 			damage:20,
-			cooldown:25,
+			cooldown:30,
 			stop:60,
-			reload:15,
+			reload:20,
 			speed:1,
-      uses:27,
+      uses:24,
 		},{
 			name:'Rejuvenator C',
 			ammo:5,
@@ -22197,6 +22202,15 @@ types={
 			reload:24,
 			speed:0.8,
       uses:22.5,
+		},{
+			name:'Chainsaw Q',
+			ammo:16,
+			damage:100,
+			cooldown:4,
+			stop:90,
+			reload:1,
+			speed:0.75,
+      uses:64,
 		},
 
     /*{
