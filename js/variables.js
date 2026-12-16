@@ -7434,6 +7434,9 @@ types={
       damageBuff:1,reloadBuff:1,crit:0,weapon:663,
       desc:'Has a chance to have sidekicks',dpsBuff:1,
     },{
+      name:'PlayerLightPicker',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1.25,crit:0,weapon:684,
+    },{
       name:'PlayerKnife',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:684,
     },{
@@ -8026,6 +8029,9 @@ types={
       damageBuff:1,reloadBuff:1.25,crit:0,weapon:1014,
     },{
       name:'PlayerShield',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:0.5,reloadBuff:1,crit:0,weapon:1015,
+    },{
+      name:'PlayerShieldLegacy',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1015,
     },{
       name:'PlayerBlackBox',sizeBuff:1,lifeBuff:4,speedBuff:1,

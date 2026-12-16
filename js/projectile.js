@@ -9182,7 +9182,7 @@ class projectile{
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*(entities.players[b].index==this.index?0.5:1)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9205,7 +9205,7 @@ class projectile{
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					//if(entities.players[b].explodable()&&c<ver&&(this.validExplodeTarget(entities.players[b])||game.classWeapon&&this.id==entities.players[b].id&&this.id>0)){
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(30*(1.5-c/ver),dir,1,1)
@@ -9218,11 +9218,11 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						for(let d=0,ld=entities.players.length;d<ld;d++){
 							if(entities.players[d].index==this.index){
-								entities.players[d].life=min(entities.players[d].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index),entities.players[d].base.life)
+								entities.players[d].life=min(entities.players[d].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit),entities.players[d].base.life)
 							}
 						}
 					}
@@ -9234,7 +9234,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9245,7 +9245,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])&&!(this.id==-1&&entities.players[b].id>0)){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(20*(1.5-c/ver),dir,1,1)
@@ -9259,7 +9259,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9270,7 +9270,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9284,7 +9284,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						entities.players[b].stunTime=max(entities.players[b].stunTime,30)
 					}
@@ -9296,7 +9296,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(25*(1.5-c/ver),dir,1,1)
@@ -9309,7 +9309,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						entities.players[b].velocity.y-=this.speed*abs(lsin(this.direction)*3)
 					}
@@ -9321,7 +9321,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*(this.id==-1&&entities.players[b].id>0&&game.level!=19?(this.timer<5?0.1:0.5):1)*(entities.players[b].fort?0.5:1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.id==-1&&entities.players[b].id>0&&game.level!=19?(this.timer<5?0.1:0.5):1)*(entities.players[b].fort?0.5:1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9335,7 +9335,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].fort){
 							entities.players[b].confuseTime=max(entities.players[b].confuseTime,240)
@@ -9349,7 +9349,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])&&!(this.id==-1&&entities.players[b].id>0)&&!entities.players[b].construct){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(20*(1.5-c/ver),dir,1,1)
@@ -9382,7 +9382,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*(this.id==-1&&entities.players[b].id>0?(this.timer<5?0.1:0.5):1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.id==-1&&entities.players[b].id>0?(this.timer<5?0.1:0.5):1))
 						entities.players[b].generalizedTake(this)
 						entities.players[b].dizzyTime=max(entities.players[b].dizzyTime,entities.players[b].id>0?90:180)
 					}
@@ -9397,7 +9397,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9408,7 +9408,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9419,7 +9419,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9437,7 +9437,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9448,7 +9448,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9459,7 +9459,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9474,7 +9474,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9485,7 +9485,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9538,7 +9538,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						for(let d=0,ld=entities.players.length;d<ld;d++){
 							if(entities.players[d].index==this.index){
@@ -9571,7 +9571,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 					if((entities.players[b].id!=this.id&&game.pvp||entities.players[b].id==0&&this.id!=0||entities.players[b].id!=0&&this.id==0)&&entities.players[b].explodable()&&dist(entities.players[b].position.x,entities.players[b].position.y,this.position.x,this.position.y)<600){
@@ -9653,7 +9653,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9681,7 +9681,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])&&!(this.id==-1&&entities.players[b].id>0)){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(20*(1.5-c/ver),dir,1,1)
@@ -9722,7 +9722,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						if(!entities.players[b].immune()){
 							entities.players[b].chillTime=max(entities.players[b].chillTime,240*(1-c/ver)+60)
 						}
@@ -9743,7 +9743,7 @@ class projectile{
 						let pivot=jump?0.8:1
 						//let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
 						let launch=min(1,2-2*c/ver*pivot)*(jump?(entities.players[b].index==this.index?3:2):1)
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						//entities.players[b].velocity.y=min(0,entities.players[b].velocity.y)
 						/*if(this.position.y>entities.players[b].position.y){
@@ -9767,7 +9767,7 @@ class projectile{
 						let jump=entities.players[b].jump.time==0&&entities.players[b].jump.active>0&&entities.players[b].velocity.y<0||entities.players[b].assort.stickyJump
 						let pivot=jump?0.8:1
 						let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						entities.players[b].knockbackSet(6*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(3.6*launch,dir,1,1)
@@ -9790,12 +9790,12 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index))
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index)*(entities.players[b].construct?1.25:1))*/
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index,this.crit))
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)*(entities.players[b].construct?1.25:1))*/
 						/*if(!entities.players[b].fort){
 							print(
 								this.damage,sqrt(1-c/ver),falloff,
-								this.damage*sqrt(1-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index)
+								this.damage*sqrt(1-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)
 							)
 						}*/
 						//entities.players[b].generalizedTake(this)
@@ -9876,7 +9876,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.25:1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.25:1))
 						entities.players[b].generalizedTake(this)
 						if(this.index==entities.players[b].index){
 							entities.players[b].velocity.x+=22.5*(1.5-c/ver)*lsin(atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+3))*entities.players[b].getKnockback()
@@ -9940,7 +9940,7 @@ class projectile{
 					//let launch=min(1,2-2*c/ver)*(entities.players[b].jump.time==0&&entities.players[b].velocity.y<0?3:1)
 					let launch=min(1,2-2*c/105)*(entities.players[b].jump.time==0&&entities.players[b].jump.active>0&&entities.players[b].velocity.y<0?3:1)
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(12*launch,dir,1,1)
@@ -9954,7 +9954,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(entities.players[b].construct?5:1)*(entities.players[b].fort?2:1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(entities.players[b].construct?5:1)*(entities.players[b].fort?2:1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(10*(1.5-c/ver),dir,1,1)
@@ -9968,7 +9968,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*sqrt(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -9979,7 +9979,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						//let stall=60*(1-c/ver*0.5)
 						let stall=30*(1-c/ver*0.5)
 						entities.players[b].weapon.cooldown+=stall
@@ -10002,7 +10002,7 @@ class projectile{
 						//let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
 						let launch=min(1,2-2*c/ver*pivot)*(jump?(entities.players[b].index==this.index?3:2):1)
 						if(entities.players[b].index!=this.index){
-							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 							entities.players[b].generalizedTake(this)
 						}
 						//entities.players[b].velocity.y=min(0,entities.players[b].velocity.y)
@@ -10027,7 +10027,7 @@ class projectile{
 						let pivot=jump?0.8:1
 						let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
 						if(entities.players[b].index!=this.index){
-							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 							entities.players[b].generalizedTake(this)
 						}
 						entities.players[b].knockbackSet(6*launch,dir,1,1)
@@ -10056,8 +10056,8 @@ class projectile{
 							(entities.players[b].jump.time==0?(entities.players[b].velocity.y<0?3:1.5):1)*
 							(entities.players[b].position.x<this.position.x&&entities.players[b].velocity.x>0||entities.players[b].position.x>this.position.x&&entities.players[b].velocity.x<0?0.5:1)*/
 						/*if(entities.players[b].index!=this.index){
-							entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index)*//**(entities.players[b].construct?1.25:1)*///)
-							//entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index)/**(entities.players[b].construct?1.25:1)*/)
+							entities.players[b].takeDamage(this.damage*sqrt(min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver))*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)*//**(entities.players[b].construct?1.25:1)*///)
+							//entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)/**(entities.players[b].construct?1.25:1)*/)
 							//entities.players[b].generalizedTake(this)
 							//if(c<105){
 							//if(c<110){
@@ -10115,7 +10115,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10130,7 +10130,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index)/**(entities.players[b].construct?1.25:1)x/)
+						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)/**(entities.players[b].construct?1.25:1)x/)
 						entities.players[b].generalizedTake(this)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y-entities.players[b].height/2)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].previous.position.y-entities.players[b].height/2)
@@ -10220,9 +10220,9 @@ class projectile{
 					if(entities.players[b].explodable()&&c<ver){
 						let base=entities.players[b].life
 						if(this.onTeam(entities.players[b])&&this.index!=entities.players[b].index){
-							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(min(2,entities.players[b].base.life/125)),max(entities.players[b].life,entities.players[b].base.life*2))
+							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(min(2,entities.players[b].base.life/125)),max(entities.players[b].life,entities.players[b].base.life*2))
 						}else if(this.validExplodeTarget(entities.players[b])&&this.index!=entities.players[b].index){
-							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 							entities.players[b].generalizedTake(this)
 						}
 						if(entities.players[b].life>base){
@@ -10260,7 +10260,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*((1-c/ver)**1.5)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*((1-c/ver)**1.5)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10271,7 +10271,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10283,7 +10283,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*(2+min(3,this.base.time/60))*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*(2+min(3,this.base.time/60))*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10300,7 +10300,7 @@ class projectile{
 						let pivot=jump?0.8:1
 						//let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
 						let launch=min(1,2-2*c/ver*pivot)*(jump?(entities.players[b].index==this.index?3:2):1)
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						//entities.players[b].velocity.y=min(0,entities.players[b].velocity.y)
 						/*if(this.position.y>entities.players[b].position.y){
@@ -10327,7 +10327,7 @@ class projectile{
 						let pivot=jump?0.8:1
 						let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
 						if(entities.players[b].index!=this.index){
-							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+							entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 							entities.players[b].generalizedTake(this)
 						}
 						if(this.type==392){
@@ -10350,7 +10350,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index)/**(entities.players[b].construct?1.25:1)x/)
+						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)/**(entities.players[b].construct?1.25:1)x/)
 						entities.players[b].generalizedTake(this)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y-entities.players[b].height/2)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].previous.position.y-entities.players[b].height/2)
@@ -10449,10 +10449,10 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/60*0.4))
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/60*0.25))
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/60*0.2))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/60*0.4))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/60*0.25))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/60*0.2))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10463,7 +10463,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						if(this.type==472&&!entities.players[b].immune()){
 							entities.players[b].freezeTime=max(entities.players[b].freezeTime,120)
@@ -10483,9 +10483,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.4-this.bounces*0.4)*entities.players[b].selfDamageCheck(this.index))
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.25-this.bounces*0.25)*entities.players[b].selfDamageCheck(this.index))
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.2-this.bounces*0.2)*entities.players[b].selfDamageCheck(this.index))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.4-this.bounces*0.4)*entities.players[b].selfDamageCheck(this.index,this.crit))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.25-this.bounces*0.25)*entities.players[b].selfDamageCheck(this.index,this.crit))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.2-this.bounces*0.2)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10498,7 +10498,7 @@ class projectile{
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					//if(entities.players[b].explodable()&&c<ver&&(this.validExplodeTarget(entities.players[b])||game.classWeapon&&this.id==entities.players[b].id&&this.id>0)){
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.5:1)
+						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.5:1)
 						entities.players[b].takeDamage(dmg)
 						entities.players[b].generalizedTake(this)
 						if(entities.players[b].index!=this.index){
@@ -10523,7 +10523,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index)/**(entities.players[b].construct?1.25:1)x/)
+						entities.players[b].takeDamage(this.damage*min(1,(entities.players[b].jump.time==0&&entities.players[b].index!=this.index?1.25:1)-c/ver)*falloff*entities.players[b].selfDamageCheck(this.index,this.crit)/**(entities.players[b].construct?1.25:1)x/)
 						entities.players[b].generalizedTake(this)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y-entities.players[b].height/2)
 						//let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].previous.position.y-entities.players[b].height/2)
@@ -10579,7 +10579,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10590,7 +10590,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?1:0.5)*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?1:0.5)*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].immune()){
 							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius),720)
@@ -10635,7 +10635,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.2-this.bounces*0.2)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*min(1,1.2-this.bounces*0.2)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10646,9 +10646,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/30*0.4))
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/30*0.25))
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/30*0.2))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/30*0.4))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/30*0.25))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/30*0.2))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10659,7 +10659,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10670,7 +10670,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].immune()){
 							entities.players[b].stunTime=max(entities.players[b].stunTime,30*(1-0.5*c/ver))
@@ -10701,7 +10701,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(entities.players[b].construct?5:1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(entities.players[b].construct?5:1))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.previous.position.x,this.previous.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(5*(1.5-c/ver),dir,1,1)
@@ -10715,7 +10715,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].immune()&&c<ver*0.8){
 							//entities.players[b].dizzyTime=max(entities.players[b].dizzyTime+360*(1-c/ver*1.25),720)
@@ -10730,7 +10730,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10741,7 +10741,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10752,7 +10752,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10777,7 +10777,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*0.5)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*0.5)
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10807,7 +10807,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10825,7 +10825,7 @@ class projectile{
 					//let launch=min(1,2-2*c/ver)*(entities.players[b].jump.time==0&&entities.players[b].velocity.y<0?3:1)
 					let launch=min(1,2-2*c/105)*(entities.players[b].jump.time==0&&entities.players[b].jump.active>0&&entities.players[b].velocity.y<0?3:1)
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(12*launch,dir,1,1)
@@ -10839,7 +10839,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10850,13 +10850,13 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						let sdc=entities.players[b].selfDamageCheck(this.index)
+						let sdc=entities.players[b].selfDamageCheck(this.index,this.crit)
 						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?2:1)*(1-c/ver)*sdc)
 						entities.players[b].generalizedTake(this)
 						if(!entities.players[b].immune()){
 							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius)*sdc,720)
 							entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)
-							//entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)*entities.players[b].selfDamageCheck(this.index)
+							//entities.players[b].DOT.damage+=this.damage/90*(1-c*0.8/radius)*entities.players[b].selfDamageCheck(this.index,this.crit)
 							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius)*sdc,720)
 							entities.players[b].DOT.inflictor=this
 						}
@@ -10883,7 +10883,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -10905,8 +10905,8 @@ class projectile{
 					if(entities.players[b].explodable()&&c<ver){
 						let base=entities.players[b].life
 						if(this.onTeam(entities.players[b])&&this.index!=entities.players[b].index){
-							//entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(min(2,entities.players[b].base.life/125)),max(entities.players[b].life,entities.players[b].base.life*2))
-							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index),max(entities.players[b].life,entities.players[b].base.life*2))
+							//entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(min(2,entities.players[b].base.life/125)),max(entities.players[b].life,entities.players[b].base.life*2))
+							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit),max(entities.players[b].life,entities.players[b].base.life*2))
 						}else if(this.validExplodeTarget(entities.players[b])&&this.index!=entities.players[b].index){
 							entities.players[b].takeDamage(this.damage*(1-c/ver))
 							entities.players[b].generalizedTake(this)
@@ -10934,7 +10934,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.25:1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.25:1))
 						entities.players[b].generalizedTake(this)
 						if(this.index==entities.players[b].index){
 							entities.players[b].velocity.x+=22.5*(1.5-c/ver)*lsin(atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+3))*entities.players[b].getKnockback()
@@ -10975,7 +10975,7 @@ class projectile{
 					//let launch=min(1,2-2*c/ver)*(entities.players[b].jump.time==0&&entities.players[b].velocity.y<0?3:1)
 					let launch=min(1,2-2*c/105)*(entities.players[b].jump.time==0&&entities.players[b].jump.active>0&&entities.players[b].velocity.y<0?3:1)
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index)*(this.detTime==0?1:1-(60-this.detTime)/60*0.2))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit)*(this.detTime==0?1:1-(60-this.detTime)/60*0.2))
 						entities.players[b].generalizedTake(this)
 						let dir=atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y)
 						entities.players[b].knockback(12*launch,dir,1,1)
@@ -11009,7 +11009,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*(2+min(3,this.base.time/60))*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*(2+min(3,this.base.time/60))*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -11020,7 +11020,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
 						entities.players[b].generalizedTake(this)
 						if(this.index==entities.players[b].index){
 							entities.players[b].velocity.x+=22.5*(1.5-c/ver)*lsin(atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+3))*entities.players[b].getKnockback()
@@ -11062,9 +11062,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
 						//if(entities.players[b].jump.time==0||entities.players[b].assort.stickyJump){
@@ -11114,9 +11114,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-(this.hitTime==0?this.timer:this.hitTime)/this.base.time*4,0.2,1))
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
 						//if(entities.players[b].jump.time==0||entities.players[b].assort.stickyJump){
@@ -11167,9 +11167,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						//entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
 						//if(entities.players[b].jump.time==0||entities.players[b].assort.stickyJump){
@@ -11219,10 +11219,10 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					//if(entities.players[b].explodable()&&c<ver&&(this.validExplodeTarget(entities.players[b])||game.classWeapon&&this.id==entities.players[b].id&&this.id>0)){
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						/*let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.5:1)
+						/*let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(game.classWeapon&&this.id==entities.players[b].id&&this.id>0?0.5:1)
 						entities.players[b].takeDamage(dmg)*/
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff
+						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff
 						entities.players[b].takeDamage(dmg)
 						entities.players[b].generalizedTake(this)
 						if(entities.players[b].index!=this.index){
@@ -11284,11 +11284,11 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(this.id==entities.players[b].id?0:1))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1)*(this.id==entities.players[b].id?0:1))
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
 						if(this.id!=entities.players[b].id){
-							//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
-							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+							//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 							entities.players[b].generalizedTake(this)
 						}
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
@@ -11337,9 +11337,9 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+						//entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						//let pos=entities.players[b].index==this.index?this.position:this.previous.position
 						//if(entities.players[b].jump.time==0||entities.players[b].assort.stickyJump){
@@ -11387,7 +11387,7 @@ class projectile{
 					let c=this.distExplosion(entities.players[b],0)
 					let ver=this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
-						entities.players[b].takeDamage(this.damage*sqrt(1-c/ver)*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(1-c/ver)*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 					}
 				}
@@ -11406,7 +11406,7 @@ class projectile{
 						let jump=entities.players[b].jump.time==0&&entities.players[b].jump.active>0&&entities.players[b].velocity.y<0||entities.players[b].assort.stickyJump
 						let pivot=jump?0.8:1
 						let launch=min(1,2-2*c/ver*pivot)*(jump?3:1)
-						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index))
+						entities.players[b].takeDamage(this.damage*sqrt(min(1,1-c/ver))*pivot*entities.players[b].selfDamageCheck(this.index,this.crit))
 						entities.players[b].generalizedTake(this)
 						entities.players[b].knockbackSet(6*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(3*launch,dir,1,1)
@@ -11454,7 +11454,7 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
@@ -11489,7 +11489,7 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
@@ -11527,7 +11527,7 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*((1-c/ver)**2)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
@@ -11563,7 +11563,7 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff
+						let dmg=this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff
 						entities.players[b].takeDamage(dmg)
 						entities.players[b].generalizedTake(this)
 						if(entities.players[b].index!=this.index){
@@ -11610,7 +11610,7 @@ class projectile{
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
 						if(this.id!=entities.players[b].id){
-							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 							entities.players[b].generalizedTake(this)
 						}
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
@@ -11647,7 +11647,7 @@ class projectile{
 					let ver=this.timer<5&&entities.players[b].index==this.index?radius:this.validExplodeRadius(c,radius,entities.players[b])
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						falloff=constrain(1.2-this.timer/this.base.time*4,0.2,1)
-						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*falloff)
+						entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*falloff)
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
@@ -11684,9 +11684,9 @@ class projectile{
 					if(entities.players[b].explodable()&&c<ver){
 						let base=entities.players[b].life
 						if(this.onTeam(entities.players[b])&&this.index!=entities.players[b].index){
-							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1),max(entities.players[b].life,entities.players[b].base.life*2))
+							entities.players[b].life=min(entities.players[b].life+this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1),max(entities.players[b].life,entities.players[b].base.life*2))
 						}else if(this.validExplodeTarget(entities.players[b])&&this.index!=entities.players[b].index){
-							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
+							entities.players[b].takeDamage(this.damage*(1-c/ver)*0.8*entities.players[b].selfDamageCheck(this.index,this.crit)*constrain(1.2-this.timer/this.base.time*4,0.2,1))
 							entities.players[b].generalizedTake(this)
 						}
 						if(entities.players[b].life>base){

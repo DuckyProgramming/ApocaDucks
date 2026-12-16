@@ -3835,10 +3835,11 @@ class player{
             this.visible=15
         }
     }
-    selfDamageCheck(index){
+    selfDamageCheck(index,crit){
         //return this.index==index&&this.rules.demomanLine?0.5:1
         //return this.index==index&&this.rules.demomanLine?0.75:1
-        return this.index==index&&this.rules.demomanLine?2/3:1
+        //return this.index==index&&this.rules.demomanLine?2/3:1
+        return this.index==index?(this.rules.demomanLine?2/3:1)*(crit?0.4:1):1
     }
 	attack(variant){
         let valid=true
@@ -6839,7 +6840,8 @@ class player{
                         break
                         case 684:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],207,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],207,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],207,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],207,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 685:
                             for(let a=0,la=entities.players.length;a<la;a++){
@@ -7151,7 +7153,8 @@ class player{
                         break
                         case 749:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],348,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],348,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],348,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],348,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 752:
                             entities.players.push(new player(this.layer,this.position.x,this.position.y+this.height/2-12,this.id,0,[],false,findName('ConstructLevel3',types.player),game.index))
@@ -7456,7 +7459,8 @@ class player{
                         break
                         case 853:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],369,faced+random(-12.5,12.5),this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],369,faced+random(-12.5,12.5),this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],369,faced+random(-12.5,12.5),this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],369,faced+random(-12.5,12.5),this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 854:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],9,faced+random(-2,2),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -7819,7 +7823,8 @@ class player{
                         break
                         case 940:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],403,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],403,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],403,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],403,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 941:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-1.5,1.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -8063,11 +8068,13 @@ class player{
                         break
                         case 990:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],419,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],419,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],419,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],419,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 991:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],420,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],420,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],420,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],420,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 993:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],1,faced+random(-1.5,1.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -8145,7 +8152,8 @@ class player{
                         break
                         case 1019:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],432,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,8,crit,this.index))
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],432,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],432,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],432,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 1020:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],436,faced+random(-3,3),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -8494,7 +8502,8 @@ class player{
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],25,faced,this.id,weaponData.damage*damageBuff,max(0.5,abs(this.velocity.x))+(lsin(this.direction.main)<0?-0.5:0.5),crit,this.index))
                         break
                         case 1141:
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],480,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],480,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],480,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 1144:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],342,faced+random(-2.5,2.5)*max(6-(this.assort.firingTime-30)/6,1),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -9261,7 +9270,8 @@ class player{
                             this.DOT.inflictor=this
                         break
                         case 1251:
-                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],541,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],541,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,5,crit,this.index))
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],541,faced+random(-1,1)*firstMult,this.id,weaponData.damage*damageBuff,4,crit,this.index))
                         break
                         case 1252:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],542,faced,this.id,weaponData.damage*damageBuff,240,crit,this.index))

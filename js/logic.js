@@ -285,6 +285,8 @@ player.prototype.logic=function(){
             }else{
                 if(targets.length>0){
                     let target=targets[floor(random(targets.length))]
+                    //this.target.position.x=target[0]+random(-60,60)
+                    //this.target.position.x=target[0]+random(-60,60)+(target[2].fort&&target[2].pos==0?120:0)
                     this.target.position.x=target[0]+random(-60,60)
                     this.target.position.y=target[1]
                     this.target.full=target[2]
@@ -313,7 +315,8 @@ player.prototype.logic=function(){
                             this.target.full=target[2]
                             if(this.target.position.y>this.position.y-50){
                                 if(this.target.position.y<this.position.y+50){
-                                    this.target.position.x=target[0]
+                                    //this.target.position.x=target[0]
+                                    this.target.position.x=target[0]+random(-60,60)+(target[2].fort&&target[2].pos==0?120:0)
                                 }else{
                                     targets=[]
                                     for(let a=0,la=entities.walls.length;a<la;a++){
