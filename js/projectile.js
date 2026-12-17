@@ -113,7 +113,7 @@ class projectile{
 			case 437: case 438: case 447: case 448: case 450: case 457: case 458: case 462: case 463: case 464:
 			case 474: case 475: case 484: case 490: case 493: case 495: case 496: case 499: case 500: case 501:
 			case 508: case 509: case 512: case 514: case 515: case 518: case 519: case 520: case 525: case 526:
-			case 527: case 536: case 538:
+			case 527: case 536: case 538: case 568:
 				this.classification.partisan=true
 				size=this.type==97||this.type==134||this.type==138||this.type==162||this.type==163||this.type==164||this.type==165||this.type==233||this.type==243||this.type==252||
 					this.type==259||this.type==268||this.type==283||this.type==301||this.type==303||this.type==437||this.type==499?16:
@@ -252,7 +252,7 @@ class projectile{
 					case 323: case 329: case 349: case 360: case 368:
 					case 372: case 375: case 392: case 417: case 435:
 					case 438: case 448: case 509: case 514: case 519:
-					case 538:
+					case 538: case 568:
 						//this.classification.trap=true
 						this.stopAnim=1
 						this.stopPlane=0
@@ -1232,7 +1232,7 @@ class projectile{
 				this.time=time
 				this.velocity={x:this.speed*lsin(this.direction),y:this.speed*lcos(this.direction)-2}
 			break
-			case 498: case 510:
+			case 498: case 510: case 567:
 				this.classification.partisan=true
 				this.speed=1
 				this.time=time
@@ -1243,8 +1243,12 @@ class projectile{
 				this.width*=2
 				this.height*=2
 				this.goal=-1
-				this.fail=this.type==510
+				this.fail=this.type==510||this.type==567
 				this.drop=false
+				if(this.type==567){
+					this.ammo=3
+					this.reload=0
+				}
 			break
 			case 505:
 				this.speed=3
@@ -8260,7 +8264,7 @@ class projectile{
 				layer.fill(75-this.crit*75,175+this.crit*75,25+this.crit*200,this.fade*6-5)
 				layer.rect(0,0,4,2,0.5)
 			break
-			case 498: case 510:
+			case 498: case 510: case 567:
 				let fade498=2*this.fade-1
 				layer.rotate(-this.direction)
 				layer.fill(220-this.crit*200,220+this.crit*50,220+this.crit*50,fade498)
@@ -8275,8 +8279,10 @@ class projectile{
 				layer.rect(0,0,14,4,2)
 				if(this.type==498){
 					layer.fill(225,125,25,fade498)
-				}else{
+				}else if(this.type==510){
 					layer.fill(25,125,225,fade498)
+				}else{
+					layer.fill(225,125,225,fade498)
 				}
 				layer.rect(0,0,12*this.time/this.base.time,2,1)
 				/*if(!this.active&&this.fade<1&&6*this.fade-5>0){
@@ -9056,6 +9062,30 @@ class projectile{
 					layer.point(0,-this.extent*0.5)
 				}else{
 					layer.line(0,-10*this.timer,0,-this.extent-2*this.timer)
+				}
+			break
+			case 568:
+				layer.rotate(-this.direction)
+				if(this.stopAnim>0){
+					layer.fill(240-this.crit*200,40,120+this.crit*200,this.fade)
+					layer.ellipse(this.past[0][0]-this.position.x,this.past[0][1]-this.position.y,2)
+					layer.fill(240-this.crit*200,80,160+this.crit*200,this.fade)
+					layer.ellipse(this.past[4][0]-this.position.x,this.past[4][1]-this.position.y,4)
+					layer.fill(240-this.crit*200,120,200+this.crit*200,this.fade)
+					layer.ellipse(this.past[8][0]-this.position.x,this.past[8][1]-this.position.y,6)
+				}
+				layer.fill(250,this.fade)
+				layer.ellipse(0,0,6)
+				regStar(layer,0,0,3,1.5,1.5,6,6,this.direction+this.position.x)
+				layer.fill(250-this.crit*250,125+this.crit*125,150+this.crit*100,this.fade)
+				layer.ellipse(0,0,3)
+				if(!this.active&&this.fade<1){
+					layer.fill(240-this.crit*200,40,120+this.crit*200,this.fade)
+					layer.ellipse(0,0,216-this.fade*216)
+					layer.fill(240-this.crit*200,100,180+this.crit*200,this.fade)
+					layer.ellipse(0,0,144-this.fade*144)
+					layer.fill(240-this.crit*200,160,240+this.crit*200,this.fade)
+					layer.ellipse(0,0,72-this.fade*72)
 				}
 			break
 
@@ -10757,7 +10787,7 @@ class projectile{
 					}
 				}
 			break
-			case 494: case 498:
+			case 494: case 498: case 567:
 				//radius=100
 				//radius=135
 				radius=this.fail?60:120
@@ -11704,6 +11734,17 @@ class projectile{
 					}
 				}
 			break
+			case 568:
+				radius=120
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						entities.players[b].takeDamage(this.damage*(1-c/ver))
+						entities.players[b].generalizedTake(this)
+					}
+				}
+			break
 		}
 		for(let b=0,lb=entities.projectiles.length;b<lb;b++){
 			if(entities.projectiles[b].type==457&&dist(this.position.x,this.position.y,entities.projectiles[b].position.x,entities.projectiles[b].position.y)<radius+entities.projectiles[b].width*0.35+entities.projectiles[b].height*0.35&&this.onTeam(entities.projectiles[b])&&entities.projectiles[b].active){
@@ -11846,7 +11887,7 @@ class projectile{
 			this.fade=smoothAnim(this.fade,this.active,0,1,3)
 		}else if(this.type==446||this.type==477||this.type==478||this.type==551||this.type==552||this.type==553||this.type==554||this.type==555||this.type==556){
 			this.fade-=0.25
-		}else if(this.type==494||this.type==498||this.type==510){
+		}else if(this.type==494||this.type==498||this.type==510||this.type==567){
 			this.fade=smoothAnim(this.fade,this.active,0,1,30)
 		}else{
 			this.fade=smoothAnim(this.fade,this.active,0,1,5)
@@ -11908,7 +11949,7 @@ class projectile{
 			case 464: case 468: case 472: case 473: case 474: case 475: case 484: case 485: case 490: case 493:
 			case 495: case 496: case 499: case 500: case 501: case 508: case 509: case 512: case 514: case 515:
 			case 518: case 519: case 520: case 521: case 525: case 526: case 527: case 536: case 538: case 542:
-			case 549: case 558: case 559: case 560: case 561: case 562: case 563:
+			case 549: case 558: case 559: case 560: case 561: case 562: case 563: case 568:
 				delete this.past[0]
 				this.past.splice(0,1)
 				this.past.push([this.position.x,this.position.y])
@@ -12957,7 +12998,7 @@ class projectile{
 				case 113: case 114: case 115: case 116: case 146: case 156: case 181: case 201: case 205: case 206:
 				case 209: case 216: case 220: case 221: case 243: case 250: case 263: case 284: case 286: case 304:
 				case 314: case 323: case 329: case 349: case 360: case 368: case 372: case 375: case 392: case 417:
-				case 435: case 438: case 448: case 509: case 514: case 519: case 538:
+				case 435: case 438: case 448: case 509: case 514: case 519: case 538: case 568:
 					//for several weeks this mechanic actually forced players to shoot stickies...
 					if(this.rules.stickybomb&&this.type!=360&&/*(this.stop||this.timer>=this.detTick)*/this.stop&&this.active){
 						for(let b=0,lb=entities.players.length;b<lb;b++){
@@ -13050,10 +13091,18 @@ class projectile{
 						this.type==206&&this.timer==20||
 						this.type==250&&this.timer==80||
 						this.type==375&&this.timer==150||
-						(this.type==438||this.type==519)&&this.timer==90
+						(this.type==438||this.type==519)&&this.timer==90/*||
+						this.type==568&&this.timer==45*/
+						//this.type==568&&this.timer==60
 					)&&this.active){
 						this.active=false
 						this.explode()
+					}else if(this.type==568&&this.stop){
+						this.det++
+						if(this.det>15&&this.active){
+							this.active=false
+							this.explode()
+						}
 					}
 					if(this.type==417&&this.detTimer>0&&a==0){
 						this.detTimer--
@@ -13858,7 +13907,7 @@ class projectile{
 											entities.projectiles[b].crit=0.6
 											entities.projectiles[b].damage*=1.6
 										}
-										if(entities.projectiles[b].type==498){
+										if(entities.projectiles[b].type==498||entities.projectiles[b].type==567){
 											entities.projectiles[b].fail=true
 											entities.projectiles[b].drop=true
 										}
@@ -14394,7 +14443,7 @@ class projectile{
 						//this.angularVelocity*=0.96
 					}
 				break
-				case 498: case 510:
+				case 498: case 510: case 567:
 					if(this.active){
 						for(let b=0,lb=entities.players.length;b<lb;b++){
 							if(
@@ -14436,7 +14485,7 @@ class projectile{
 							if(this.goal==-1){
 								this.goal=-1
 								for(let a=0,la=entities.players.length;a<la;a++){
-									if(!this.onTeam(entities.players[a])&&distPos(this,entities.players[a])<200&&entities.players[a].life>0){
+									if(!this.onTeam(entities.players[a])&&distPos(this,entities.players[a])<(this.type==567?400:200)&&entities.players[a].life>0){
 										this.goal=entities.players[a]
 									}
 								}
@@ -14446,7 +14495,7 @@ class projectile{
 									this.velocity.x+=speed
 								}
 							}else{
-								if(this.goal.life<=0||distPos(this,this.goal)>250){
+								if(this.goal.life<=0||distPos(this,this.goal)>(this.type==567?500:250)){
 									this.goal=-1
 								}else{
 									if(this.position.x>this.goal.position.x+25){
@@ -14455,17 +14504,28 @@ class projectile{
 									if(this.position.x<this.goal.position.x-25){
 										this.velocity.x+=speed
 									}
-									if(this.position.y>this.goal.position.y+25){
+									if(this.position.y>this.goal.position.y+25-(this.type==567&&this.ammo>0?200:0)){
 										this.velocity.y-=speed
 									}
-									if(this.position.y<this.goal.position.y-25){
+									if(this.position.y<this.goal.position.y-25-(this.type==567&&this.ammo>0?200:0)){
 										this.velocity.y+=speed
+									}
+									if(this.type==567){
+										if(this.reload>0){
+											this.reload--
+										}else if(abs(this.position.x-this.goal.position.x)<60&&this.ammo>0){
+											this.reload=5
+											this.ammo--
+											//this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage*1.5,300,this.crit,this.index))
+											this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage,300,this.crit,this.index))
+										}
 									}
 								}
 							}
 						}else{
 			                let core=(game.level==27||game.level==38||rules.teamMode)&&game.pvp?this.index:this.id-1
 							let inputSet=inputs.keys[game.gaming==1?1:game.gaming==2&&core==0?2:core]
+							let inputSetC=inputs.release[game.gaming==1?1:game.gaming==2&&core==0?2:core]
 							if(inputSet[0]){
 								this.velocity.x-=speed
 							}
@@ -14482,7 +14542,16 @@ class projectile{
 							}else{
 								this.pivot=true
 							}
-							
+							if(this.type==567){
+								if(this.reload>0){
+									this.reload--
+								}else if(inputSetC[0]&&this.ammo>0){
+									this.reload=5
+									this.ammo--
+									//this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage*1.5,300,this.crit,this.index))
+									this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage,300,this.crit,this.index))
+								}
+							}
 						}
 						//this.velocity.x*=0.95
 						this.velocity.x*=0.98
@@ -14660,7 +14729,7 @@ class projectile{
 							entities.players[d].life=max(entities.players[d].life-this.damage*0.25)
 						}
 					}
-				}else if(this.type==416||this.type==468||this.type==472||this.type==498||this.type==510||this.rules.stickybomb){
+				}else if(this.type==416||this.type==468||this.type==472||this.type==498||this.type==510||this.type==567||this.rules.stickybomb){
 					this.fail=true
 				}else if(this.type==541){
 					this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,481,this.direction,this.id,this.base.damage,600,this.crit,this.index))

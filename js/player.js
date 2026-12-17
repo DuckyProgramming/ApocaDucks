@@ -200,6 +200,10 @@ class player{
             this.critBuff=999999
             this.multLife(2)
         }*/
+        if(this.position.x!=this.position.x||this.position.y!=this.position.y){
+            //print(this.position,this.playerData.name,'Fail, player.js: 11306',this)
+            throw new Error('Invalid Spawn Location 2')
+        }
     }
     multLife(value){
         this.life*=value
@@ -1859,7 +1863,7 @@ class player{
                 if(entities.projectiles[a].classification.drone){
                     entities.projectiles[a].time=min(15,entities.projectiles[a].time)
                 }
-                if((entities.projectiles[a].rules.stickybomb||entities.projectiles[a].type==438||entities.projectiles[a].type==498||entities.projectiles[a].type==510)&&entities.projectiles[a].active){
+                if((entities.projectiles[a].rules.stickybomb||entities.projectiles[a].type==438||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].active){
                     entities.projectiles[a].active=false
                     entities.projectiles[a].fail=true
                 }
@@ -9395,6 +9399,12 @@ class player{
                         case 1282:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],566,faced,this.id,weaponData.damage*damageBuff,max(0.5,abs(this.velocity.x))+(lsin(this.direction.main)<0?-0.5:0.5),crit,this.index))
                         break
+                        case 1283:
+                            entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],567,faced,this.id,weaponData.damage*damageBuff,360,crit,this.index))
+                            this.disable=true
+                            entities.projectiles[entities.projectiles.length-1].velocity.x+=this.velocity.x*0.25
+                            entities.projectiles[entities.projectiles.length-1].velocity.y+=this.velocity.y*0.25
+                        break
 
                         //mark
                     }
@@ -10233,7 +10243,7 @@ class player{
                     }else if(this.playerData.name=='PlayerInsurgentW'/*&&this.effectiveId()<=game.gaming*/){
                         this.disable=false
                         if(this.assort.drone!=-1&&!this.assort.drone.remove){
-                            if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510)&&this.assort.drone.index==this.index){
+                            if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567)&&this.assort.drone.index==this.index){
                                 this.disable=true
                             }else{
                                 this.assort.drone=1
@@ -10241,7 +10251,7 @@ class player{
                         }
                         if(!this.disable){
                             for(let a=0,la=entities.projectiles.length;a<la;a++){
-                                if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510)&&entities.projectiles[a].index==this.index){
+                                if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].index==this.index){
                                     if(this.life<=0){
                                         entities.projectiles[a].active=false
                                     }
@@ -10698,7 +10708,7 @@ class player{
                 }else if(this.playerData.name=='PlayerInsurgentW'&&this.effectiveId()<=game.gaming){
                     this.disable=false
                     if(this.assort.drone!=-1&&!this.assort.drone.remove){
-                        if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510)&&this.assort.drone.index==this.index){
+                        if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567)&&this.assort.drone.index==this.index){
                             this.disable=true
                         }else{
                             this.assort.drone=1
@@ -10706,7 +10716,7 @@ class player{
                     }
                     if(!this.disable){
                         for(let a=0,la=entities.projectiles.length;a<la;a++){
-                            if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510)&&entities.projectiles[a].index==this.index){
+                            if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].index==this.index){
                                 if(this.life<=0){
                                     entities.projectiles[a].active=false
                                 }
@@ -11458,6 +11468,9 @@ class player{
                             entities.players[entities.players.length-1].direction.goal=this.direction.goal
                             entities.players[entities.players.length-1].weapon.cooldown+=30
                             entities.players[entities.players.length-1].stuckTime=5
+                            //entities.players[entities.players.length-1].critBuff=this.critBuff
+                            //entities.players[entities.players.length-1].defendBuff=this.defendBuff
+                            //entities.players[entities.players.length-1].speedBuff=this.speedBuff
                         break
                         case 1170:
                             //entities.projectiles.push(new projectile(this.layer,this.position.x,this.position.y,495,random(90,270),this.id,480,60,crit,this.index))

@@ -10,6 +10,7 @@
 1280 - nightwatch, 820
 1281 - rejuvenator c, 887
 1282 - chainsaw w, 1140
+1283 - bomber drone, 1208
 
 558 - medic musket / medic q, 367
 559 - buff medic c, 345
@@ -20,6 +21,8 @@
 564 - nightwatch beam, 365
 565 - rejuvenator c, 378
 566 - chainsaw w, 25
+567 - bomber drone, 498
+568 - mini timebomb, 250
 
 
 

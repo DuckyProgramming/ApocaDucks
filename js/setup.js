@@ -7,7 +7,7 @@ function setup(){
     setupRules()
 
     let comm=-1
-    //56
+    //57
     if(comm>=0){
         duel={trigger:true,numKey:[0,0],sets:[[0,0],[0,0]],experiment:[-1,[0,-1]]}
 
@@ -470,6 +470,14 @@ function setup(){
                 duel.sets=[[0,0],[1,1]]
                 game.players=2
                 game.gaming=2
+                game.level=117
+            break
+            case 57:
+                //drone test
+                duel.numKey=[9,9]
+                duel.sets=[[0,7,0],[0,7,0]]
+                game.players=2
+                game.gaming=1
                 game.level=117
             break
             //mark test

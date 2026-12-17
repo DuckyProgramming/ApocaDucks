@@ -14034,7 +14034,7 @@ class wall{
                                             entities.projectiles.push(new projectile(c.layer,c.position.x,c.position.y,315,c.direction,c.id,c.damage,1800,c.crit,c.index,[c.projectileIndex]))
                                         }else if(c.type==514&&!c.stop){
                                             entities.projectiles.push(new projectile(c.layer,c.position.x,c.position.y,515,c.direction,c.id,c.damage,1800,c.crit,c.index,[c.projectileIndex]))
-                                        }else if((c.type==221||c.type==304)&&!c.stop){
+                                        }else if((c.type==221||c.type==304||c.type==568)&&!c.stop){
                                             c.explode()
                                         }
                                         c.stop=true
@@ -14219,7 +14219,7 @@ class wall{
                                     c.bounceTimer=5
                                     c.velocity.x*=0.6
                                     c.velocity.y*=0.6
-                                }else if(c.type==510&&c.active){
+                                }else if((c.type==510||c.type==567)&&c.active){
                                     c.active=false
                                     c.velocity.x*=0.1
                                     c.velocity.y*=0.1

@@ -33,7 +33,7 @@ function setupRules(){
                 a==528||a==530||a==531||a==532||a==533||
                 a==534||a==535||a==536||a==537||a==538||
                 a==540||a==543||a==544||a==545||a==546||
-                a==547||a==548||a==565,
+                a==547||a==548||a==565||a==567||a==568,
             explodeHit:a==41||a==97||a==98||a==121||a==146||
                 a==353||a==412||a==482||a==508||a==521||a==526,
 			rocket:a==2||a==3||a==16||a==21||a==22||
@@ -50,7 +50,8 @@ function setupRules(){
                 a==516||a==521||a==523||a==524||a==528||
                 a==530||a==531||a==532||a==533||a==534||
                 a==535||a==537||a==540||a==543||a==544||
-                a==545||a==546||a==547||a==548||a==565,
+                a==545||a==546||a==547||a==548||a==565||
+                a==567,
             hitRocket:a==530||a==531||a==532||a==533||a==534||
                 a==535||a==536||a==543||a==544||a==545||a==546||
                 a==547||a==548,
@@ -100,7 +101,7 @@ function setupRules(){
                 a==527||a==528||a==530||a==531||a==532||
                 a==533||a==535||a==536||a==538||a==542||
                 a==543||a==544||a==545||a==546||a==547||
-                a==548,
+                a==548||a==567||a==568,
             bounce2:a==91||a==92||a==93||a==96||a==108||
                 a==204||a==208||a==237||a==238||a==239||
                 a==275||a==302,
@@ -128,7 +129,7 @@ function setupRules(){
 				a!=417&&a!=435&&a!=438&&a!=444&&a!=448&&
                 a!=457&&a!=470&&a!=490&&a!=495&&a!=496&&
                 a!=500&&a!=509&&a!=519&&a!=536&&a!=538&&
-                a!=550&&a!=564,
+                a!=550&&a!=564&&a!=568,
 			destroyAfter:a!=89&&a!=103&&a!=138&&a!=152&&a!=155&&
 				a!=193&&a!=194&&a!=195&&a!=215&&a!=270&&
 				a!=297&&a!=304&&a!=310&&a!=330&&a!=335&&
@@ -145,7 +146,7 @@ function setupRules(){
 				a==286||a==304||a==314||a==323||a==329||
 				a==349||a==360||a==368||a==372||a==375||
 				a==392||a==417||a==435||a==438||a==448||
-                a==509||a==514||a==519||a==538,
+                a==509||a==514||a==519||a==538||a==568,
 			stopper:a!=7&&a!=23&&a!=25&&a!=32&&a!=37&&
 				a!=40&&a!=46&&a!=79&&a!=84&&a!=89&&
 				a!=100&&a!=103&&a!=112&&a!=193&&a!=194&&
@@ -12276,7 +12277,8 @@ function setupLists(){
             [`PlayerInvisWatch`,`PlayerDeadRingerC`,`PlayerDecoyWatch`,`PlayerSurvivalWatch`],
         ],[
             [`PlayerAssaultRifleW`,`PlayerBayonetRifle`,`PlayerMediumUzi`,`PlayerMortarRifleC`],
-            [`PlayerPistolQ`,`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineW`,`PlayerDroneW`],
+            //[`PlayerPistolQ`,`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineW`,`PlayerDroneW`],
+            [`PlayerMolotov`,`PlayerSmokeBomb`,`PlayerCrowbar`,`PlayerDiscord`,`PlayerCaberW`,`PlayerAdrenalineW`,`PlayerDroneW`,`PlayerBomberDrone`],
             [`PlayerIEDQ`,`PlayerReinforcement`,`PlayerChlorineBomb`,`PlayerRazor`],
         ],/*[
             [`PlayerHeavyDirector`,`PlayerHeavySwarmer`,`PlayerHeavyMotorizer`,`PlayerDestroyerWC`,`PlayerSoftwareC`,`PlayerCrowdC`,`PlayerHeavyInterceptor`,`PlayerLightSkysweeper`,`PlayerDiscord`,`PlayerOrbital`],

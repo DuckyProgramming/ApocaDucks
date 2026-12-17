@@ -8631,6 +8631,9 @@ types={
     },{
       name:'PlayerChainsawW',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1282,
+    },{
+      name:'PlayerBomberDrone',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1283,
     },
 
     //mark c
@@ -22217,6 +22220,15 @@ types={
 			reload:1,
 			speed:0.75,
       uses:64,
+		},{
+			name:'Bomber Drone',
+			ammo:1,
+			damage:300,
+			cooldown:360,
+			stop:360,
+			reload:360,
+			speed:1.05,
+      uses:4.5,
 		},
 
     /*{
