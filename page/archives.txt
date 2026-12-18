@@ -27,7 +27,7 @@
 
 
 1262 - chiller c, 734
-1263 - sniper q, 801
+1263 - sniper q, 80
 1264 - push sniper c, 1263
 1265 - recoil sniper q, 969
 1266 - hunt sniper c, 987

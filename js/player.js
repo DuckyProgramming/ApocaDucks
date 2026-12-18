@@ -188,9 +188,15 @@ class player{
         if(game.brutal){
             this.variant=this.id==0?floor(random(0,16)):0
             if(this.variant==12){
-                this.multLife(6)
+                //this.multLife(6)
+                this.multLife(5)
             }else if(this.variant==14){
                 this.active=0
+            }
+        }else if(game.minibrutal){
+            this.variant=this.id==0?floor(random(0,10)):0
+            if(this.variant==9){
+                this.multLife(5)
             }
         }else if(game.diffComposite>1&&random(0,1)<(game.diffComposite/(game.diffComposite*0.5+0.5)-1)&&this.id==0&&!this.construct){
             this.multLife(2)
@@ -1303,7 +1309,7 @@ class player{
             if(this.skin.head.display){
                 if(game.brutal&&this.variant==11){
                     layer.fill(50,225,225,fade*this.skin.head.fade)
-                }else if(game.brutal&&this.variant==12){
+                }else if(game.brutal&&this.variant==12||game.minibrutal&&this.variant==9){
                     layer.fill(80,fade*this.skin.head.fade)
                 }else if(game.brutal&&this.variant==13){
                     layer.fill(225,50,50,fade*this.skin.head.fade)
@@ -1905,7 +1911,8 @@ class player{
         }
         let core=(game.level==27||game.level==38||rules.teamMode)&&game.pvp?this.index:this.id-1
         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
-        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+        //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
         switch(this.playerData.name){
             case 'PlayerConglomeration':
                 this.newSubWeaponA(2)
@@ -3318,7 +3325,8 @@ class player{
                 this.playerData.name=='PlayerPicker'||this.playerData.name=='PlayerTunneler'
                 ?2:
                 this.playerData.name=='PlayerSpyC2'&&(this.visible==0||this.visible>595)&&spec==0||
-                this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1006||this.subWeaponCType==1249)&&(this.visible==0||this.visible>595)&&spec==0
+                //this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1006||this.subWeaponCType==1249)&&(this.visible==0||this.visible>595)&&spec==0
+                this.playerData.name=='PlayerSpyW'&&(this.subWeaponCType==1006||this.subWeaponCType==1249)&&(this.visible==0&&this.assort.firingTime<=0&&this.assort.firing<=15||this.visible>595)&&spec==0
                 ?0.5:
                 this.playerData.name=='PlayerSpyC'||this.playerData.name=='PlayerSpyC2'||this.playerData.name=='PlayerSpyC3'||this.playerData.name=='PlayerSpyC4'||this.playerData.name=='PlayerSpyC5'||
                 this.playerData.name=='PlayerSpyC7'||this.playerData.name=='PlayerSpyC8'||this.playerData.name=='PlayerSpyC9'||this.playerData.name=='PlayerSpyC10'||this.playerData.name=='PlayerSpyC11'||
@@ -3337,14 +3345,16 @@ class player{
             if(this.playerData.name=='PlayerGlassCannon'&&this.weapon.cooldown<this.weaponData.cooldown){
                 this.weapon.cooldown=300
                 let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0),0,1)
-                let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                 for(let a=0,la=20;a<la;a++){
                     entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],2,a*18,this.id,this.weaponData.damage*this.playerData.damageBuff*2,300,crit,this.index))
                 }
             }else if(this.playerData.name=='PlayerPrism'&&this.weapon.cooldown<this.weaponData.cooldown){
                 this.weapon.cooldown=300
                 let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0),0,1)
-                let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                 for(let a=0,la=12;a<la;a++){
                     entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],119,360*a/la,this.id,this.weaponData.damage*this.playerData.damageBuff*1.5,300,crit,this.index))
                 }
@@ -3949,7 +3959,8 @@ class player{
                         weapon.cooldown*=(0.2+0.8*this.weapon.ammo/this.weaponData.ammo)
                     }
                     let crit=false
-                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                    //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                     let bypass=false
                     if(!types.weapon[weaponType].name.includes('Build')){
                         crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+(game.preCrit?0:this.critCheck()),0,1)
@@ -9776,8 +9787,10 @@ class player{
                         this.subPlayerAData.name=='PlayerSniperVulnerable'||this.subPlayerAData.name=='PlayerSemiAutoSniper'||this.subPlayerAData.name=='PlayerPierceSniperC'||this.subPlayerAData.name=='PlayerAZGunC'
                     )
                 ){
-                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
-                    let faced=lsin(this.direction.main)<0?-90:90
+                    //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
+                    //let faced=lsin(this.direction.main)<0?-90:90
+                    let faced=lsin(this.assort.facing)<0?-90:90
                     entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],550,faced,this.id,0,1,0,this.index))
                 }
                 /*this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
@@ -10840,7 +10853,8 @@ class player{
                     }
                     if(this.playerData.name=='PlayerUltraviolet'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
-                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                         let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=240
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],86,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*2.5,300,crit,this.index))
@@ -10852,7 +10866,8 @@ class player{
                     }
                     if(this.playerData.name=='PlayerRegional'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
-                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                         let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=60
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],68,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*4,300,crit,this.index))
@@ -10861,7 +10876,8 @@ class player{
                     }
                     if(this.playerData.name=='PlayerOw'&&this.assort.ultraviolet==0){
                         let crit=constrain(this.playerData.crit+(this.critBuff>0?1:0)+this.critCheck(),0,1)
-                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x+constrain(lsin(this.direction.main)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
+                        let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                         let faced=lsin(this.assort.facing)<0?-90:90
                         this.assort.ultraviolet=120
                         entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],241,faced,this.id,this.weaponData.damage*this.playerData.damageBuff*5,300,crit,this.index))
@@ -11057,7 +11073,8 @@ class player{
             let rate=
                 this.life<=0?0:
                 (this.hasteBuff>0?2:1)*
-                (game.brutal&&this.variant==11?3:1)*
+                //(game.brutal&&this.variant==11?3:1)*
+                (game.brutal&&this.variant==11?2:1)*
                 (this.confuseTime>0||this.dizzyTime>0?1/3:1)*
                 (this.fort?(rules.dm||game.pvp&&!game.pvpPoint&&!this.auto?0:game.level==49&&game.pvp?0.5:rules.key.fortReload):1)*
                 (!game.peakWeapon&&this.fort?0.5:1)*

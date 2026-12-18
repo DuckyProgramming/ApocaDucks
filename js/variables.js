@@ -5,7 +5,7 @@ game={
   ammoMult:2,gravity:1.5,collect:480,
   emergencyKey:false,newStats:true,spawnIndex:0,spawner:[],
   classicRespawn:true,invis:false,pvp:false,royale:false,randomSpawn:false,past:false,assault:false,body:false,attacker:false,bust:true,
-  classicWeapon:false,peakWeapon:false,selector:false,classWeapon:true,brutal:false,flash:false,mainline:false,perpetual:false,delete:false,nuke:false,
+  classicWeapon:false,peakWeapon:false,selector:false,classWeapon:true,brutal:false,minibrutal:false,flash:false,mainline:false,perpetual:false,delete:false,nuke:false,
   usurp:false,usurpIndex:-1,randomizer:false,pool:true,pane:true,
   noPlayer:false,noEnemy:false,noVisuals:false,preCrit:false,hitscan:false,
   margin:false,bound:false,raid:0,newWave:false,
@@ -10158,6 +10158,9 @@ types={
       damageBuff:1,reloadBuff:2,crit:0,weapon:65,
     },{
       name:'BigBarrageCritRocketLauncher',sizeBuff:2,lifeBuff:5,speedBuff:0.3,
+      damageBuff:1,reloadBuff:2,crit:1,weapon:1183,
+    },{
+      name:'BigFastBarrageCritRocketLauncher',sizeBuff:2,lifeBuff:5,speedBuff:0.6,
       damageBuff:1,reloadBuff:2,crit:1,weapon:1183,
     },{
       name:'FastLongFlamethrower',sizeBuff:1,lifeBuff:1,speedBuff:1.2,
@@ -21682,9 +21685,11 @@ types={
 			name:'Caber W',
 			ammo:1,
 			damage:375,
-			cooldown:210,
+			/*cooldown:210,
 			stop:210,
-			reload:210,
+			reload:210,*/
+      cooldown:240,
+			stop:240,
 			speed:1.05,
       uses:2,
 		},{
