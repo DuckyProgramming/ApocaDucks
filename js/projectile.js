@@ -113,7 +113,7 @@ class projectile{
 			case 437: case 438: case 447: case 448: case 450: case 457: case 458: case 462: case 463: case 464:
 			case 474: case 475: case 484: case 490: case 493: case 495: case 496: case 499: case 500: case 501:
 			case 508: case 509: case 512: case 514: case 515: case 518: case 519: case 520: case 525: case 526:
-			case 527: case 536: case 538: case 568:
+			case 527: case 536: case 538: case 568: case 569:
 				this.classification.partisan=true
 				size=this.type==97||this.type==134||this.type==138||this.type==162||this.type==163||this.type==164||this.type==165||this.type==233||this.type==243||this.type==252||
 					this.type==259||this.type==268||this.type==283||this.type==301||this.type==303||this.type==437||this.type==499?16:
@@ -131,7 +131,7 @@ class projectile{
 					this.type==210?0:
 					this.type==209?random(8,10):
 					this.type==447?6.6:
-					this.type==474||this.type==475||this.type==484||this.type==512||this.type==518?15:
+					this.type==474||this.type==475||this.type==484||this.type==512||this.type==518||this.type==569?15:
 					this.type==120||this.type==177||this.type==178||this.type==179||this.type==182|this.type==183|this.type==227||this.type==271||this.type==318?1:
 					this.type==490||this.type==495||this.type==496||this.type==500||this.type==536?random(2,6):
 					//this.type==499?random(4,6):
@@ -159,7 +159,7 @@ class projectile{
 				]
 				this.velocity={x:this.speed*lsin(this.direction),y:this.speed*lcos(this.direction)-
 					(
-						this.type==474||this.type==475||this.type==484||this.type==512||this.type==518||this.type==538?3:
+						this.type==474||this.type==475||this.type==484||this.type==512||this.type==518||this.type==538||this.type==569?3:
 						this.type==68||this.type==132||this.type==134||this.type==135||this.type==136||this.type==169||this.type==170||this.type==206||this.type==210||this.type==233||
 						this.type==240||this.type==283||this.type==301||this.type==311||this.type==312||this.type==376||this.type==437||this.type==463||this.type==464||this.type==490||
 						this.type==495||this.type==496||this.type==499||this.type==500||this.type==520||this.type==536?0:
@@ -8473,7 +8473,7 @@ class projectile{
 					layer.ellipse(0,0,120-this.fade*120)
 				}
 			break
-			case 512:
+			case 512: case 569:
 				layer.rotate(-this.direction)
 				layer.fill(240-this.crit*200,240,40+this.crit*200,this.fade)
 				layer.ellipse(this.past[0][0]-this.position.x,this.past[0][1]-this.position.y,2)
@@ -11488,7 +11488,8 @@ class projectile{
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11523,7 +11524,8 @@ class projectile{
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11561,7 +11563,8 @@ class projectile{
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11601,7 +11604,8 @@ class projectile{
 						}
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11645,7 +11649,8 @@ class projectile{
 						}
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11681,7 +11686,8 @@ class projectile{
 						entities.players[b].generalizedTake(this)
 						let jump=entities.players[b].jump.time==0||entities.players[b].assort.stickyJump||entities.players[b].checkJump()
 						let launch=min(1,2-2*c/ver)*(jump?(entities.players[b].index==this.index?3:2):1)*falloff
-						let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						//let dir=this.timer<=1?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
+						let dir=this.timer<=0?atan2(entities.players[b].position.x-this.position.x-this.base.velocity.x,this.position.y+this.base.velocity.y-entities.players[b].position.y+5):
 							atan2(entities.players[b].position.x-this.position.x,this.position.y-entities.players[b].position.y+5)
 						entities.players[b].knockbackSet(15*launch,dir,1,1)
 						entities.players[b].knockbackSetForce(1.5*launch,dir,1,1)
@@ -11742,6 +11748,24 @@ class projectile{
 					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
 						entities.players[b].takeDamage(this.damage*(1-c/ver))
 						entities.players[b].generalizedTake(this)
+					}
+				}
+			break
+			case 569:
+				radius=120
+				for(let b=0,lb=entities.players.length;b<lb;b++){
+					let c=this.distExplosion(entities.players[b],0)
+					let ver=this.validExplodeRadius(c,radius,entities.players[b])
+					if(entities.players[b].explodable()&&c<ver&&this.validExplodeTarget(entities.players[b])){
+						let sdc=entities.players[b].selfDamageCheck(this.index,this.crit)
+						entities.players[b].takeDamage(this.damage*(entities.players[b].fort?2:1)*(1-c/ver)*sdc)
+						entities.players[b].generalizedTake(this)
+						if(!entities.players[b].immune()){
+							entities.players[b].vulnerableTime=min(entities.players[b].vulnerableTime+360*(1-c*0.8/radius)*sdc,720)
+							entities.players[b].DOT.damage+=this.damage/240*(1-c*0.8/radius)
+							entities.players[b].DOT.active=min(entities.players[b].DOT.active+360*(1-c*0.8/radius)*sdc,720)
+							entities.players[b].DOT.inflictor=this
+						}
 					}
 				}
 			break
@@ -11949,7 +11973,7 @@ class projectile{
 			case 464: case 468: case 472: case 473: case 474: case 475: case 484: case 485: case 490: case 493:
 			case 495: case 496: case 499: case 500: case 501: case 508: case 509: case 512: case 514: case 515:
 			case 518: case 519: case 520: case 521: case 525: case 526: case 527: case 536: case 538: case 542:
-			case 549: case 558: case 559: case 560: case 561: case 562: case 563: case 568:
+			case 549: case 558: case 559: case 560: case 561: case 562: case 563: case 568: case 569:
 				delete this.past[0]
 				this.past.splice(0,1)
 				this.past.push([this.position.x,this.position.y])
@@ -12006,7 +12030,7 @@ class projectile{
 				case 457: case 458: case 462: case 463: case 464: case 468: case 472: case 473: case 474: case 475: case 484:
 				case 485: case 490: case 493: case 495: case 496: case 499: case 500: case 501: case 508: case 512: case 518:
 				case 520: case 521: case 525: case 526: case 527: case 536: case 542: case 549: case 558: case 559: case 560:
-				case 561: case 562: case 563:
+				case 561: case 562: case 563: case 569:
 					if(this.type==240&&this.timer%20==0&&a==0&&this.active){
 						this.velocity.y*=-1
 					}
@@ -15322,7 +15346,7 @@ class projectile{
 						target.takeDamage(this.damage)
 					}else if(this.type==48){
 						this.speed=0
-					}else if(this.type==344||this.type==493||this.type==518){
+					}else if(this.type==344||this.type==493||this.type==518||this.type==569){
 						target.takeDamage(this.damage*0.5)
 					//}else if(this.type==474||this.type==493){
 					}else if(this.type==474){

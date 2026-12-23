@@ -151,7 +151,7 @@ class player{
             firing:0,firingTick:0,firingTime:0,detonate:0,glove:0,gas:0,ultraviolet:0,elevate:0,missile:false,remote:false,
             intel:false,swivel:floor(random(0,100)),threshold:360,storeSubWeapon:[],coreTick:0,tired:0,tiredTick:0,vault:false,ramp:0,autoTarget:[],
             ender:50,pivot:0,penalty:0,build:-1,building:0,radial:lsin(this.direction.main)<0?180:0,spectate:-1,vaultTimer:0,brutal:false,drone:-1,
-            stickyJump:false,buildMash:0,juggled:false,banner:0,bannerActive:[0,0],facing:this.direction.main,time:0,storeWeapon:0,
+            stickyJump:false,buildMash:0,juggled:false,banner:0,bannerActive:[0,0],facing:this.direction.main,time:0,storeWeapon:0,flinch:0,
         }
         this.sidekicks=[]
         this.bump=[false,false]
@@ -2883,6 +2883,10 @@ class player{
             this.subWeaponA.cooldown=max(this.subWeaponA.cooldown,10)
         }*/
         this.subWeaponA.cooldown=max(this.subWeaponA.cooldown,min(holdC,10))
+        //this.assort.flinch=15
+        if(this.playerData.name=='PlayerSniperW'&&this.subWeaponAType!=728&&this.subWeaponBType!=728){
+            this.assort.flinch=6
+        }
     }
     resetValues(){
         this.position.y+=this.height/2
@@ -3305,6 +3309,9 @@ class player{
                     this.defendBuff=max(this.defendBuff,60)
                     this.speedBuff=max(this.speedBuff,60)
                 }
+            }
+            if(this.playerData.name==`PlayerSniperW`&&this.weaponRules.flinch){
+                this.assort.flinch=3
             }
             let charMult=
                 (this.playerData.name=='PlayerDisappointment'||this.playerData.name=='SidekickDisappointmentGuard'||this.playerData.name=='PlayerTank')&&spec==0
@@ -3923,6 +3930,9 @@ class player{
                         if(weapon.uses<=1){
                             this.subWeaponA.uses=0
                         }
+                    }else if(this.playerData.name==`PlayerSniperW`&&this.weaponRules.flinch){
+                        //faced+=this.assort.flinch*0.2*lsin(this.time*20)
+                        faced*=1-this.assort.flinch*0.02
                     }
                     weapon.cooldown=weaponData.cooldown
                     weapon.reload=weaponData.stop
@@ -9416,6 +9426,24 @@ class player{
                             entities.projectiles[entities.projectiles.length-1].velocity.x+=this.velocity.x*0.25
                             entities.projectiles[entities.projectiles.length-1].velocity.y+=this.velocity.y*0.25
                         break
+                        case 1284:
+                            if(weapon.ammo%2==0){
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],425,faced,this.id,weaponData.damage*damageBuff,180,crit,this.index))
+                                entities.projectiles[entities.projectiles.length-1].velocity.x*=1.6
+                                entities.projectiles[entities.projectiles.length-1].velocity.y*=0.8
+                            }else{
+                                entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],569,faced+random(-3,3),this.id,weaponData.damage*damageBuff*0.5,7200,crit,this.index))
+                            }
+                            if(this.velocity.x/4.5-pivKey[1]>entities.projectiles[entities.projectiles.length-1].velocity.x&&entities.projectiles[entities.projectiles.length-1].velocity.x>0){
+                                entities.projectiles[entities.projectiles.length-1].velocity.x=this.velocity.x/4.5-pivKey[1]
+                            }else if(this.velocity.x/4.5+pivKey[1]<entities.projectiles[entities.projectiles.length-1].velocity.x&&entities.projectiles[entities.projectiles.length-1].velocity.x<0){
+                                entities.projectiles[entities.projectiles.length-1].velocity.x=this.velocity.x/4.5+pivKey[1]
+                            }
+                            if(this.assort.stickyJump){
+                                entities.projectiles[entities.projectiles.length-1].velocity.y*=0.5
+                                entities.projectiles[entities.projectiles.length-1].detTick-=5
+                            }
+                        break
 
                         //mark
                     }
@@ -9680,6 +9708,11 @@ class player{
             dronerLine:this.weaponType==707||this.weaponType==708||this.weaponType==720||this.weaponType==745||this.weaponType==771||
                 this.weaponType==792||this.weaponType==954||this.weaponType==964||this.weaponType==1004,
             closeSniper:this.subWeaponAType==1157,
+            flinch:this.subPlayerAData!=undefined&&(
+                    this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
+                    this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'||this.subPlayerAData.name=='PlayerClassicSniperC'||this.subPlayerAData.name=='PlayerSniperQ'||this.subPlayerAData.name=='PlayerPushSniperC'||this.subPlayerAData.name=='PlayerRecoilSniperQ'||this.subPlayerAData.name=='PlayerHuntSniperC'||
+                    this.subPlayerAData.name=='PlayerSniperVulnerable'||this.subPlayerAData.name=='PlayerSemiAutoSniper'||this.subPlayerAData.name=='PlayerPierceSniperC'||this.subPlayerAData.name=='PlayerAZGunC'
+                ),
         }
     }
     explodable(){
@@ -9780,17 +9813,13 @@ class player{
                 }
             break
             case 1002:
-                if(
-                    this.life>0&&(
-                        this.subPlayerAData.name=='PlayerSniper'||this.subPlayerAData.name=='PlayerHeavySniper'||this.subPlayerAData.name=='PlayerBow'||this.subPlayerAData.name=='PlayerScope'||this.subPlayerAData.name=='PlayerBorer'||this.subPlayerAData.name=='PlayerClassicSniper'||this.subPlayerAData.name=='PlayerScatterSniper'||this.subPlayerAData.name=='PlayerRecoilSniper'||this.subPlayerAData.name=='PlayerLightCarpenter'||this.subPlayerAData.name=='PlayerMedicSniper'||this.subPlayerAData.name=='PlayerScatterSniperC'||
-                        this.subPlayerAData.name=='PlayerPinSniper'||this.subPlayerAData.name=='PlayerPierceSniper'||this.subPlayerAData.name=='PlayerGlint'||this.subPlayerAData.name=='PlayerHuntSniper'||this.subPlayerAData.name=='PlayerPushSniper'||this.subPlayerAData.name=='PlayerBowC'||this.subPlayerAData.name=='PlayerClassicSniperC'||this.subPlayerAData.name=='PlayerSniperQ'||this.subPlayerAData.name=='PlayerPushSniperC'||this.subPlayerAData.name=='PlayerRecoilSniperQ'||this.subPlayerAData.name=='PlayerHuntSniperC'||
-                        this.subPlayerAData.name=='PlayerSniperVulnerable'||this.subPlayerAData.name=='PlayerSemiAutoSniper'||this.subPlayerAData.name=='PlayerPierceSniperC'||this.subPlayerAData.name=='PlayerAZGunC'
-                    )
-                ){
+                if(this.life>0&&this.weaponRules.flinch){
                     //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
-                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
+                    //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
+                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.assort.facing)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                     //let faced=lsin(this.direction.main)<0?-90:90
-                    let faced=lsin(this.assort.facing)<0?-90:90
+                    //let faced=(lsin(this.assort.facing)<0?-90:90)+this.assort.flinch*0.2*lsin(this.time*20)
+                    let faced=(lsin(this.assort.facing)<0?-90:90)*(1-this.assort.flinch*0.02)
                     entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],550,faced,this.id,0,1,0,this.index))
                 }
                 /*this.infoAnim.bar=[lsin(this.direction.main)<0?1:0,lsin(this.direction.main)>=0?1:0]
@@ -10144,7 +10173,8 @@ class player{
             if(
                 this.manage[1]==1&&this.life>0&&this.weapon.cooldown<=0&&this.weapon.ammo>0&&this.life>0&&!this.weapon.reloading&&
                 !(this.fort&&this.id==0&&game.level==22)&&
-                !(this.fort&&(game.level==29||rules.dm))
+                !(this.fort&&(game.level==29||rules.dm))&&
+                this.assort.flinch<=0
             ){
                 this.attack(0)
             }
@@ -10584,7 +10614,7 @@ class player{
                             )&&this.subWeaponA.uses>0&&this.assort.firing<22){
                                 this.subWeaponA.cooldown=0
                             }
-                            if(this.subWeaponA.cooldown<=0&&this.subWeaponA.ammo>0&&this.subWeaponAType>=0&&!this.subWeaponA.reloading){
+                            if(this.subWeaponA.cooldown<=0&&this.subWeaponA.ammo>0&&this.subWeaponAType>=0&&!this.subWeaponA.reloading&&this.assort.flinch<=0){
                                 if(this.rules.classW&&(this.subWeaponAType==728||this.subWeaponAType==1220||this.subWeaponAType==1228)){
                                     if(this.subWeaponB.cooldown<=0&&this.subWeaponB.ammo>0&&this.subWeaponBType>=0){
                                         this.attack(2)
@@ -10837,7 +10867,7 @@ class player{
                         this.newSubWeaponA(2)
                         this.subWeaponA.cooldown=hold
                     }
-                    if(this.rules.class){
+                    if(this.rules.class&&this.life>0){
                         if(this.weapon.uses>0&&this.playerData.name=='PlayerEngineerW'&&this.assort.buildMash>0&&this.subWeaponC.ammo>0&&this.stats.lifeTime>15){
                             this.assort.buildMash=0
                             this.attack(3)
@@ -14938,6 +14968,9 @@ class player{
         }
         if(this.assort.metal>0){
             this.assort.metal-=0.5
+        }
+        if(this.assort.flinch>0){
+            this.assort.flinch-=0.5
         }
         this.assort.firingTick=smoothAnim(this.assort.firingTick,this.assort.firing>0,0,1,45)
         this.infoAnim.wet=smoothAnim(this.infoAnim.wet,this.wet>0,0,5,60)

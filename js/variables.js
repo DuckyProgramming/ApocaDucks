@@ -8634,6 +8634,9 @@ types={
     },{
       name:'PlayerBomberDrone',sizeBuff:1,lifeBuff:4,speedBuff:1,
       damageBuff:1,reloadBuff:1,crit:0,weapon:1283,
+    },{
+      name:'PlayerDaydrinkerWQ',sizeBuff:1,lifeBuff:4,speedBuff:1,
+      damageBuff:1,reloadBuff:1,crit:0,weapon:1284,
     },
 
     //mark c
@@ -22234,6 +22237,15 @@ types={
 			reload:360,
 			speed:1.05,
       uses:4.5,
+		},{
+			name:'Daydrinker WQ',
+			ammo:2,
+			damage:240,
+			cooldown:30,
+			stop:90,
+			reload:30,
+			speed:1.05,
+      uses:16,
 		},
 
     /*{

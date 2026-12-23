@@ -11,6 +11,7 @@
 1281 - rejuvenator c, 887
 1282 - chainsaw w, 1140
 1283 - bomber drone, 1208
+1284 - daydrinker wq, 1197
 
 558 - medic musket / medic q, 367
 559 - buff medic c, 345
@@ -23,6 +24,7 @@
 566 - chainsaw w, 25
 567 - bomber drone, 498
 568 - mini timebomb, 250
+569 - daydrinker wq, 512
 
 
 

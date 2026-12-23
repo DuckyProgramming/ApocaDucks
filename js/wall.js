@@ -14075,7 +14075,7 @@ class wall{
                                     c.active=false
                                     c.velocity.x=0
                                     c.velocity.y=0
-                                }else if((c.type==353||c.type==447||c.type==475||c.type==484||c.type==512||c.type==518)&&c.active){
+                                }else if((c.type==353||c.type==447||c.type==475||c.type==484||c.type==512||c.type==518||c.type==569)&&c.active){
                                     c.explode()
                                     c.active=false
                                     c.velocity.x=0
@@ -16527,8 +16527,10 @@ class wall{
                                         case 2:
                                             c.position.x=this.position.x+this.width/2+c.width/2+0.01
                                             c.previous.position.x=this.position.x+this.width/2+c.width/2+0.01
-                                            c.velocity.x=this.velocity.x
-                                            c.lastingForce[0]=0
+                                            //c.velocity.x=this.velocity.x
+                                            c.velocity.x=max(0,this.velocity.x+c.velocity.x)
+                                            c.lastingForce[0]=max(0,c.lastingForce[0])
+                                            //c.lastingForce[0]=0
                                             if(this.type==38&&game.level==47){
                                                 c.target.point=-1
                                             }
@@ -16544,8 +16546,10 @@ class wall{
                                         case 3:
                                             c.position.x=this.position.x-this.width/2-c.width/2-0.01
                                             c.previous.position.x=this.position.x-this.width/2-c.width/2-0.01
-                                            c.velocity.x=this.velocity.x
-                                            c.lastingForce[0]=0
+                                            //c.velocity.x=this.velocity.x
+                                            c.velocity.x=min(0,this.velocity.x+c.velocity.x)
+                                            c.lastingForce[0]=min(0,c.lastingForce[0])
+                                            //c.lastingForce[0]=0
                                             switch(this.type){
                                                 case 13: case 15: case 18:
                                                     if(this.reload<=0&&!c.auto&&c.id>0&&c.life>0&&c.attacking){
