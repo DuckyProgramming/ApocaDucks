@@ -12522,6 +12522,35 @@ function opd2(){
     entities.walls[1][82].weapon=findName('PlayerRazor',types.player)
     entities.walls[1][83].weapon=findName('PlayerChlorineBomb',types.player)
 }
+function opd3(){
+    entities.walls[1][24].weapon=findName('PlayerBlackBoxW',types.player)
+    entities.walls[1][25].weapon=findName('PlayerBlackBoxW',types.player)
+    entities.walls[1][45].weapon=findName('PlayerBlackBoxW',types.player)
+    entities.walls[1][46].weapon=findName('PlayerBanner',types.player)
+    entities.walls[1][66].weapon=findName('PlayerBanner',types.player)
+    entities.walls[1][67].weapon=findName('PlayerBanner',types.player)
+
+    entities.walls[1][26].weapon=findName('PlayerKeroseneC',types.player)
+    entities.walls[1][27].weapon=findName('PlayerKeroseneC',types.player)
+    entities.walls[1][47].weapon=findName('PlayerKeroseneC',types.player)
+    entities.walls[1][48].weapon=findName('PlayerFlareGun',types.player)
+    entities.walls[1][68].weapon=findName('PlayerFlareGun',types.player)
+    entities.walls[1][69].weapon=findName('PlayerFlareGun',types.player)
+
+    entities.walls[1][28].weapon=findName('PlayerDaydrinkerWQ',types.player)
+    entities.walls[1][29].weapon=findName('PlayerDaydrinkerWQ',types.player)
+    entities.walls[1][49].weapon=findName('PlayerDaydrinkerWQ',types.player)
+    entities.walls[1][50].weapon=findName('PlayerStickyJumperC',types.player)
+    entities.walls[1][70].weapon=findName('PlayerStickyJumperC',types.player)
+    entities.walls[1][71].weapon=findName('PlayerStickyJumperC',types.player)
+
+    entities.walls[1][38].weapon=findName('PlayerSwitcherC',types.player)
+    entities.walls[1][39].weapon=findName('PlayerSwitcherC',types.player)
+    entities.walls[1][59].weapon=findName('PlayerKnife',types.player)
+    entities.walls[1][60].weapon=findName('PlayerKnife',types.player)
+    entities.walls[1][80].weapon=findName('PlayerSurvivalWatch',types.player)
+    entities.walls[1][81].weapon=findName('PlayerSurvivalWatch',types.player)
+}
 function opt(){
     entities.walls[1][70].weapon=findName('PlayerStickyJumperC',types.player)
     entities.walls[1][49].weapon=findName('PlayerCaberC',types.player)

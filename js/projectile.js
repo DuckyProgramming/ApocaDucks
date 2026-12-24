@@ -1248,6 +1248,7 @@ class projectile{
 				if(this.type==567){
 					this.ammo=3
 					this.reload=0
+					this.dropTimer=0
 				}
 			break
 			case 505:
@@ -14505,6 +14506,9 @@ class projectile{
 						let speed=0.1
 						if(this.drop){
 							this.velocity.y+=0.25
+							if(this.type==567){
+								this.dropTimer++
+							}
 						}else if(this.id==0||((game.level==27||game.level==38||rules.teamMode)&&game.pvp?this.index+1:this.id)>game.gaming){
 							if(this.goal==-1){
 								this.goal=-1
@@ -14535,9 +14539,11 @@ class projectile{
 										this.velocity.y+=speed
 									}
 									if(this.type==567){
-										if(this.reload>0){
+										if(this.ammo<=0){
+											this.drop=true
+										}else if(this.reload>0){
 											this.reload--
-										}else if(abs(this.position.x-this.goal.position.x)<60&&this.ammo>0){
+										}else if(abs(this.position.x-this.goal.position.x)<60&&this.ammo>0&&this.timer>15){
 											this.reload=5
 											this.ammo--
 											//this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage*1.5,300,this.crit,this.index))
@@ -14567,9 +14573,11 @@ class projectile{
 								this.pivot=true
 							}
 							if(this.type==567){
-								if(this.reload>0){
+								if(this.ammo<=0){
+									this.drop=true
+								}else if(this.reload>0){
 									this.reload--
-								}else if(inputSetC[0]&&this.ammo>0){
+								}else if(inputSetC[0]&&this.ammo>0&&this.timer>15){
 									this.reload=5
 									this.ammo--
 									//this.addProjectile(new projectile(this.layer,this.position.x,this.position.y,568,0,this.id,this.base.damage*1.5,300,this.crit,this.index))

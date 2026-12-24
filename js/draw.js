@@ -1263,7 +1263,7 @@ function mainloop(){
                     }else if(entities.players[c].rules.classW&&entities.players[c].disable){
                         for(let a=0,la=entities.projectiles.length;a<la;a++){
                             //if((entities.projectiles[a].type==280||entities.projectiles[a].type==316||entities.projectiles[a].type==494||entities.projectiles[a].type==498)&&entities.projectiles[a].id==entities.players[c].id){
-                            if((entities.projectiles[a].type==316||entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].index==entities.players[c].index){
+                            if((entities.projectiles[a].type==316||entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567&&entities.projectiles[a].dropTimer<15)&&entities.projectiles[a].index==entities.players[c].index){
                                 center=entities.projectiles[a]
                                 a=la
                                 special=true

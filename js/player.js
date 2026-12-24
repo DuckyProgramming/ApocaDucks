@@ -9816,7 +9816,11 @@ class player{
                 if(this.life>0&&this.weaponRules.flinch){
                     //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.direction.main)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.direction.main)<0?1:0].points.final.end.y*this.size]
                     //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x+constrain(lsin(this.assort.facing)*3,-1,1)*10,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
-                    let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.assort.facing)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
+                    //let spawn=[this.position.x+this.offset.position.x+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.x*this.size+constrain(lsin(this.assort.facing)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
+                    let spawn=[this.position.x+this.offset.position.x+(lsin(this.assort.facing)<0?
+                        min(this.skin.arms[1].points.final.end.x,-2)*this.size:
+                        max(this.skin.arms[0].points.final.end.x,2)*this.size
+                    )+constrain(lsin(this.assort.facing)*3,-1,1)*4,this.position.y+this.offset.position.y+this.skin.arms[lsin(this.assort.facing)<0?1:0].points.final.end.y*this.size]
                     //let faced=lsin(this.direction.main)<0?-90:90
                     //let faced=(lsin(this.assort.facing)<0?-90:90)+this.assort.flinch*0.2*lsin(this.time*20)
                     let faced=(lsin(this.assort.facing)<0?-90:90)*(1-this.assort.flinch*0.02)
@@ -10286,7 +10290,7 @@ class player{
                     }else if(this.playerData.name=='PlayerInsurgentW'/*&&this.effectiveId()<=game.gaming*/){
                         this.disable=false
                         if(this.assort.drone!=-1&&!this.assort.drone.remove){
-                            if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567)&&this.assort.drone.index==this.index){
+                            if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567&&this.assort.drone.dropTimer<15)&&this.assort.drone.index==this.index){
                                 this.disable=true
                             }else{
                                 this.assort.drone=1
@@ -10294,7 +10298,7 @@ class player{
                         }
                         if(!this.disable){
                             for(let a=0,la=entities.projectiles.length;a<la;a++){
-                                if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].index==this.index){
+                                if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567&&entities.projectiles[a].dropTimer<15)&&entities.projectiles[a].index==this.index){
                                     if(this.life<=0){
                                         entities.projectiles[a].active=false
                                     }
@@ -10751,7 +10755,7 @@ class player{
                 }else if(this.playerData.name=='PlayerInsurgentW'&&this.effectiveId()<=game.gaming){
                     this.disable=false
                     if(this.assort.drone!=-1&&!this.assort.drone.remove){
-                        if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567)&&this.assort.drone.index==this.index){
+                        if((this.assort.drone.type==494||this.assort.drone.type==498||this.assort.drone.type==510||this.assort.drone.type==567&&this.assort.drone.dropTimer<15)&&this.assort.drone.index==this.index){
                             this.disable=true
                         }else{
                             this.assort.drone=1
@@ -10759,7 +10763,7 @@ class player{
                     }
                     if(!this.disable){
                         for(let a=0,la=entities.projectiles.length;a<la;a++){
-                            if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567)&&entities.projectiles[a].index==this.index){
+                            if((entities.projectiles[a].type==494||entities.projectiles[a].type==498||entities.projectiles[a].type==510||entities.projectiles[a].type==567&&entities.projectiles[a].dropTimer<15)&&entities.projectiles[a].index==this.index){
                                 if(this.life<=0){
                                     entities.projectiles[a].active=false
                                 }
@@ -10989,7 +10993,7 @@ class player{
                                 }else if(this.velocity.x>1){
                                     this.newWeaponSet(this.subPlayerBType)
                                 }
-                            }else if(this.playerData.name=='PlayerSwapper'||this.rules.class){
+                            }else if(this.playerData.name=='PlayerSwapper'||this.rules.class&&this.assort.flinch<=0){
                                 if(
                                     (this.rules.scoutLine&&(this.subPlayerAData.name==`PlayerPistolW`||this.subPlayerAData.name==`PlayerPushPistolW`||this.subPlayerAData.name==`PlayerWingPistol`||this.subPlayerAData.name==`PlayerSnapPistolW`)/*this.subWeaponAType!=879*/||
                                     this.playerData.name=='PlayerEngineerC7'||
