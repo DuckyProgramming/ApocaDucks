@@ -333,7 +333,7 @@ function setup(){
             case 39:
                 //testing adrenaline
                 duel.numKey=[0,9]
-                duel.sets=[[0,0],[0,6,0]]
+                duel.sets=[[0,0],[0,5,0]]
                 game.players=2
                 game.gaming=2
                 game.level=117

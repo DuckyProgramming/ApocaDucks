@@ -113,6 +113,7 @@ class player{
         this.stunTime=0
         this.noGravTime=0
         this.stuckTime=0
+        this.delayTime=0
         this.vulnerableTime=0
         this.confuseTime=0
         this.bounceTime=0
@@ -3071,6 +3072,7 @@ class player{
         this.stunTime=0
         this.noGravTime=0
         this.stuckTime=0
+        this.delayTime=0
         this.vulnerableTime=0
         this.confuseTime=0
         this.dizzyTime=0
@@ -3906,6 +3908,7 @@ class player{
                 }
                 this.assort.firing=30
                 if(
+                    this.delayTime<=0&&
                     !(
                         (this.rules.spyLine||this.playerData.name=='PlayerSpyW'&&this.subWeaponCType!=1008&&this.subWeaponCType!=1021)&&this.fade<1&&!this.assort.intel&&
                         (weaponType==684||weaponType==749||weaponType==885||weaponType==939||weaponType==940||weaponType==990||weaponType==991||weaponType==1019||weaponType==1141||weaponType==1204||weaponType==1251)
@@ -6897,6 +6900,7 @@ class player{
                             //this.critBuff=max(this.critBuff,360)
                             //this.vulnerableTime=max(this.vulnerableTime,360)
                             this.stunTime=max(this.stunTime,30)
+                            this.delayTime=max(this.delayTime,30)
                         break
                         case 700:
                             entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],2,faced+random(-7.5,7.5),this.id,weaponData.damage*damageBuff,300,crit,this.index))
@@ -7481,6 +7485,7 @@ class player{
                             this.life=min(max(this.base.life*2,this.life),this.life+this.base.life)
                             this.chillTime=max(this.chillTime,600)
                             this.stunTime=max(this.stunTime,30)
+                            this.delayTime=max(this.delayTime,30)
                         break
                         case 853:
                             //entities.projectiles.push(new projectile(this.layer,spawn[0],spawn[1],369,faced+random(-12.5,12.5),this.id,weaponData.damage*damageBuff,8,crit,this.index))
@@ -8681,6 +8686,7 @@ class player{
                         case 1159:
                             this.critBuff=max(this.critBuff,300)
                             this.stunTime=max(this.stunTime,30)
+                            this.delayTime=max(this.delayTime,30)
                             this.DOT.damage++
                             this.DOT.active=max(480,this.DOT.active)
                             this.collect.time=max(this.collect.time,240)
@@ -9289,6 +9295,7 @@ class player{
                         case 1250:
                             this.critBuff=max(this.critBuff,300)
                             this.stunTime=max(this.stunTime,30)
+                            this.delayTime=max(this.delayTime,30)
                             this.DOT.damage+=4/3
                             this.DOT.active=max(300,this.DOT.active)
                             this.collect.time=max(this.collect.time,450)
@@ -14945,6 +14952,9 @@ class player{
         }
         if(this.stuckTime>0){
             this.stuckTime--
+        }
+        if(this.delayTime>0){
+            this.delayTime--
         }
         if(this.vulnerableTime>0){
             this.vulnerableTime--
